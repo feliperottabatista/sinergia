@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+.env.local
+*.log
+.DS_Store
+coverage
+dist
+.tsbuildinfo
+next-env.d.ts
+storage/uploads
+prisma/dev.db*
