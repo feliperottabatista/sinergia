@@ -1,0 +1,293 @@
+// Sinergia Ambiental — schema do banco de dados
+// PostgreSQL + Prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ----------------------- Usuário & Assinatura -----------------------
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  passwordHash  String
+  role          Role           @default(USER)
+  planId        String?
+  plan          Plan?          @relation(fields: [planId], references: [id])
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  conversations    Conversation[]
+  files            UploadedFile[]
+  studies          Study[]
+  auditLogs        AuditLog[]
+  usageLogs        UsageLog[]
+  waContacts       WhatsAppContact[]
+  integrations     IntegrationCredential[]
+
+  @@index([planId])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Plan {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  priceCents    Int
+  currency      String   @default("BRL")
+  description   String
+  features      Json
+  monthlyTokens Int      @default(0)
+  modelTier     String   @default("standard") // standard | premium
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  users         User[]
+}
+
+// ----------------------- Agentes -----------------------
+
+model Agent {
+  id              String         @id @default(cuid())
+  slug            String         @unique
+  name            String
+  description     String
+  specialty       String
+  systemPrompt    String         @db.Text
+  exampleQuestions Json
+  allowedSources  Json
+  limitations     String         @db.Text
+  temperature     Float          @default(0.4)
+  responseMode    String         @default("balanced") // concise | balanced | detailed
+  modelPreferred  String         @default("standard")
+  area            String
+  isPremium       Boolean        @default(false)
+  isActive        Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+
+  conversations      Conversation[]
+  waConversations    WhatsAppConversation[]
+  waContactDefaults  WhatsAppContact[]
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  userId    String
+  agentId   String
+  title     String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agent     Agent     @relation(fields: [agentId], references: [id])
+  messages  Message[]
+
+  @@index([userId])
+  @@index([agentId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  role           String       // system | user | assistant
+  content        String       @db.Text
+  tokens         Int          @default(0)
+  model          String?
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+}
+
+// ----------------------- Arquivos -----------------------
+
+model UploadedFile {
+  id            String        @id @default(cuid())
+  userId        String
+  name          String
+  mimeType      String
+  size          Int
+  storagePath   String
+  extractedText String?       @db.Text
+  summary       String?       @db.Text
+  criticalPoints Json?
+  checklist     Json?
+  status        String        @default("uploaded") // uploaded | extracting | analyzed | failed
+  version       Int           @default(1)
+  parentFileId  String?
+  createdAt     DateTime      @default(now())
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentFile    UploadedFile? @relation("FileVersions", fields: [parentFileId], references: [id])
+  versions      UploadedFile[] @relation("FileVersions")
+  fileMessages  FileMessage[]
+
+  @@index([userId])
+  @@index([parentFileId])
+}
+
+model FileMessage {
+  id        String       @id @default(cuid())
+  fileId    String
+  role      String
+  content   String       @db.Text
+  createdAt DateTime     @default(now())
+  file      UploadedFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@index([fileId])
+}
+
+// ----------------------- Estudos Ambientais -----------------------
+
+model Study {
+  id          String         @id @default(cuid())
+  userId      String
+  title       String
+  template    String         @default("rapido") // rapido | rca | rap | eia_rima | pca
+  status      String         @default("draft")  // draft | in_progress | completed
+  projectData Json           // nome, local, atividade, etc
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sections    StudySection[]
+
+  @@index([userId])
+}
+
+model StudySection {
+  id        String   @id @default(cuid())
+  studyId   String
+  key       String   // localizacao, meio_fisico, biotico, socioeconomico, impactos, mitigacao...
+  title     String
+  content   String   @db.Text
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  study     Study    @relation(fields: [studyId], references: [id], onDelete: Cascade)
+
+  @@unique([studyId, key])
+  @@index([studyId])
+}
+
+// ----------------------- Biblioteca Técnica -----------------------
+
+model LibraryDocument {
+  id          String   @id @default(cuid())
+  title       String
+  agency      String   // CONAMA, IBAMA, ABNT, etc
+  type        String   // norma | instrucao_normativa | resolucao | checklist | modelo
+  topic       String   // legislacao, fauna, vegetacao...
+  reference   String
+  summary     String   @db.Text
+  url         String?
+  contentText String?  @db.Text
+  tags        String[]
+  createdAt   DateTime @default(now())
+
+  @@index([type])
+  @@index([topic])
+  @@index([agency])
+}
+
+// ----------------------- Auditoria & Uso -----------------------
+
+model UsageLog {
+  id          String   @id @default(cuid())
+  userId      String
+  feature     String   // chat | file_analysis | study_section | library_search
+  agentId     String?
+  model       String?
+  inputTokens Int      @default(0)
+  outputTokens Int     @default(0)
+  costCents   Int      @default(0)
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  resource  String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+}
+
+// ----------------------- Integrações: WhatsApp Business -----------------------
+
+model WhatsAppContact {
+  id              String                 @id @default(cuid())
+  userId          String
+  phoneNumber     String                 // E.164, ex: +5548999999999
+  name            String?
+  defaultAgentId  String?
+  optedIn         Boolean                @default(false)
+  notes           String?                @db.Text
+  lastSeenAt      DateTime?
+  createdAt       DateTime               @default(now())
+  user            User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  defaultAgent    Agent?                 @relation(fields: [defaultAgentId], references: [id])
+  conversations   WhatsAppConversation[]
+
+  @@unique([userId, phoneNumber])
+  @@index([userId])
+}
+
+model WhatsAppConversation {
+  id          String              @id @default(cuid())
+  contactId   String
+  agentId     String?
+  status      String              @default("active") // active | archived
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  contact     WhatsAppContact     @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  agent       Agent?              @relation(fields: [agentId], references: [id])
+  messages    WhatsAppMessage[]
+
+  @@index([contactId])
+  @@index([agentId])
+}
+
+model WhatsAppMessage {
+  id              String                @id @default(cuid())
+  conversationId  String
+  direction       String                // inbound | outbound
+  wamid           String?               @unique // ID retornado pela Meta
+  text            String                @db.Text
+  agentId         String?
+  status          String                @default("received") // received | sent | delivered | read | failed
+  errorMessage    String?
+  createdAt       DateTime              @default(now())
+  conversation    WhatsAppConversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+// ----------------------- Credenciais de integrações por usuário -----------------------
+
+model IntegrationCredential {
+  id         String   @id @default(cuid())
+  userId     String
+  provider   String   // whatsapp | obsidian | claude_pro
+  payload    Json     // tokens, ids, paths — armazenado por usuário
+  enabled    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@index([provider])
+}
