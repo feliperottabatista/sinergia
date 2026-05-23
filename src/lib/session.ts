@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { getSession } from "./auth";
 import { prisma } from "./prisma";
@@ -12,11 +13,16 @@ async function loadUser(userId: string) {
   });
 }
 
-export async function getUser() {
+/**
+ * Memoizado por request com React.cache — primeira chamada faz a query Prisma,
+ * chamadas seguintes no mesmo request (layout + page + components) reusam o
+ * resultado. Reduz drasticamente o CPU consumido por página no Workers.
+ */
+export const getUser = cache(async () => {
   const session = await getSession();
   if (!session.userId) return null;
   return loadUser(session.userId);
-}
+});
 
 export async function requireUser() {
   const user = await getUser();

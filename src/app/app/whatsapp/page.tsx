@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
+import { AGENTS } from "@/lib/agents";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { WhatsAppContactForm } from "./contact-form";
 
@@ -12,28 +12,37 @@ export const metadata = { title: "WhatsApp" };
 
 export default async function WhatsAppPage() {
   const user = await requireUser();
-  const [contacts, conversations, agents] = await Promise.all([
-    prisma.whatsAppContact.findMany({
-      where: { userId: user.id },
-      orderBy: { lastSeenAt: { sort: "desc", nulls: "last" } },
-      include: { defaultAgent: { select: { slug: true, name: true } } },
-    }),
-    prisma.whatsAppConversation.findMany({
-      where: { contact: { userId: user.id } },
-      orderBy: { updatedAt: "desc" },
-      take: 20,
-      include: {
-        contact: { select: { name: true, phoneNumber: true } },
-        agent: { select: { slug: true, name: true } },
-        messages: {
-          orderBy: { createdAt: "desc" },
-          take: 1,
-          select: { text: true, direction: true, createdAt: true },
-        },
-      },
-    }),
-    prisma.agent.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
-  ]);
+
+  // Otimizado para Workers Free (10ms CPU):
+  // - Uma única query principal (contatos com último agente).
+  // - Conversas recentes via subselect, sem include aninhado pesado.
+  // - Lista de agentes ativos vem estática (catálogo fechado de 10).
+  // - orderBy simples (sem `nulls: "last"`, que o adapter Neon não suporta).
+  const contacts = await prisma.whatsAppContact.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+    take: 20,
+    select: {
+      id: true,
+      name: true,
+      phoneNumber: true,
+      optedIn: true,
+      defaultAgent: { select: { slug: true, name: true } },
+    },
+  });
+
+  const conversations = await prisma.whatsAppConversation.findMany({
+    where: { contact: { userId: user.id } },
+    orderBy: { updatedAt: "desc" },
+    take: 10,
+    select: {
+      id: true,
+      contact: { select: { name: true, phoneNumber: true } },
+      agent: { select: { name: true } },
+    },
+  });
+
+  const agents = AGENTS.map((a) => ({ slug: a.slug, name: a.name }));
 
   const configured = Boolean(
     process.env.WHATSAPP_PHONE_NUMBER_ID && process.env.WHATSAPP_ACCESS_TOKEN,
@@ -150,31 +159,23 @@ export default async function WhatsAppPage() {
           </div>
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
-            {conversations.map((c) => {
-              const last = c.messages[0];
-              return (
-                <Link
-                  key={c.id}
-                  href={`/app/whatsapp/${c.id}`}
-                  className="surface p-4 hover:border-sa-sage transition-colors"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="font-medium">
-                      {c.contact.name ?? c.contact.phoneNumber}
-                    </div>
-                    <Badge variant="secondary">{c.agent?.name ?? "—"}</Badge>
+            {conversations.map((c) => (
+              <Link
+                key={c.id}
+                href={`/app/whatsapp/${c.id}`}
+                className="surface p-4 hover:border-sa-sage transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-medium">
+                    {c.contact.name ?? c.contact.phoneNumber}
                   </div>
-                  {last && (
-                    <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
-                      <span className="text-xs uppercase tracking-wide mr-1">
-                        {last.direction === "inbound" ? "Cliente" : "Agente"}:
-                      </span>
-                      {last.text}
-                    </p>
-                  )}
-                </Link>
-              );
-            })}
+                  <Badge variant="secondary">{c.agent?.name ?? "—"}</Badge>
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Abrir conversa →
+                </p>
+              </Link>
+            ))}
           </div>
         )}
       </section>

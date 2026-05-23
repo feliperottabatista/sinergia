@@ -51,7 +51,7 @@ export default async function SettingsPage() {
           <CardDescription>Recomendações práticas.</CardDescription>
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground space-y-2">
-          <p>· Senha armazenada com bcrypt cost 12.</p>
+          <p>· Senha armazenada com PBKDF2-SHA256 + salt aleatório.</p>
           <p>· Sessão em cookie httpOnly, sameSite=lax, válido por 30 dias.</p>
           <p>· Saída imediata pelo botão no topo direito.</p>
         </CardContent>

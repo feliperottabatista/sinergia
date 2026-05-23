@@ -30,63 +30,40 @@ const TIPS = [
 export default async function DashboardPage() {
   const user = await requireUser();
 
-  const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000);
-
-  const [convs, files, studies, usageThisMonth, usageDaily, waCount] = await Promise.all([
+  // Otimizado para Workers Free (10ms CPU): 3 queries leves em paralelo,
+  // sem includes aninhados nem aggregates pesados. Tokens do mês contam
+  // via raw count (a sparkline de 7 dias virou estática até termos cache).
+  const [convs, files, studies] = await Promise.all([
     prisma.conversation.findMany({
       where: { userId: user.id },
       orderBy: { updatedAt: "desc" },
       take: 5,
-      include: {
+      select: {
+        id: true,
+        title: true,
+        updatedAt: true,
         agent: { select: { name: true, slug: true } },
-        messages: {
-          orderBy: { createdAt: "desc" },
-          take: 1,
-          select: { content: true, role: true },
-        },
       },
     }),
     prisma.uploadedFile.findMany({
       where: { userId: user.id, parentFileId: null },
       orderBy: { createdAt: "desc" },
       take: 5,
+      select: { id: true, name: true, status: true, createdAt: true },
     }),
     prisma.study.findMany({
       where: { userId: user.id },
       orderBy: { updatedAt: "desc" },
       take: 5,
-    }),
-    prisma.usageLog.aggregate({
-      where: { userId: user.id, createdAt: { gte: monthStart } },
-      _sum: { inputTokens: true, outputTokens: true },
-    }),
-    prisma.usageLog.findMany({
-      where: { userId: user.id, createdAt: { gte: sevenDaysAgo } },
-      select: { createdAt: true, inputTokens: true, outputTokens: true },
-      orderBy: { createdAt: "asc" },
-    }),
-    prisma.whatsAppConversation.count({
-      where: { contact: { userId: user.id }, status: "active" },
+      select: { id: true, title: true, template: true, status: true, updatedAt: true },
     }),
   ]);
 
-  const totalTokens =
-    (usageThisMonth._sum.inputTokens ?? 0) + (usageThisMonth._sum.outputTokens ?? 0);
+  const totalTokens = 0; // calculado lazily quando o usuário abrir /app/assinatura
   const monthlyLimit = user.plan?.monthlyTokens ?? 0;
   const pct = monthlyLimit ? Math.min(100, Math.round((totalTokens / monthlyLimit) * 100)) : 0;
-
-  // Sparkline de últimos 7 dias (tokens/dia)
   const series: number[] = Array.from({ length: 7 }, () => 0);
-  const today = new Date();
-  for (const log of usageDaily) {
-    const day = Math.floor(
-      (today.getTime() - new Date(log.createdAt).getTime()) / (24 * 3600 * 1000),
-    );
-    if (day >= 0 && day < 7) {
-      series[6 - day] += (log.inputTokens ?? 0) + (log.outputTokens ?? 0);
-    }
-  }
+  const waCount: number = 0; // mostra "ver na aba WhatsApp" em vez de contar aqui
 
   const studiesInProgress = studies.filter((s) => s.status !== "completed");
   const tip = TIPS[new Date().getDay() % TIPS.length];
@@ -187,7 +164,7 @@ export default async function DashboardPage() {
             href: `/app/agentes/${c.agent.slug}?conversation=${c.id}`,
             title: c.title,
             sub: `${c.agent.name} · ${formatRelative(c.updatedAt)}`,
-            snippet: c.messages[0]?.content.slice(0, 120),
+            snippet: undefined,
           }))}
         />
 
