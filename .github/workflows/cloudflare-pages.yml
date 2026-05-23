@@ -23,6 +23,11 @@ jobs:
     permissions:
       contents: read
       deployments: write
+    env:
+      # Expor os secrets como env vars permite condicionar steps com `if:`
+      # sem precisar avaliar `secrets.*` em expressões (não é suportado).
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,7 +39,11 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        # --legacy-peer-deps é necessário porque @cloudflare/next-on-pages
+        # declara peer next >= 14.3 mas Next 14.2.x funciona na prática.
+        # O .npmrc do projeto já tem essa flag por padrão; explicitamos aqui
+        # como cinto-e-suspensório.
+        run: npm ci --legacy-peer-deps
 
       - name: Generate Prisma client
         run: npx prisma generate
@@ -58,8 +67,17 @@ jobs:
           IRON_SESSION_PASSWORD: "ci-only-password-not-used-in-prod-32chars"
 
       - name: Publish to Cloudflare Pages
+        # Só publica quando os secrets do Cloudflare estiverem configurados.
+        # Sem secrets, o workflow valida só build/typecheck e ignora o deploy
+        # — útil enquanto o repositório ainda não foi conectado ao CF Pages.
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy .vercel/output/static --project-name=sinergia-ambiental
+
+      - name: Deploy skipped (no Cloudflare secrets)
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: |
+          echo "::notice title=Deploy pulado::Configure os secrets CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID em Settings → Secrets → Actions para ativar o deploy automático."
