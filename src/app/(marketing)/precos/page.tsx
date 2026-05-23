@@ -20,27 +20,35 @@ const FEATURES_TO_COMPARE: FeatureKey[] = [
 
 export default function PricingPage() {
   return (
-    <div className="container py-16 space-y-12">
+    <div className="container py-20 space-y-14">
       <header className="max-w-2xl space-y-4">
-        <h1 className="text-4xl font-semibold tracking-tight">Planos e preços</h1>
-        <p className="text-muted-foreground">
-          Sem fidelidade. Cobrança mensal. Comece com o Essencial e expanda
-          quando o volume justificar.
+        <div className="eyebrow">Investimento</div>
+        <h1 className="display-lg">Planos e preços</h1>
+        <p className="text-muted-foreground leading-relaxed">
+          Sem fidelidade, cobrança mensal. Comece pelo Essencial e expanda
+          quando o volume de trabalho justificar.
         </p>
       </header>
 
       <div className="grid gap-4 md:grid-cols-3">
         {PLANS.map((p, i) => (
-          <Card key={p.slug} className={i === 1 ? "border-primary" : ""}>
+          <Card
+            key={p.slug}
+            className={
+              i === 1
+                ? "border-sa-mata ring-1 ring-sa-mata/40 shadow-lg"
+                : "border-sa-sand/70"
+            }
+          >
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle>{p.name}</CardTitle>
+                <CardTitle className="font-display text-2xl font-medium">{p.name}</CardTitle>
                 {i === 1 && <Badge>Mais escolhido</Badge>}
                 {i === 2 && <Badge variant="warning">Premium</Badge>}
               </div>
-              <div className="text-3xl font-semibold mt-1">
+              <div className="font-display text-4xl mt-3">
                 {formatBRL(p.priceCents)}
-                <span className="text-sm font-normal text-muted-foreground">/mês</span>
+                <span className="text-sm font-sans font-normal text-muted-foreground">/mês</span>
               </div>
               <CardDescription>{p.description}</CardDescription>
             </CardHeader>
@@ -64,8 +72,8 @@ export default function PricingPage() {
         ))}
       </div>
 
-      <section className="surface p-6">
-        <h2 className="text-xl font-semibold">Comparativo detalhado</h2>
+      <section className="surface p-7">
+        <h2 className="display-md">Comparativo detalhado</h2>
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm">
             <thead>

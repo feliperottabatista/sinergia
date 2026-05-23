@@ -5,17 +5,18 @@ export const metadata = { title: "Recursos" };
 
 export default function FeaturesPage() {
   return (
-    <div className="container py-16 space-y-14">
+    <div className="container py-20 space-y-16">
       <header className="max-w-2xl space-y-4">
-        <h1 className="text-4xl font-semibold tracking-tight">Recursos</h1>
-        <p className="text-muted-foreground">
-          Uma visão técnica completa do que está incluso na plataforma — e
-          como cada módulo se conecta ao trabalho de consultoria.
+        <div className="eyebrow">Plataforma</div>
+        <h1 className="display-lg">Recursos</h1>
+        <p className="text-muted-foreground leading-relaxed">
+          Uma visão técnica completa do que está incluso na Sinergia
+          Ambiental — e como cada módulo se conecta ao trabalho de consultoria.
         </p>
       </header>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-semibold">Agentes especialistas</h2>
+        <h2 className="display-md">Agentes especialistas</h2>
         <div className="grid gap-4 md:grid-cols-2">
           {AGENTS.map((a) => (
             <Card key={a.slug}>
@@ -42,7 +43,7 @@ export default function FeaturesPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-semibold">Análise de arquivos</h2>
+        <h2 className="display-md">Análise de arquivos</h2>
         <ul className="grid gap-3 md:grid-cols-2 text-sm">
           <li className="surface p-4">Upload de PDF, DOCX, CSV e TXT (até 25 MB).</li>
           <li className="surface p-4">Extração de texto e sumarização executiva.</li>
@@ -54,7 +55,7 @@ export default function FeaturesPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-semibold">Construtor de estudos</h2>
+        <h2 className="display-md">Construtor de estudos</h2>
         <p className="text-muted-foreground max-w-3xl">
           Wizard estruturado por etapas: identificação, localização, meio
           físico, biótico, socioeconômico, impactos, mitigação e conclusão. A
@@ -64,7 +65,7 @@ export default function FeaturesPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-semibold">Biblioteca técnica</h2>
+        <h2 className="display-md">Biblioteca técnica</h2>
         <p className="text-muted-foreground max-w-3xl">
           Resoluções CONAMA, instruções normativas IBAMA/ICMBio, leis federais
           relevantes (PNMA, Código Florestal, PNRH, Crimes Ambientais),

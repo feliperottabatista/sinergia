@@ -40,6 +40,21 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        sa: {
+          forest: "hsl(var(--sa-forest))",
+          mata: "hsl(var(--sa-mata))",
+          paper: "hsl(var(--sa-paper))",
+          "paper-soft": "hsl(var(--sa-paper-soft))",
+          sage: "hsl(var(--sa-sage))",
+          lichen: "hsl(var(--sa-lichen))",
+          sand: "hsl(var(--sa-sand))",
+          stone: "hsl(var(--sa-stone))",
+          charcoal: "hsl(var(--sa-charcoal))",
+          amber: "hsl(var(--sa-amber))",
+          terracotta: "hsl(var(--sa-terracotta))",
+          eagle: "hsl(var(--sa-eagle))",
+          river: "hsl(var(--sa-river))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -48,7 +63,8 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       keyframes: {
         "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },

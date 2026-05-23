@@ -1,7 +1,21 @@
 import Link from "next/link";
-import { ArrowRight, Bot, FileSearch, FolderTree, Library, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Bot,
+  FileSearch,
+  FolderTree,
+  Library,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AGENTS } from "@/lib/agents";
 import { PLANS, formatBRL, FEATURE_LABELS } from "@/lib/plans";
@@ -11,122 +25,150 @@ const FEATURES = [
     icon: Bot,
     title: "Catálogo de agentes especialistas",
     text:
-      "Dez agentes com escopos distintos: legislação, meio físico, vegetação, fauna, ISO 14000, efluentes, GIS, negócios e revisor sênior.",
+      "Dez copilotos com escopo definido: legislação, meio físico, vegetação, fauna, ISO 14000, efluentes, GIS, negócios e revisor sênior.",
   },
   {
     icon: FileSearch,
-    title: "Análise de arquivos",
+    title: "Análise técnica de documentos",
     text:
-      "Envie PDF, DOCX, CSV ou TXT e receba resumo executivo, pontos críticos, checklist e chat contextual sobre o documento.",
+      "Envie PDF, DOCX, CSV ou TXT — receba resumo executivo, pontos críticos, checklist e converse com o documento em linguagem natural.",
   },
   {
     icon: FolderTree,
     title: "Construtor de estudos",
     text:
-      "Wizard estruturado por meio físico, biótico e socioeconômico. Geração assistida e exportação em Markdown e DOCX.",
+      "Modelos para LAS, RAS, RCA, PCA e EIA/RIMA, com coleta estruturada de meio físico, biótico e socioeconômico. Exporta Markdown e DOCX.",
   },
   {
     icon: Library,
-    title: "Biblioteca técnica",
+    title: "Biblioteca técnica viva",
     text:
-      "Resoluções CONAMA, instruções normativas IBAMA/ICMBio, normas ABNT, modelos e checklists organizados por tema.",
+      "Resoluções CONAMA, instruções normativas IBAMA/ICMBio, normas ABNT, modelos e checklists organizados por órgão, tema e tipo.",
   },
   {
     icon: Sparkles,
-    title: "Provedores de IA configuráveis",
+    title: "Provedores de IA plugáveis",
     text:
-      "Suporte a OpenAI e Anthropic com seleção por feature, tier de plano e preferência do agente. Cair em mock offline se faltar chave.",
+      "OpenAI, Anthropic e fallback offline. Seleção por feature, tier do plano e preferência do agente — sem aprisionamento tecnológico.",
   },
   {
     icon: ShieldCheck,
     title: "Auditoria e segregação",
     text:
-      "Trilha de uso e auditoria por usuário, controle de uploads, separação de dados e disclaimer técnico em todas as saídas.",
+      "Trilha de uso e auditoria por usuário, controle de uploads, isolamento de dados e o disclaimer técnico em todas as saídas.",
   },
 ];
 
 const FAQ = [
   {
     q: "A IA substitui o consultor habilitado?",
-    a: "Não. O EcoConsultor IA é um copiloto. Toda saída requer revisão técnica e assinatura de profissional com habilitação para o tema (Eng., Biól., Geól., Adv., conforme o caso).",
+    a: "Não. A Sinergia Ambiental é copiloto. Toda saída requer revisão técnica e assinatura de profissional com habilitação para o tema — engenheiro ambiental, biólogo, geólogo, advogado, conforme o caso.",
   },
   {
     q: "Como funciona o gating por plano?",
-    a: "Cada feature é mapeada para uma flag de plano. APIs e UI checam a flag e mostram o caminho de upgrade quando necessário.",
+    a: "Cada recurso é mapeado para uma flag de plano. Backend e interface checam a flag e mostram o caminho de upgrade quando necessário, sem bloquear o trabalho em andamento.",
   },
   {
     q: "Quais arquivos posso enviar?",
-    a: "PDF, DOCX, CSV e TXT, até 25 MB cada. O texto é extraído, resumido e indexado para chat contextual.",
+    a: "PDF, DOCX, CSV e TXT, até 25 MB cada. O texto é extraído, sumarizado e indexado para chat contextual. Versões anteriores podem ser comparadas lado a lado.",
   },
   {
     q: "Posso trocar de plano?",
-    a: "Sim, a qualquer momento na página Assinatura. O acesso a features muda imediatamente.",
+    a: "Sim, a qualquer momento na página Assinatura. O acesso a recursos muda imediatamente — sem perda de histórico.",
   },
   {
     q: "Onde meus arquivos ficam armazenados?",
-    a: "Em storage segregado por usuário. Localmente em disco no ambiente de desenvolvimento; em produção, o adaptador suporta provedores de objeto.",
+    a: "Em storage segregado por usuário. No desenvolvimento, em disco local; em produção, o adaptador suporta provedores de objeto (S3, GCS, R2).",
+  },
+  {
+    q: "A plataforma é só para Santa Catarina?",
+    a: "Não. Foi pensada do zero para todo o Brasil — com profundidade adicional para o contexto catarinense, onde nasceu.",
   },
 ];
 
 const CASES = [
-  { title: "Diagnóstico de RCA em 2 dias", text: "Equipe usou o construtor para estruturar diagnóstico de RCA de um aterro classe IIA com 60% menos tempo." },
-  { title: "Revisão técnica de LO", text: "Agente Sênior identificou inconsistência em prazo de monitoramento de efluentes antes do protocolo." },
-  { title: "Inventário florestal padronizado", text: "Agente de Vegetação propôs grade amostral e parâmetros consistentes para 4 áreas em Cerrado." },
+  {
+    title: "RAPP em um turno",
+    text:
+      "Consultora estruturou o Relatório Anual de Atividades Potencialmente Poluidoras de um cliente do setor de alimentos em uma manhã, com checklist gerado a partir do histórico do ano anterior.",
+  },
+  {
+    title: "Revisão técnica de LO",
+    text:
+      "Agente Sênior identificou inconsistência em prazo de monitoramento de efluentes antes do protocolo, evitando exigência do órgão licenciador.",
+  },
+  {
+    title: "Inventário florestal padronizado",
+    text:
+      "Agente de Vegetação propôs grade amostral e parâmetros consistentes para quatro áreas em Cerrado, alinhados a IN ICMBio vigente.",
+  },
 ];
 
 export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b">
-        <div className="container py-20 grid gap-10 md:grid-cols-2 items-center">
-          <div className="space-y-6 animate-fade-in">
-            <Badge variant="secondary">Copiloto técnico ambiental</Badge>
-            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-balance">
-              IA especializada em consultoria ambiental,
-              <span className="text-primary"> do diagnóstico ao laudo</span>.
+      <section className="sinergia-curve border-b border-sa-sand/60">
+        <div className="container py-24 grid gap-12 md:grid-cols-2 items-center">
+          <div className="space-y-7 animate-fade-in">
+            <div className="eyebrow">Consultoria ambiental + inteligência artificial</div>
+            <h1 className="display-xl text-balance">
+              Engenharia que transforma.
+              <br />
+              <span className="italic text-sa-mata dark:text-sa-lichen">
+                Natureza que inspira.
+              </span>
             </h1>
-            <p className="text-lg text-muted-foreground max-w-prose">
-              Reúne agentes especialistas, análise documental e construção
-              assistida de estudos em uma única plataforma — pensada para a
-              rotina do consultor brasileiro.
+            <p className="text-lg text-muted-foreground max-w-prose leading-relaxed">
+              A Sinergia Ambiental reúne agentes especialistas, análise de documentos
+              técnicos e construção assistida de estudos em uma única plataforma —
+              pensada para a rotina do consultor brasileiro, com a profundidade
+              técnica de quem trabalha em Santa Catarina.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link href="/cadastrar">
-                  Começar grátis <ArrowRight className="h-4 w-4" />
+                  Começar agora <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link href="/precos">Ver planos</Link>
+                <Link href="/precos">Conhecer planos</Link>
               </Button>
             </div>
-            <ul className="text-sm text-muted-foreground space-y-1 pt-2">
-              <li>· 10 agentes com prompts e fontes próprias</li>
-              <li>· Exporta Markdown e DOCX</li>
-              <li>· Modo claro e escuro, em PT-BR</li>
+            <ul className="text-sm text-muted-foreground space-y-1.5 pt-2">
+              <li>· Dez agentes com prompts, fontes e limitações próprias</li>
+              <li>· Estudos exportados em Markdown e DOCX prontos para revisão</li>
+              <li>· Interface em PT-BR, modo claro e escuro</li>
             </ul>
           </div>
+
           <div className="relative">
-            <div className="rounded-md border bg-card shadow-xl p-6 space-y-4">
-              <div className="text-xs uppercase tracking-wider text-muted-foreground">
-                Agente de Legislação Ambiental
+            <div className="rounded-xl border border-sa-sand bg-card/95 shadow-[0_24px_60px_-30px_hsl(var(--sa-forest)/0.35)] p-7 space-y-5">
+              <div className="flex items-center justify-between">
+                <div className="eyebrow">Agente de Legislação Ambiental</div>
+                <Badge variant="secondary">Demonstração</Badge>
               </div>
-              <div className="text-sm leading-relaxed">
-                <p className="font-medium">Consultor:</p>
-                <p>
-                  Qual norma se aplica ao lançamento de efluente sanitário em
-                  corpo de classe 2?
-                </p>
-                <p className="font-medium mt-3">Agente:</p>
-                <p className="text-muted-foreground">
-                  CONAMA 357/2005 (enquadramento) combinada com CONAMA 430/2011
-                  (padrões de lançamento) — observar também norma estadual mais
-                  restritiva. Indico ao Agente de Efluentes para dimensionamento.
-                </p>
+              <div className="space-y-3 text-sm leading-relaxed">
+                <div>
+                  <p className="font-medium">Consultora</p>
+                  <p className="text-foreground/90">
+                    Qual norma se aplica ao lançamento de efluente sanitário em
+                    corpo classe 2 em Santa Catarina?
+                  </p>
+                </div>
+                <div>
+                  <p className="font-medium">Agente</p>
+                  <p className="text-muted-foreground">
+                    CONAMA 357/2005 (enquadramento) combinada com CONAMA 430/2011
+                    (padrões de lançamento), observando ainda a Lei estadual
+                    14.675/2009 e o regramento do IMA para o corpo receptor. Para
+                    dimensionamento, encaminho ao Agente de Efluentes.
+                  </p>
+                </div>
               </div>
-              <div className="text-[11px] text-muted-foreground border-t pt-3">
-                Resposta de exemplo. Em uso real, é sempre revisada por consultor habilitado.
+              <div className="text-[11px] text-muted-foreground border-t border-sa-sand/60 pt-3 italic">
+                Resposta de exemplo. Em uso real, é sempre revisada por
+                profissional habilitado.
               </div>
             </div>
           </div>
@@ -134,7 +176,7 @@ export default function HomePage() {
       </section>
 
       {/* Proposta de valor */}
-      <section className="border-b">
+      <section className="border-b border-sa-sand/60">
         <div className="container py-16">
           <div className="grid gap-6 md:grid-cols-3">
             {[
@@ -142,9 +184,13 @@ export default function HomePage() {
               { kpi: "5", label: "modelos de estudo no construtor" },
               { kpi: "PT-BR", label: "interface, normas e referências brasileiras" },
             ].map((c) => (
-              <div key={c.label} className="surface p-6">
-                <div className="text-3xl font-semibold text-primary">{c.kpi}</div>
-                <div className="text-sm text-muted-foreground mt-1">{c.label}</div>
+              <div key={c.label} className="surface p-7">
+                <div className="font-display text-5xl text-sa-forest dark:text-sa-lichen">
+                  {c.kpi}
+                </div>
+                <div className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                  {c.label}
+                </div>
               </div>
             ))}
           </div>
@@ -152,24 +198,29 @@ export default function HomePage() {
       </section>
 
       {/* Funcionalidades */}
-      <section id="recursos" className="border-b">
-        <div className="container py-20 space-y-10">
+      <section id="recursos" className="border-b border-sa-sand/60">
+        <div className="container py-24 space-y-12">
           <header className="max-w-2xl space-y-3">
-            <h2 className="text-3xl font-semibold tracking-tight">Funcionalidades para a rotina técnica</h2>
-            <p className="text-muted-foreground">
-              Estruturado em torno do dia a dia do consultor — escopo, análise,
-              redação e revisão.
+            <div className="eyebrow">Plataforma</div>
+            <h2 className="display-lg">Funcionalidades para a rotina técnica</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Estruturada em torno do dia a dia do consultor — escopo, análise,
+              redação, revisão e arquivamento.
             </p>
           </header>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
-              <Card key={f.title}>
+              <Card key={f.title} className="border-sa-sand/70 transition hover:border-sa-sage">
                 <CardHeader>
-                  <f.icon className="h-5 w-5 text-primary" />
-                  <CardTitle>{f.title}</CardTitle>
+                  <f.icon className="h-5 w-5 text-sa-mata dark:text-sa-lichen" />
+                  <CardTitle className="font-display text-2xl font-medium">
+                    {f.title}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">{f.text}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {f.text}
+                  </p>
                 </CardContent>
               </Card>
             ))}
@@ -178,32 +229,37 @@ export default function HomePage() {
       </section>
 
       {/* Agentes (teaser) */}
-      <section className="border-b">
-        <div className="container py-20 space-y-10">
+      <section className="border-b border-sa-sand/60 bg-sa-paper-soft/40 dark:bg-card/30">
+        <div className="container py-24 space-y-12">
           <header className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-3 max-w-2xl">
-              <h2 className="text-3xl font-semibold tracking-tight">Catálogo de agentes</h2>
-              <p className="text-muted-foreground">
-                Cada agente tem prompt de sistema, fontes permitidas, exemplos
-                de perguntas e limitações explícitas.
+              <div className="eyebrow">Copilotos</div>
+              <h2 className="display-lg">Catálogo de agentes</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Cada agente tem prompt de sistema, fontes permitidas, exemplos de
+                perguntas e limitações explícitas — desenhados em PT-BR técnico.
               </p>
             </div>
             <Button asChild variant="outline">
               <Link href="/cadastrar">Acessar catálogo completo</Link>
             </Button>
           </header>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {AGENTS.slice(0, 6).map((a) => (
-              <Card key={a.slug}>
+              <Card key={a.slug} className="border-sa-sand/70">
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <CardTitle>{a.name}</CardTitle>
+                    <CardTitle className="font-display text-2xl font-medium">
+                      {a.name}
+                    </CardTitle>
                     {a.isPremium && <Badge variant="warning">Premium</Badge>}
                   </div>
                   <CardDescription>{a.specialty}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground line-clamp-3">{a.description}</p>
+                  <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                    {a.description}
+                  </p>
                 </CardContent>
               </Card>
             ))}
@@ -212,38 +268,61 @@ export default function HomePage() {
       </section>
 
       {/* Pricing */}
-      <section id="precos" className="border-b">
-        <div className="container py-20 space-y-10">
+      <section id="precos" className="border-b border-sa-sand/60">
+        <div className="container py-24 space-y-12">
           <header className="max-w-2xl space-y-3">
-            <h2 className="text-3xl font-semibold tracking-tight">Planos</h2>
-            <p className="text-muted-foreground">
-              Comece pelo essencial e expanda conforme o porte das suas
-              entregas. Mude de plano a qualquer momento.
+            <div className="eyebrow">Planos</div>
+            <h2 className="display-lg">Comece pelo essencial. Cresça sem fricção.</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Três planos, sem letras miúdas. Mude a qualquer momento e mantenha
+              todo o histórico.
             </p>
           </header>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {PLANS.map((p, i) => (
-              <Card key={p.slug} className={i === 1 ? "border-primary" : ""}>
+              <Card
+                key={p.slug}
+                className={
+                  i === 1
+                    ? "border-sa-mata ring-1 ring-sa-mata/40 shadow-lg"
+                    : "border-sa-sand/70"
+                }
+              >
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <CardTitle>{p.name}</CardTitle>
+                    <CardTitle className="font-display text-2xl font-medium">
+                      {p.name}
+                    </CardTitle>
                     {i === 1 && <Badge>Mais escolhido</Badge>}
                   </div>
-                  <div className="text-3xl font-semibold mt-2">
+                  <div className="font-display text-4xl mt-3">
                     {formatBRL(p.priceCents)}
-                    <span className="text-sm font-normal text-muted-foreground">/mês</span>
+                    <span className="text-sm font-sans font-normal text-muted-foreground">
+                      /mês
+                    </span>
                   </div>
-                  <CardDescription>{p.description}</CardDescription>
+                  <CardDescription className="mt-2">
+                    {p.description}
+                  </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm">
                   {Object.entries(p.features).map(([k, v]) => (
-                    <div key={k} className={v ? "" : "text-muted-foreground line-through opacity-60"}>
+                    <div
+                      key={k}
+                      className={
+                        v
+                          ? ""
+                          : "text-muted-foreground line-through opacity-60"
+                      }
+                    >
                       · {FEATURE_LABELS[k as keyof typeof FEATURE_LABELS]}
                     </div>
                   ))}
-                  <div className="pt-3">
+                  <div className="pt-4">
                     <Button asChild className="w-full">
-                      <Link href={`/cadastrar?plan=${p.slug}`}>Escolher {p.name}</Link>
+                      <Link href={`/cadastrar?plan=${p.slug}`}>
+                        Escolher {p.name}
+                      </Link>
                     </Button>
                   </div>
                 </CardContent>
@@ -253,26 +332,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Casos / vídeos placeholder */}
-      <section className="border-b">
-        <div className="container py-20 space-y-10">
+      {/* Casos de uso */}
+      <section className="border-b border-sa-sand/60">
+        <div className="container py-24 space-y-12">
           <header className="max-w-2xl space-y-3">
-            <h2 className="text-3xl font-semibold tracking-tight">Casos de uso</h2>
-            <p className="text-muted-foreground">
-              Exemplos reais de fluxos onde o copiloto economiza horas técnicas.
+            <div className="eyebrow">Em campo</div>
+            <h2 className="display-lg">Casos de uso</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Fluxos típicos em que o copiloto economiza horas técnicas sem abrir
+              mão do rigor.
             </p>
           </header>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {CASES.map((c) => (
-              <div key={c.title} className="surface p-6 space-y-3">
+              <div
+                key={c.title}
+                className="surface p-7 space-y-4 transition hover:border-sa-sage"
+              >
                 <div
-                  className="aspect-video rounded-md bg-gradient-to-br from-primary/30 to-primary/5 grid place-items-center text-primary/70"
+                  className="aspect-video rounded-md bg-gradient-to-br from-sa-mata/30 via-sa-sage/20 to-sa-paper grid place-items-center text-sa-mata/70 dark:text-sa-lichen"
                   aria-hidden
                 >
-                  ▶
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="h-9 w-9"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
                 </div>
-                <div className="font-medium">{c.title}</div>
-                <p className="text-sm text-muted-foreground">{c.text}</p>
+                <div className="font-display text-xl">{c.title}</div>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {c.text}
+                </p>
               </div>
             ))}
           </div>
@@ -280,19 +372,23 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="border-b">
-        <div className="container py-20 grid gap-10 md:grid-cols-2">
+      <section className="border-b border-sa-sand/60">
+        <div className="container py-24 grid gap-12 md:grid-cols-[1fr_1.4fr]">
           <div className="space-y-3 max-w-md">
-            <h2 className="text-3xl font-semibold tracking-tight">Perguntas frequentes</h2>
-            <p className="text-muted-foreground">
-              O que normalmente as equipes técnicas perguntam antes de adotar.
+            <div className="eyebrow">Antes de adotar</div>
+            <h2 className="display-lg">Perguntas frequentes</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              O que normalmente as equipes técnicas perguntam antes de incluir a
+              plataforma no fluxo de trabalho.
             </p>
           </div>
           <dl className="space-y-4">
             {FAQ.map((f) => (
-              <div key={f.q} className="surface p-5">
+              <div key={f.q} className="surface p-6">
                 <dt className="font-medium">{f.q}</dt>
-                <dd className="mt-2 text-sm text-muted-foreground">{f.a}</dd>
+                <dd className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                  {f.a}
+                </dd>
               </div>
             ))}
           </dl>
@@ -300,16 +396,18 @@ export default function HomePage() {
       </section>
 
       {/* CTA final */}
-      <section>
-        <div className="container py-20 text-center space-y-6">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
-            Pronto para acelerar a próxima entrega?
+      <section className="sinergia-curve">
+        <div className="container py-24 text-center space-y-7">
+          <div className="eyebrow">Próximo passo</div>
+          <h2 className="display-lg max-w-3xl mx-auto">
+            Pronto para que a próxima entrega tenha a mesma técnica em menos tempo?
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Crie sua conta gratuita, teste o catálogo de agentes e veja em
-            poucos minutos como o EcoConsultor IA encaixa na sua operação.
+          <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Crie sua conta, teste o catálogo de agentes e veja em poucos minutos
+            como a Sinergia Ambiental encaixa na sua operação — do diagnóstico
+            ao laudo.
           </p>
-          <div className="flex justify-center gap-3">
+          <div className="flex justify-center gap-3 pt-2">
             <Button asChild size="lg">
               <Link href="/cadastrar">Criar conta</Link>
             </Button>

@@ -1,17 +1,23 @@
-# EcoConsultor IA
+# Sinergia Ambiental
 
-Plataforma SaaS de **copiloto técnico para consultoria ambiental** com:
+> Consultoria ambiental com inteligência artificial.
+> *Engenharia que transforma. Natureza que inspira.*
 
-- Site institucional de vendas (homepage, recursos, preços, oferta especial, contato, FAQ).
-- App autenticado com dashboard, catálogo de agentes, análise de arquivos, construtor de estudos, biblioteca técnica, configurações e assinatura.
-- 10 agentes especialistas em áreas distintas (Geral, Legislação, Meio Físico, Vegetação, Fauna, ISO 14000, Efluentes, GIS, Negócios, Consultor Sênior).
-- Análise documental (PDF, DOCX, CSV, TXT): extração, resumo, pontos críticos, checklist, chat contextual e comparação entre versões.
-- Wizard de estudos ambientais com geração assistida por seção e exportação em **Markdown** e **DOCX**.
-- Biblioteca de normas, instruções normativas, resoluções, leis e modelos.
-- 3 planos (Essencial, Profissional, Escala) com **feature gating** centralizado.
-- Camada de **provedores de LLM** plugável (OpenAI, Anthropic e Mock offline), com roteamento por feature/plano/agente, logs de uso e auditoria.
+Plataforma SaaS desenhada como presente técnico para a engenheira ambiental e sanitária **Luana Sales** (Florianópolis/SC), pronta também para comercialização nacional. Reúne, em uma única superfície, agentes especialistas, análise documental e construção assistida de estudos ambientais.
 
-Stack: **Next.js 14 (App Router) + TypeScript + Tailwind** • **Prisma + PostgreSQL** • **iron-session + bcrypt** • storage local (com interface plugável para S3/GCS).
+## O que está dentro
+
+- **Site institucional**: homepage, recursos, planos, oferta especial, contato, FAQ.
+- **App autenticado**: dashboard, catálogo de agentes, análise de arquivos, construtor de estudos, biblioteca técnica, configurações e assinatura.
+- **10 agentes especialistas** com prompts, fontes permitidas, exemplos e limitações próprios — em PT-BR técnico.
+- **Análise documental** (PDF, DOCX, CSV, TXT): extração, resumo, pontos críticos, checklist, chat contextual e comparação entre versões.
+- **Construtor de estudos** com 5 modelos (Simplificado, RCA, RAP, EIA/RIMA, PCA), geração assistida por seção e exportação Markdown/DOCX.
+- **Biblioteca** com normas, instruções normativas, resoluções, leis, checklists e modelos — com destaque para o contexto catarinense.
+- **3 planos com feature gating** centralizado: Essencial, Profissional, Escala.
+- **Camada de LLM plugável**: OpenAI, Anthropic e Mock offline, com roteamento por feature/plano/agente, logs de uso e trilha de auditoria.
+- **Marca completa**: paleta cromática, tipografia (Cormorant Garamond + Inter) e tokens documentados em [`docs/brand/manual-de-marca.md`](docs/brand/manual-de-marca.md).
+
+Stack: **Next.js 14 (App Router) + TypeScript + Tailwind** • **Prisma + PostgreSQL** • **iron-session + bcrypt** • storage local com interface plugável (S3/GCS/R2).
 
 > A IA apoia o consultor — **não substitui** a análise, a assinatura e a responsabilidade do profissional habilitado.
 
@@ -21,25 +27,25 @@ Stack: **Next.js 14 (App Router) + TypeScript + Tailwind** • **Prisma + Postgr
 - Node.js 20+
 - PostgreSQL 14+ (local ou Docker)
 
-Para subir Postgres com Docker:
+Postgres via Docker:
 ```bash
-docker run --name eco-pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16
+docker run --name sinergia-pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16
 ```
 
 ### Instalação
 ```bash
 cp .env.example .env
-# edite .env: DATABASE_URL, IRON_SESSION_PASSWORD (mín. 32 caracteres)
+# edite .env: DATABASE_URL e IRON_SESSION_PASSWORD (mín. 32 caracteres)
 npm install
 npm run db:push        # cria tabelas
 npm run db:seed        # 3 planos + 10 agentes + biblioteca + admin demo
 npm run dev            # http://localhost:3000
 ```
 
-A conta de exemplo criada pelo seed é:
+Conta de exemplo criada pelo seed:
 
-- **Email**: `admin@ecoconsultor.local`
-- **Senha**: `Eco@1234`
+- **E-mail**: `admin@sinergiaambiental.local`
+- **Senha**: `Sinergia@2026`
 - **Plano**: Escala (todas as features liberadas)
 
 ### Variáveis de ambiente
@@ -51,7 +57,9 @@ A conta de exemplo criada pelo seed é:
 | `OPENAI_API_KEY` | não | habilita provider OpenAI |
 | `ANTHROPIC_API_KEY` | não | habilita provider Anthropic |
 | `STORAGE_DIR` | não | onde guardar uploads (padrão `./storage/uploads`) |
-| `NEXT_PUBLIC_APP_NAME` | não | nome de marca exibido |
+| `NEXT_PUBLIC_APP_NAME` | não | "Sinergia Ambiental" |
+| `NEXT_PUBLIC_APP_SHORT_NAME` | não | "Sinergia" |
+| `NEXT_PUBLIC_APP_TAGLINE` | não | tagline exibida |
 | `NEXT_PUBLIC_APP_URL` | não | URL base usada em metadata |
 
 Sem chaves de LLM, o `MockProvider` responde com um modelo de demonstração — é possível navegar pelo app inteiro sem custo.
@@ -75,18 +83,20 @@ Sem chaves de LLM, o `MockProvider` responde com um modelo de demonstração —
 ```
 src/
 ├── app/
-│   ├── (marketing)/        # homepage, recursos, preços, oferta, contato, faq
+│   ├── (marketing)/        # homepage, recursos, planos, oferta, contato, faq
 │   ├── (auth)/             # entrar, cadastrar
-│   ├── app/                # dashboard, agentes, arquivos, estudos, biblioteca, configurações, assinatura
-│   └── api/                # auth, agents, files, studies, library, plans, subscription, contato
+│   ├── app/                # dashboard, agentes, arquivos, estudos, biblioteca,
+│   │                       # configurações, assinatura
+│   └── api/                # auth, agents, files, studies, library, plans,
+│                           # subscription, contato
 ├── components/
-│   ├── ui/                 # primitives (button, card, input, textarea, label, badge)
-│   ├── marketing/          # navbar, footer
-│   └── app/                # sidebar, topbar, agent-card, agent-chat, file-dropzone,
-│                              study-wizard, plan-gate
+│   ├── ui/                 # button, card, input, textarea, label, badge
+│   ├── marketing/          # brand-mark, navbar, footer
+│   └── app/                # sidebar, topbar, agent-card, agent-chat,
+│                           # file-dropzone, study-wizard, plan-gate
 ├── lib/
 │   ├── prisma.ts
-│   ├── auth.ts             # iron-session + bcrypt
+│   ├── auth.ts             # iron-session + bcrypt (cookie sinergia.sid)
 │   ├── session.ts          # requireUser, ensureFeature
 │   ├── plans.ts            # PLANS + feature matrix
 │   ├── agents.ts           # AGENTS (system prompts e metadados)
@@ -99,7 +109,9 @@ src/
 prisma/
 ├── schema.prisma
 └── seed.ts
-storage/uploads/            # criado em runtime
+docs/
+└── brand/manual-de-marca.md    # paleta, tipografia, aplicações
+storage/uploads/                 # criado em runtime
 ```
 
 ### Banco
@@ -123,7 +135,9 @@ Cada chamada registra `UsageLog` (tokens + custo estimado) e ações sensíveis 
 
 ### Feature gating
 
-Centralizado em `src/lib/plans.ts`. Cada feature é uma flag por plano. Backend: `ensureFeature(user, "files.analyze")` retorna 403. UI: `<PlanGate features={...} feature="...">` mostra caminho de upgrade.
+Centralizado em `src/lib/plans.ts`. Cada feature é uma flag por plano.
+Backend: `ensureFeature(user, "files.analyze")` retorna 403.
+UI: `<PlanGate feature="...">` mostra caminho de upgrade.
 
 | Recurso | Essencial | Profissional | Escala |
 |---|---|---|---|
@@ -154,14 +168,30 @@ Centralizado em `src/lib/plans.ts`. Cada feature é uma flag por plano. Backend:
 | GET  | `/api/library` | busca + filtros + facets |
 | POST | `/api/studies` | cria estudo |
 | POST | `/api/studies/[id]/sections` | gera/atualiza seção (POST gera, PUT salva) |
-| GET  | `/api/studies/[id]/export?format=md|docx` | exporta |
+| GET  | `/api/studies/[id]/export?format=md\|docx` | exporta |
 | GET  | `/api/plans` | planos públicos |
 | POST | `/api/subscription` | troca de plano |
 | POST | `/api/contato` | submissão de contato |
 
+## Marca
+
+A identidade está documentada em [`docs/brand/manual-de-marca.md`](docs/brand/manual-de-marca.md). Resumo dos tokens canônicos:
+
+| Token | HEX | Uso |
+|---|---|---|
+| Verde Floresta | `#1F3D2B` | Primária |
+| Verde Mata | `#2E5A3C` | Secundária |
+| Creme Papel | `#F2ECD8` | Fundo |
+| Verde Sálvia | `#7C9A6E` | Acento |
+| Verde Limo Claro | `#C7D9A8` | Realces |
+| Areia Quente | `#E4D8B4` | Separadores |
+| Carvão Vegetal | `#15201A` | Tipografia |
+
+Tipografia: **Cormorant Garamond** (display) · **Inter** (texto) · **JetBrains Mono** (técnico).
+
 ## Roadmap
 
-- **Fase 1 (este entregável)**: site institucional, auth, agentes, análise de arquivos, wizard de estudos, biblioteca textual, planos com gating, MockProvider funcional e OpenAI/Anthropic plugáveis.
+- **Fase 1 (este entregável)**: site institucional, auth, agentes, análise de arquivos, wizard de estudos, biblioteca textual, planos com gating, MockProvider funcional e OpenAI/Anthropic plugáveis, marca completa aplicada.
 - **Fase 2**: streaming de respostas, embeddings + pgvector para busca semântica real, RAG por agente, base de conhecimento por organização.
 - **Fase 3**: Stripe (checkout/webhook), organizações multiusuário, RBAC, convites.
 - **Fase 4**: storage S3, fila para análises longas (BullMQ), painel admin, observabilidade, métricas de qualidade por agente.
@@ -169,7 +199,7 @@ Centralizado em `src/lib/plans.ts`. Cada feature é uma flag por plano. Backend:
 ## Segurança e compliance
 
 - Senhas com bcrypt cost 12.
-- Sessões em cookie `httpOnly`, `sameSite=lax`, `secure` em produção.
+- Sessões em cookie `httpOnly`, `sameSite=lax`, `secure` em produção (`sinergia.sid`).
 - Middleware protege `/app/*` redirecionando ao login.
 - Todas as queries filtram por `userId` (segregação rígida).
 - Uploads: validação de MIME + tamanho, prefixo `userId/` no storage.
@@ -178,8 +208,8 @@ Centralizado em `src/lib/plans.ts`. Cada feature é uma flag por plano. Backend:
 
 ## Originalidade
 
-Marca, copy, paleta, system prompts, modelos de estudo, biblioteca e agentes foram desenhados do zero para este projeto. Nenhum texto, asset ou estrutura foi copiada de produto concorrente.
+Marca, copy, paleta, system prompts, modelos de estudo, biblioteca e agentes foram desenhados do zero para este projeto. Nenhum texto, asset ou estrutura foi copiado de produto concorrente — a inspiração é apenas de posicionamento.
 
 ## Licença
 
-Uso interno do solicitante. Os textos de leis, normas e resoluções citados pertencem aos respectivos órgãos emissores.
+Uso da titular do projeto (Luana Sales) com direito de comercialização. Os textos de leis, normas e resoluções citados pertencem aos respectivos órgãos emissores.

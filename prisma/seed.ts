@@ -118,7 +118,7 @@ const LIBRARY_DOCS = [
   },
   {
     title: "Checklist de licenciamento — Posto revendedor",
-    agency: "EcoConsultor IA",
+    agency: "Sinergia Ambiental",
     type: "checklist",
     topic: "licenciamento",
     reference: "Modelo interno v1",
@@ -128,13 +128,43 @@ const LIBRARY_DOCS = [
   },
   {
     title: "Modelo de matriz de aspectos e impactos (ISO 14001)",
-    agency: "EcoConsultor IA",
+    agency: "Sinergia Ambiental",
     type: "modelo",
     topic: "gestao",
     reference: "Modelo interno v1",
     summary:
       "Planilha modelo para levantamento de aspectos e impactos com critérios de significância.",
     tags: ["iso14001", "aspectos-impactos"],
+  },
+  {
+    title: "Modelo RAPP — Relatório Anual de Atividades Potencialmente Poluidoras",
+    agency: "Sinergia Ambiental",
+    type: "modelo",
+    topic: "gestao",
+    reference: "Modelo interno v1",
+    summary:
+      "Estrutura para preenchimento do RAPP no CTF/IBAMA, com checklist por atividade e roteiro de coleta de dados.",
+    tags: ["rapp", "ctf", "ibama"],
+  },
+  {
+    title: "Modelo PGRS — Plano de Gerenciamento de Resíduos Sólidos",
+    agency: "Sinergia Ambiental",
+    type: "modelo",
+    topic: "residuos",
+    reference: "Modelo interno v1",
+    summary:
+      "Roteiro de PGRS conforme Lei 12.305/2010, com matriz de geração, classificação, destinação e indicadores de monitoramento.",
+    tags: ["pgrs", "residuos", "pnrs"],
+  },
+  {
+    title: "Lei estadual SC 14.675/2009 — Código Estadual do Meio Ambiente",
+    agency: "ALESC",
+    type: "lei",
+    topic: "licenciamento",
+    reference: "Lei nº 14.675, de 13 de abril de 2009",
+    summary:
+      "Institui o Código Estadual do Meio Ambiente de Santa Catarina e o Sistema Estadual de Gestão Ambiental.",
+    tags: ["sc", "ima", "licenciamento-estadual"],
   },
   {
     title: "Lei 9.433/1997 — Política Nacional de Recursos Hídricos",
@@ -240,8 +270,8 @@ async function main() {
   console.log(`  ✓ ${LIBRARY_DOCS.length} documentos da biblioteca`);
 
   // USUÁRIO ADMIN DE EXEMPLO
-  const adminEmail = "admin@ecoconsultor.local";
-  const adminPassword = "Eco@1234";
+  const adminEmail = "admin@sinergiaambiental.local";
+  const adminPassword = "Sinergia@2026";
   const escalaPlan = await prisma.plan.findUnique({ where: { slug: "escala" } });
 
   await prisma.user.upsert({

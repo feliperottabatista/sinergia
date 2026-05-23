@@ -19,7 +19,7 @@ if (!password || password.length < 32) {
 export const sessionOptions: SessionOptions = {
   password:
     password ?? "dev-only-insecure-password-please-set-iron-session-password",
-  cookieName: "ecoconsultor.sid",
+  cookieName: "sinergia.sid",
   cookieOptions: {
     httpOnly: true,
     sameSite: "lax",

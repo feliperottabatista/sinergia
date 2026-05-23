@@ -29,10 +29,11 @@ const FAQ = [
 
 export default function FaqPage() {
   return (
-    <div className="container py-16 max-w-3xl space-y-8">
+    <div className="container py-20 max-w-3xl space-y-10">
       <header className="space-y-3">
-        <h1 className="text-4xl font-semibold tracking-tight">Perguntas frequentes</h1>
-        <p className="text-muted-foreground">
+        <div className="eyebrow">Antes de adotar</div>
+        <h1 className="display-lg">Perguntas frequentes</h1>
+        <p className="text-muted-foreground leading-relaxed">
           Selecionamos as dúvidas mais comuns das equipes técnicas. Para outros
           temas, escreva para nós na página de contato.
         </p>

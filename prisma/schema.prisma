@@ -1,4 +1,4 @@
-// EcoConsultor IA — schema do banco de dados
+// Sinergia Ambiental — schema do banco de dados
 // PostgreSQL + Prisma
 
 generator client {

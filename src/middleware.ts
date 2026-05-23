@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // Verificação leve: somente checa a presença do cookie de sessão.
 // A validação real é feita em /app/layout.tsx via requireUser().
 export function middleware(req: NextRequest) {
-  const hasSession = req.cookies.has("ecoconsultor.sid");
+  const hasSession = req.cookies.has("sinergia.sid");
   if (!hasSession) {
     const url = req.nextUrl.clone();
     url.pathname = "/entrar";

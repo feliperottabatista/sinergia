@@ -6,16 +6,21 @@ export const metadata = { title: "Oferta especial" };
 
 export default function OfferPage() {
   return (
-    <div className="container py-16">
+    <div className="container py-20 sinergia-curve">
       <div className="mx-auto max-w-3xl space-y-6 text-center">
         <Badge variant="warning">Lançamento</Badge>
-        <h1 className="text-4xl font-semibold tracking-tight">
-          3 meses de Profissional pelo valor do Essencial
+        <h1 className="display-xl">
+          Três meses de Profissional
+          <br />
+          <span className="italic text-sa-mata dark:text-sa-lichen">
+            pelo valor do Essencial
+          </span>
         </h1>
-        <p className="text-muted-foreground text-lg">
-          Para consultores que se cadastrarem durante a fase de lançamento.
-          Sem fidelidade — basta criar a conta e escolher o plano Profissional
-          no checkout. O desconto é aplicado automaticamente nos três primeiros ciclos.
+        <p className="text-muted-foreground text-lg leading-relaxed">
+          Cortesia da Sinergia Ambiental para quem se cadastrar durante a fase
+          de lançamento. Sem fidelidade — basta criar a conta e escolher o
+          plano Profissional no checkout. O desconto é aplicado automaticamente
+          nos três primeiros ciclos.
         </p>
       </div>
 
