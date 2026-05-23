@@ -6,7 +6,10 @@
  * Formato:  `pbkdf2$<iter>$<saltHex>$<hashHex>`
  */
 
-const ITER = 210_000;
+// Cloudflare Workers limita PBKDF2 a 100.000 iterações. 100k é o teto da
+// plataforma — abaixo do mínimo OWASP de 600k, mas suficiente para MVP até
+// migrarmos para Argon2id via WASM ou hospedar o auth fora do edge.
+const ITER = 100_000;
 const KEYLEN = 32;
 const SALTLEN = 16;
 const encoder = new TextEncoder();

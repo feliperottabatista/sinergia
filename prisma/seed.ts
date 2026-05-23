@@ -274,16 +274,23 @@ async function main() {
   const ownerPassword = "Sinergia@2026";
   const escalaPlan = await prisma.plan.findUnique({ where: { slug: "escala" } });
 
+  // Hash recalculado a cada seed para garantir compatibilidade com o ITER
+  // suportado pelo runtime (Cloudflare Workers limita PBKDF2 a 100k).
+  const passwordHash = await hashPassword(ownerPassword);
   await prisma.user.upsert({
     where: { email: ownerEmail },
     create: {
       email: ownerEmail,
       name: "Luana Cristina Alves Sales",
       role: "ADMIN",
-      passwordHash: await hashPassword(ownerPassword),
+      passwordHash,
       planId: escalaPlan?.id,
     },
-    update: { planId: escalaPlan?.id, name: "Luana Cristina Alves Sales" },
+    update: {
+      planId: escalaPlan?.id,
+      name: "Luana Cristina Alves Sales",
+      passwordHash,
+    },
   });
   console.log(`  ✓ Titular: ${ownerEmail} / ${ownerPassword} (plano Escala)`);
 
