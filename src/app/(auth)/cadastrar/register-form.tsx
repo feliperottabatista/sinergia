@@ -30,7 +30,7 @@ export function RegisterForm({ initialPlan }: { initialPlan: string }) {
       router.push("/app/dashboard");
       router.refresh();
     } else {
-      const data = await res.json().catch(() => ({}));
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
       setError(data?.error ?? "Falha ao cadastrar.");
       setLoading(false);
     }

@@ -37,7 +37,7 @@ export function WhatsAppContactForm({ agents }: { agents: AgentOption[] }) {
             }),
           });
           if (!res.ok) {
-            const body = await res.json().catch(() => ({}));
+            const body = (await res.json().catch(() => ({}))) as { error?: string };
             throw new Error(body.error ?? "Falha ao cadastrar contato.");
           }
           (e.target as HTMLFormElement).reset();

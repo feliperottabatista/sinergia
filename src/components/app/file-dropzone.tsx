@@ -21,7 +21,7 @@ export function FileDropzone({ parentFileId }: { parentFileId?: string }) {
         if (parentFileId) fd.append("parentFileId", parentFileId);
         const res = await fetch("/api/files/upload", { method: "POST", body: fd });
         if (!res.ok) {
-          const data = await res.json().catch(() => ({}));
+          const data = (await res.json().catch(() => ({}))) as { error?: string };
           throw new Error(data?.error ?? "Falha no upload.");
         }
         toast.success("Arquivo enviado", f.name);

@@ -16,7 +16,7 @@ export function AnalyzeButton({ fileId, status }: { fileId: string; status: stri
     try {
       const res = await fetch(`/api/files/${fileId}/analyze`, { method: "POST" });
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(body.error ?? "Falha na análise.");
       }
       router.refresh();

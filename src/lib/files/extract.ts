@@ -1,31 +1,33 @@
 // Extração de texto de PDF, DOCX, CSV e TXT.
-// Os pacotes pdf-parse e mammoth são CommonJS — usamos require em runtime
-// para evitar problemas de import com ESM.
+//
+// Estratégia de runtime:
+//
+//   - PDF: usa `unpdf` (extractText), que é puro JS e funciona tanto em Node
+//          quanto em Cloudflare Workers/Pages. Substituiu o pdf-parse antigo.
+//   - DOCX: usa `mammoth` (Node only — depende de Buffer/streams). Em Workers,
+//           devolve uma mensagem clara que o usuário precisa converter manualmente
+//           até termos um parser Workers-compatível.
+//   - CSV: csv-parse (puro JS, funciona em todo lugar).
+//   - TXT: leitura nativa.
 
 import { parse as parseCsvSync } from "csv-parse/sync";
 
-export async function extractText(filename: string, mimeType: string, buf: Buffer): Promise<string> {
+export async function extractText(
+  filename: string,
+  mimeType: string,
+  buf: Buffer,
+): Promise<string> {
   const ext = filename.toLowerCase().split(".").pop() ?? "";
 
   if (mimeType === "application/pdf" || ext === "pdf") {
-    // Importa o arquivo interno de pdf-parse para evitar o teste de leitura
-    // que o index.js tenta executar quando require.main === module.
-    // @ts-expect-error — pdf-parse não publica tipos para o submódulo interno.
-    const mod = await import("pdf-parse/lib/pdf-parse.js");
-    const pdfParse = mod.default as (b: Buffer) => Promise<{ text: string }>;
-    const out = await pdfParse(buf);
-    return cleanWhitespace(out.text);
+    return extractPdf(buf);
   }
 
   if (
     mimeType.includes("officedocument.wordprocessingml.document") ||
     ext === "docx"
   ) {
-    const mammoth = (await import("mammoth")) as {
-      extractRawText: (input: { buffer: Buffer }) => Promise<{ value: string }>;
-    };
-    const out = await mammoth.extractRawText({ buffer: buf });
-    return cleanWhitespace(out.value);
+    return extractDocx(buf);
   }
 
   if (mimeType === "text/csv" || ext === "csv") {
@@ -42,6 +44,41 @@ export async function extractText(filename: string, mimeType: string, buf: Buffe
   }
 
   throw new Error(`Tipo de arquivo não suportado: ${mimeType || ext}`);
+}
+
+async function extractPdf(buf: Buffer): Promise<string> {
+  // unpdf é o primeiro PDF parser que funciona em Workers — substitui o
+  // pdf-parse antigo (que tentava carregar um PDF de teste no module init).
+  const { extractText: unpdfExtract, getDocumentProxy } = await import("unpdf");
+  const ab = buf.buffer.slice(
+    buf.byteOffset,
+    buf.byteOffset + buf.byteLength,
+  ) as ArrayBuffer;
+  const pdf = await getDocumentProxy(new Uint8Array(ab));
+  const { text } = await unpdfExtract(pdf, { mergePages: true });
+  return cleanWhitespace(Array.isArray(text) ? text.join("\n\n") : text);
+}
+
+async function extractDocx(buf: Buffer): Promise<string> {
+  // mammoth depende de Buffer/streams do Node — no Workers, devolve um aviso
+  // e o backend pode pedir reenvio do arquivo em PDF/TXT.
+  const isEdgeRuntime =
+    process.env.NEXT_RUNTIME === "edge" || process.env.CF_PAGES === "1";
+
+  if (isEdgeRuntime) {
+    return [
+      "[Extração DOCX indisponível neste ambiente]",
+      "",
+      "O parser de DOCX (mammoth) ainda não roda no runtime do Cloudflare Workers.",
+      "Converta o documento para PDF ou TXT e reenvie — a análise prossegue normalmente.",
+    ].join("\n");
+  }
+
+  const mammoth = (await import("mammoth")) as {
+    extractRawText: (input: { buffer: Buffer }) => Promise<{ value: string }>;
+  };
+  const out = await mammoth.extractRawText({ buffer: buf });
+  return cleanWhitespace(out.value);
 }
 
 function cleanWhitespace(s: string): string {

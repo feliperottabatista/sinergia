@@ -27,7 +27,7 @@ export function ChangePlanButton({
         body: JSON.stringify({ plan: planSlug }),
       });
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(body.error ?? "Falha na troca de plano.");
       }
       toast.success(`Plano alterado para ${planName}`, "Os recursos novos já estão disponíveis.");

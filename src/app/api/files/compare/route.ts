@@ -6,6 +6,7 @@ import { ok, fail, handleError } from "@/lib/api";
 import { compareDocuments } from "@/lib/files/analyze";
 import { extractText } from "@/lib/files/extract";
 import { getStorage } from "@/lib/files/storage";
+import { attachCloudflareBindings } from "@/lib/cloudflare";
 
 const schema = z.object({
   baseId: z.string(),
@@ -13,6 +14,7 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  await attachCloudflareBindings();
   try {
     const user = await requireUserAPI();
     ensureFeature(user, "files.compare");

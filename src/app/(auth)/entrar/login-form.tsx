@@ -28,7 +28,7 @@ export function LoginForm() {
       router.push("/app/dashboard");
       router.refresh();
     } else {
-      const data = await res.json().catch(() => ({}));
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
       setError(data?.error ?? "Falha ao entrar.");
       setLoading(false);
     }

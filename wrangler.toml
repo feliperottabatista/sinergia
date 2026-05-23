@@ -1,0 +1,29 @@
+# wrangler.toml — Cloudflare Pages configuration for Sinergia Ambiental.
+#
+# Este arquivo conecta o deploy ao banco Neon (variável DATABASE_URL), ao
+# bucket R2 de uploads (binding UPLOADS) e às chaves de provedores de IA
+# (secrets via Pages → Settings → Environment Variables).
+#
+# IMPORTANTE: secrets (tokens, senhas, DATABASE_URL) NÃO vão no wrangler.toml
+# — apenas vars públicas. Configure secrets em:
+#   Cloudflare Dashboard → Pages → sinergia-ambiental → Settings → Environment
+#   variables → "Encrypt" para cada chave sensível.
+
+name = "sinergia-ambiental"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+# ---------- Bindings de produção (Preview e Production) ----------
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "sinergia-uploads"
+preview_bucket_name = "sinergia-uploads-preview"
+
+# Vars públicas (visíveis no client). Tudo que é secret vai pelo dashboard.
+[vars]
+NEXT_PUBLIC_APP_NAME = "Sinergia Ambiental"
+NEXT_PUBLIC_APP_SHORT_NAME = "Sinergia"
+NEXT_PUBLIC_APP_TAGLINE = "Consultoria ambiental com inteligência artificial"
+CF_PAGES = "1"

@@ -54,7 +54,7 @@ export function AgentChat({
       });
 
       if (!res.ok || !res.body) {
-        const body = await res.json().catch(() => ({}));
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
         appendAssistant(`Erro: ${body?.error ?? "falha no envio"}`);
         return;
       }

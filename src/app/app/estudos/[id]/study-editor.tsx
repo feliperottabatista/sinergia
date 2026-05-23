@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ObsidianButton } from "./obsidian-button";
+import { NotionButton } from "./notion-button";
 
 interface SectionDef { key: string; title: string; hint: string }
 interface ExistingSection { key: string; title: string; content: string }
@@ -39,8 +40,8 @@ export function StudyEditor({
     });
     setBusy(null);
     if (res.ok) {
-      const data = await res.json();
-      setContent((c) => ({ ...c, [sectionKey]: data.content }));
+      const data = (await res.json()) as { content?: string };
+      setContent((c) => ({ ...c, [sectionKey]: data.content ?? "" }));
     }
   }
 
@@ -68,6 +69,7 @@ export function StudyEditor({
             <a href={`/api/studies/${studyId}/export?format=docx`}>Exportar .docx</a>
           </Button>
           <ObsidianButton studyId={studyId} studyTitle={title} />
+          <NotionButton studyId={studyId} />
         </div>
       </header>
 

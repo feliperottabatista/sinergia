@@ -28,10 +28,13 @@ export function FileChat({ fileId, initial }: { fileId: string; initial: Msg[] }
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: next }),
     });
-    const data = await res.json();
+    const data = (await res.json()) as { text?: string; error?: string };
     setMessages([
       ...next,
-      { role: "assistant", content: res.ok ? data.text : `Erro: ${data?.error ?? "falha"}` },
+      {
+        role: "assistant",
+        content: res.ok ? data.text ?? "" : `Erro: ${data?.error ?? "falha"}`,
+      },
     ]);
     setBusy(false);
   }

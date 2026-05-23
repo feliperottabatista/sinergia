@@ -55,7 +55,7 @@ export function StudyWizard() {
     });
     setSaving(false);
     if (res.ok) {
-      const { id } = await res.json();
+      const { id } = (await res.json()) as { id: string };
       router.push(`/app/estudos/${id}`);
     }
   }

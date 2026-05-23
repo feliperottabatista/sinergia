@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { ensureFeature, requireUserAPI } from "@/lib/session";
 import { ok, fail, handleError } from "@/lib/api";
 import { getStorage } from "@/lib/files/storage";
+import { attachCloudflareBindings } from "@/lib/cloudflare";
 import { extractText } from "@/lib/files/extract";
 import { analyzeDocument } from "@/lib/files/analyze";
 
@@ -10,6 +11,7 @@ export const maxDuration = 60;
 
 export async function POST(_: Request, { params }: { params: { id: string } }) {
   try {
+    await attachCloudflareBindings();
     const user = await requireUserAPI();
     ensureFeature(user, "files.analyze");
 

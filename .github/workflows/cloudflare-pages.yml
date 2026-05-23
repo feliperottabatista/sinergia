@@ -1,0 +1,65 @@
+# Deploy contínuo ao Cloudflare Pages.
+#
+# Pré-requisitos (configurar uma vez no GitHub → Settings → Secrets and variables):
+#   CLOUDFLARE_API_TOKEN        Token criado em Cloudflare → Profile → API Tokens
+#                               com permissão "Cloudflare Pages — Edit"
+#   CLOUDFLARE_ACCOUNT_ID       ID da conta (Cloudflare → Workers & Pages → Account ID)
+#
+# Secrets do app (DATABASE_URL, IRON_SESSION_PASSWORD, ANTHROPIC_API_KEY, …)
+# ficam no dashboard do Cloudflare Pages — não passam pelo GitHub Actions.
+
+name: Deploy → Cloudflare Pages
+
+on:
+  push:
+    branches: [main, claude/env-consulting-saas-3Hvwe]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build Next.js app
+        run: npm run build
+        env:
+          # DATABASE_URL apenas para fazer o Prisma generate aceitar a string.
+          # O runtime real lê do dashboard do Pages.
+          DATABASE_URL: "postgresql://user:pass@host/db"
+          IRON_SESSION_PASSWORD: "ci-only-password-not-used-in-prod-32chars"
+          NEXT_PUBLIC_APP_URL: "https://sinergia.pages.dev"
+
+      - name: Build for Cloudflare Pages
+        run: npx @cloudflare/next-on-pages@1
+        env:
+          DATABASE_URL: "postgresql://user:pass@host/db"
+          IRON_SESSION_PASSWORD: "ci-only-password-not-used-in-prod-32chars"
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy .vercel/output/static --project-name=sinergia-ambiental

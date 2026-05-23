@@ -6,6 +6,10 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { ensureFeature, requireUserAPI } from "@/lib/session";
 import { ok, fail, handleError } from "@/lib/api";
+import {
+  clickUpCredentialsFromEnv,
+  createClickUpTask,
+} from "@/lib/clickup/client";
 
 const schema = z.object({
   title: z.string().min(2).max(160),
@@ -28,6 +32,39 @@ export async function POST(req: NextRequest) {
         status: "in_progress",
       },
     });
+
+    // Integração ClickUp — falha silenciosa para não travar a criação.
+    const cu = clickUpCredentialsFromEnv();
+    if (cu) {
+      try {
+        const task = await createClickUpTask(cu, {
+          title: study.title,
+          template: study.template,
+          projectData: parsed.data.projectData,
+          dueDays: 14,
+        });
+        await prisma.auditLog.create({
+          data: {
+            userId: user.id,
+            action: "study.clickup.created",
+            resource: `study:${study.id}`,
+            metadata: { taskId: task.id, url: task.url },
+          },
+        });
+      } catch (err) {
+        await prisma.auditLog.create({
+          data: {
+            userId: user.id,
+            action: "study.clickup.failed",
+            resource: `study:${study.id}`,
+            metadata: {
+              error: err instanceof Error ? err.message : String(err),
+            },
+          },
+        });
+      }
+    }
+
     return ok({ id: study.id });
   } catch (e) {
     return handleError(e);

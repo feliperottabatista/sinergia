@@ -244,6 +244,27 @@ Tipografia: **Cormorant Garamond** (display) · **Inter** (texto) · **JetBrains
 
 Marca, copy, paleta, system prompts, modelos de estudo, biblioteca e agentes foram desenhados do zero para este projeto. Nenhum texto, asset ou estrutura foi copiado de produto concorrente — a inspiração é apenas de posicionamento.
 
+## Deploy em produção
+
+A plataforma é desenhada para rodar em **Cloudflare Pages + Neon Postgres + R2**.
+Guia completo passo a passo em [`docs/architecture/CLOUDFLARE.md`](docs/architecture/CLOUDFLARE.md) —
+inclui:
+
+- Provisão do Neon (free tier, 0,5 GB).
+- Criação do bucket R2 (10 GB grátis).
+- Conexão do repositório GitHub ao Pages com `nodejs_compat` ativo.
+- Workflow GitHub Actions já incluso (`.github/workflows/cloudflare-pages.yml`)
+  para deploy contínuo + preview por PR.
+- Lista completa de variáveis de ambiente para o painel.
+
+Stack em runtime Workers funciona via `@prisma/adapter-neon` (Postgres),
+binding R2 para storage e `unpdf` para extração de PDF. DOCX entra em
+modo degradado no Workers — o app pede ao usuário converter pra PDF/TXT.
+
+Para deploy em **Vercel** ou **Railway**, o código funciona sem modificação
+(driver TCP Postgres + disco local) — basta apontar `DATABASE_URL` para
+um Postgres tradicional.
+
 ## Empresa
 
 **Sinergia Consultoria Ambiental Ltda.** — ME unipessoal, optante pelo Simples Nacional.

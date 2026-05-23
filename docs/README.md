@@ -18,7 +18,8 @@ docs/
 │                                   chat streaming, análise refinada, mobile, onboarding)
 │                                   + PNGs renderizados em 1600 px
 └── architecture/
-    └── MIGRATION.md                como mover o projeto para outro repositório
+    ├── MIGRATION.md                como mover o projeto para outro repositório
+    └── CLOUDFLARE.md               deploy passo a passo: CF Pages + Neon + R2
 
 public/manual-de-marca/             Deck editorial v1.2 — 27 slides 1920×1080
 ├── index.html                       servido em /manual-de-marca/ (interativo,

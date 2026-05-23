@@ -6,6 +6,11 @@ import { ensureFeature, requireUserAPI } from "@/lib/session";
 import { fail, handleError } from "@/lib/api";
 import { exportDocx, exportMarkdown } from "@/lib/studies/export";
 import { exportObsidianMarkdown } from "@/lib/obsidian/export";
+import {
+  createNotionStudyPage,
+  notionCredentialsFromEnv,
+} from "@/lib/notion/client";
+import { ok } from "@/lib/api";
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   try {
@@ -48,6 +53,33 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
           "Content-Disposition": `attachment; filename="${slug(study.title)}.obsidian.md"`,
         },
       });
+    }
+
+    if (format === "notion") {
+      const creds = notionCredentialsFromEnv();
+      if (!creds) {
+        return fail(
+          400,
+          "Integração com Notion não configurada. Defina NOTION_TOKEN e NOTION_PARENT_PAGE_ID.",
+        );
+      }
+      try {
+        const page = await createNotionStudyPage(creds, payload);
+        await prisma.auditLog.create({
+          data: {
+            userId: user.id,
+            action: "study.notion.created",
+            resource: `study:${study.id}`,
+            metadata: { pageId: page.id, url: page.url },
+          },
+        });
+        return ok({ url: page.url, id: page.id });
+      } catch (err) {
+        return fail(
+          502,
+          `Falha ao criar página no Notion: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
     }
 
     const md = exportMarkdown(payload);

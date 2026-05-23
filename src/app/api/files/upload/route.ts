@@ -3,12 +3,14 @@ import { prisma } from "@/lib/prisma";
 import { ensureFeature, requireUserAPI } from "@/lib/session";
 import { ok, fail, handleError } from "@/lib/api";
 import { getStorage, MAX_UPLOAD_BYTES, SUPPORTED_MIME } from "@/lib/files/storage";
+import { attachCloudflareBindings } from "@/lib/cloudflare";
 import { audit } from "@/lib/ai/logger";
 
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
   try {
+    await attachCloudflareBindings();
     const user = await requireUserAPI();
     ensureFeature(user, "files.analyze");
 
