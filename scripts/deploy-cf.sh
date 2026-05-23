@@ -95,7 +95,8 @@ put_secret() {
 
 put_secret DATABASE_URL "$DATABASE_URL"
 put_secret IRON_SESSION_PASSWORD "$IRON_SESSION_PASSWORD"
-put_secret CF_PAGES "1"
+# CF_PAGES é injetado automaticamente pela plataforma (=1 em runtime).
+# Setar como secret causa "Binding name already in use" no deploy.
 put_secret NEXT_PUBLIC_APP_URL "${NEXT_PUBLIC_APP_URL:-https://${PROJECT_NAME}.pages.dev}"
 put_secret NEXT_PUBLIC_APP_NAME "${NEXT_PUBLIC_APP_NAME:-Sinergia Ambiental}"
 put_secret NEXT_PUBLIC_APP_SHORT_NAME "${NEXT_PUBLIC_APP_SHORT_NAME:-Sinergia}"
