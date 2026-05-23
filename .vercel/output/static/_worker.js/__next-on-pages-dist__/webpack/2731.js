@@ -1,0 +1,1 @@
+var e={},x=(_,f,l)=>(e.__chunk_2731=(g,c,o)=>{"use strict";o.d(c,{S:()=>i,b:()=>n,ok:()=>a});var s=o(9985),u=o(4642);function a(r,t){return s.xk.json(r,t)}function n(r,t){return s.xk.json({error:t},{status:r})}function i(r){return r instanceof u.oo?n(r.status,r.message):(console.error(r),n(500,r instanceof Error?r.message:"Erro interno."))}},e);export{x as __getNamedExports};

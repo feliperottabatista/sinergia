@@ -10,6 +10,8 @@ import { streamChat } from "@/lib/ai/stream";
 import { logUsage } from "@/lib/ai/logger";
 import type { ChatResponse } from "@/lib/ai/types";
 
+export const runtime = "edge";
+
 const schema = z.object({
   conversationId: z.string().optional(),
   messages: z

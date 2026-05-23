@@ -3,6 +3,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Configurações" };
 
 export default async function SettingsPage() {

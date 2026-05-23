@@ -4,6 +4,8 @@ export const dynamic = "force-dynamic";
 import { ok, handleError } from "@/lib/api";
 import { requireUserAPI } from "@/lib/session";
 
+export const runtime = "edge";
+
 export async function GET() {
   try {
     await requireUserAPI();

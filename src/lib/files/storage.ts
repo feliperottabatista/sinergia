@@ -1,5 +1,3 @@
-import crypto from "crypto";
-
 /**
  * Storage com dois adaptadores intercambiáveis:
  *
@@ -30,8 +28,14 @@ class LocalDiskStorage implements Storage {
 
   private async ensureFs() {
     if (!this.fs) {
-      this.fs = await import("node:fs/promises");
-      this.path = await import("node:path");
+      // Esconde `node:fs/promises` e `node:path` do bundler do webpack — em
+      // edge runtime nada disso é carregado. O Function constructor é
+      // opaco para a análise estática que tenta resolver imports estáticos.
+      const dynImport = new Function("m", "return import(m)") as (
+        m: string,
+      ) => Promise<unknown>;
+      this.fs = (await dynImport("node:fs/promises")) as typeof import("node:fs/promises");
+      this.path = (await dynImport("node:path")) as typeof import("node:path");
     }
     return { fs: this.fs!, path: this.path! };
   }
@@ -47,7 +51,7 @@ class LocalDiskStorage implements Storage {
 
   async put(userId: string, filename: string, data: Buffer) {
     const { fs, path } = await this.ensureFs();
-    const id = crypto.randomBytes(16).toString("hex");
+    const id = randomHex(16);
     const safeName = filename.replace(/[^\w.\-]+/g, "_").slice(0, 120);
     const rel = path.posix.join(userId, `${id}-${safeName}`);
     const full = await this.resolve(rel);
@@ -100,7 +104,7 @@ class R2BucketAdapter implements Storage {
   constructor(private bucket: R2Bucket) {}
 
   async put(userId: string, filename: string, data: Buffer) {
-    const id = crypto.randomBytes(16).toString("hex");
+    const id = randomHex(16);
     const safeName = filename.replace(/[^\w.\-]+/g, "_").slice(0, 120);
     const key = `${userId}/${id}-${safeName}`;
     const ab = data.buffer.slice(
@@ -140,6 +144,13 @@ export function getStorage(): Storage {
   const absRoot = root.startsWith("/") ? root : `${cwd}/${root.replace(/^\.\//, "")}`;
   cached = new LocalDiskStorage(absRoot);
   return cached;
+}
+
+/** Web Crypto · funciona em Node, Edge runtime e Workers. */
+function randomHex(bytes: number): string {
+  const buf = new Uint8Array(bytes);
+  crypto.getRandomValues(buf);
+  return Array.from(buf, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 export function resetStorageCache() {

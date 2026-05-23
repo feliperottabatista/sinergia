@@ -1,31 +1,44 @@
-import crypto from "node:crypto";
-
 /**
  * Verifica a assinatura HMAC SHA-256 enviada pela Meta no header
  * X-Hub-Signature-256 (formato: "sha256=<hex>").
+ *
+ * Usa Web Crypto (SubtleCrypto) — funciona em Node 20+, Edge runtime e
+ * Cloudflare Workers sem depender de `node:crypto`.
  *
  * Se WHATSAPP_APP_SECRET não estiver definido, a verificação devolve true
  * para permitir desenvolvimento local — mas em produção a variável é
  * obrigatória e tratada como tal pelo route handler.
  */
-export function verifyWebhookSignature(
+export async function verifyWebhookSignature(
   rawBody: string,
   signatureHeader: string | null,
-): boolean {
+): Promise<boolean> {
   const appSecret = process.env.WHATSAPP_APP_SECRET;
   if (!appSecret) return process.env.NODE_ENV !== "production";
   if (!signatureHeader || !signatureHeader.startsWith("sha256=")) return false;
 
-  const expected = crypto
-    .createHmac("sha256", appSecret)
-    .update(rawBody, "utf8")
-    .digest("hex");
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(appSecret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(rawBody));
+  const expected = Array.from(new Uint8Array(sig), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
 
   const received = signatureHeader.slice("sha256=".length);
-  const a = Buffer.from(expected, "hex");
-  const b = Buffer.from(received, "hex");
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
+  if (expected.length !== received.length) return false;
+
+  // Comparação em tempo constante manual (Web Crypto não expõe timingSafeEqual).
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) {
+    diff |= expected.charCodeAt(i) ^ received.charCodeAt(i);
+  }
+  return diff === 0;
 }
 
 /**

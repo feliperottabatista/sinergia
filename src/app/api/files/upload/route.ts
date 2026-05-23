@@ -6,7 +6,7 @@ import { getStorage, MAX_UPLOAD_BYTES, SUPPORTED_MIME } from "@/lib/files/storag
 import { attachCloudflareBindings } from "@/lib/cloudflare";
 import { audit } from "@/lib/ai/logger";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 export async function POST(req: NextRequest) {
   try {

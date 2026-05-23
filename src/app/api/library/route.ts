@@ -5,6 +5,8 @@ import { ok, handleError } from "@/lib/api";
 import { searchLibrary, listLibraryFacets } from "@/lib/library/search";
 import { NextRequest } from "next/server";
 
+export const runtime = "edge";
+
 export async function GET(req: NextRequest) {
   try {
     await requireUserAPI();

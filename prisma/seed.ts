@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcryptjs";
+import { hashPassword } from "../src/lib/passwords";
 import { AGENTS } from "../src/lib/agents";
 import { PLANS } from "../src/lib/plans";
 
@@ -280,7 +280,7 @@ async function main() {
       email: ownerEmail,
       name: "Luana Cristina Alves Sales",
       role: "ADMIN",
-      passwordHash: await bcrypt.hash(ownerPassword, 12),
+      passwordHash: await hashPassword(ownerPassword),
       planId: escalaPlan?.id,
     },
     update: { planId: escalaPlan?.id, name: "Luana Cristina Alves Sales" },

@@ -8,6 +8,8 @@ import { extractText } from "@/lib/files/extract";
 import { getStorage } from "@/lib/files/storage";
 import { attachCloudflareBindings } from "@/lib/cloudflare";
 
+export const runtime = "edge";
+
 const schema = z.object({
   baseId: z.string(),
   versionId: z.string(),

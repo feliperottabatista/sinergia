@@ -2,6 +2,8 @@ import { requireUser } from "@/lib/session";
 import { PlanGate } from "@/components/app/plan-gate";
 import { StudyWizard } from "@/components/app/study-wizard";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Novo estudo" };
 
 export default async function NewStudyPage() {

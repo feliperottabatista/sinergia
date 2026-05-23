@@ -7,6 +7,8 @@ import { pickModel } from "@/lib/ai/router";
 import { logUsage } from "@/lib/ai/logger";
 import { clampForLLM } from "@/lib/files/extract";
 
+export const runtime = "edge";
+
 const schema = z.object({
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(20000) }))

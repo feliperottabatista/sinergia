@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import { AGENT_AREAS } from "@/lib/agents";
 import { AgentCard } from "@/components/app/agent-card";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Agentes" };
 
 export default async function AgentsPage({

@@ -15,6 +15,8 @@ import { Badge } from "@/components/ui/badge";
 import { Sparkline } from "@/components/app/sparkline";
 import { cn, formatRelative } from "@/lib/utils";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Dashboard" };
 
 const TIPS = [

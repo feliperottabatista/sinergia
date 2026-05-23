@@ -4,6 +4,8 @@ import { requireUser } from "@/lib/session";
 import { findTemplate } from "@/lib/studies/templates";
 import { StudyEditor } from "./study-editor";
 
+export const runtime = "edge";
+
 export default async function StudyDetailPage({ params }: { params: { id: string } }) {
   const user = await requireUser();
   const study = await prisma.study.findFirst({

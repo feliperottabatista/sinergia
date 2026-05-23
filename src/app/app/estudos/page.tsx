@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { formatRelative } from "@/lib/utils";
 import { STUDY_TEMPLATES } from "@/lib/studies/templates";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Estudos Ambientais" };
 
 export default async function StudiesPage() {

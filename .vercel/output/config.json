@@ -1,0 +1,515 @@
+{
+  "version": 3,
+  "routes": [
+    {
+      "src": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$",
+      "headers": {
+        "Location": "/$1"
+      },
+      "status": 308,
+      "continue": true
+    },
+    {
+      "src": "/_next/__private/trace",
+      "dest": "/404",
+      "status": 404,
+      "continue": true
+    },
+    {
+      "src": "/(?!_next/data(?:/|$))(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "x-nextjs-data"
+          }
+        }
+      ],
+      "continue": true
+    },
+    {
+      "src": "/_next/data/(.*)",
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "append",
+          "target": {
+            "key": "x-nextjs-data"
+          },
+          "args": "1"
+        }
+      ],
+      "continue": true
+    },
+    {
+      "src": "/404/?",
+      "status": 404,
+      "continue": true,
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-prerender-revalidate"
+        }
+      ]
+    },
+    {
+      "src": "/500",
+      "status": 500,
+      "continue": true
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/(.*).json",
+      "dest": "/$1",
+      "override": true,
+      "continue": true,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ]
+    },
+    {
+      "src": "^/index(?:/)?",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/",
+      "override": true,
+      "continue": true
+    },
+    {
+      "continue": true,
+      "src": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/app(?:\\/((?:[^\\/#\\?]+?)(?:\\/(?:[^\\/#\\?]+?))*))?(.json)?[\\/#\\?]?$",
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-prerender-revalidate",
+          "value": "b94e49e61f377cf97989940cdc92f7b6"
+        }
+      ],
+      "middlewarePath": "src/middleware",
+      "middlewareRawSrc": [
+        "/app/:path*"
+      ],
+      "override": true
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/Ogfm2G6JH6qbDlkDuOIwr/index.json",
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/((?!_next/)(?:.*[^/]|.*))/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/Ogfm2G6JH6qbDlkDuOIwr/$1.json",
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/index.rsc",
+      "headers": {
+        "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/((?!.+\\.rsc).+?)(?:/)?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/$1.rsc",
+      "headers": {
+        "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/(.*).json",
+      "dest": "/$1",
+      "continue": true,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ]
+    },
+    {
+      "src": "^/index(?:/)?",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/",
+      "continue": true
+    },
+    {
+      "src": "/index(\\.action|\\.rsc)",
+      "dest": "/",
+      "continue": true
+    },
+    {
+      "src": "/\\.prefetch\\.rsc$",
+      "dest": "/__index.prefetch.rsc",
+      "check": true
+    },
+    {
+      "src": "/(.+)/\\.prefetch\\.rsc$",
+      "dest": "/$1.prefetch.rsc",
+      "check": true
+    },
+    {
+      "src": "/\\.rsc$",
+      "dest": "/index.rsc",
+      "check": true
+    },
+    {
+      "src": "/(.+)/\\.rsc$",
+      "dest": "/$1.rsc",
+      "check": true
+    },
+    {
+      "handle": "resource"
+    },
+    {
+      "src": "/.*",
+      "status": 404
+    },
+    {
+      "handle": "miss"
+    },
+    {
+      "src": "/_next/static/.+",
+      "status": 404,
+      "check": true,
+      "dest": "/_next/static/not-found.txt",
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "handle": "rewrite"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/Ogfm2G6JH6qbDlkDuOIwr/index.json",
+      "continue": true
+    },
+    {
+      "src": "^/((?!_next/)(?:.*[^/]|.*))/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/Ogfm2G6JH6qbDlkDuOIwr/$1.json",
+      "continue": true
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/api/agents/(?<nxtPslug>[^/]+?)/chat(?:/)?.json$",
+      "dest": "/api/agents/[slug]/chat?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/api/files/(?<nxtPid>[^/]+?)/analyze(?:/)?.json$",
+      "dest": "/api/files/[id]/analyze?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/api/files/(?<nxtPid>[^/]+?)/chat(?:/)?.json$",
+      "dest": "/api/files/[id]/chat?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/api/studies/(?<nxtPid>[^/]+?)/export(?:/)?.json$",
+      "dest": "/api/studies/[id]/export?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/api/studies/(?<nxtPid>[^/]+?)/sections(?:/)?.json$",
+      "dest": "/api/studies/[id]/sections?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/api/whatsapp/conversations/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/api/whatsapp/conversations/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/app/agentes/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "dest": "/app/agentes/[slug]?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/app/arquivos/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/app/arquivos/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/app/estudos/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/app/estudos/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/app/whatsapp/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/app/whatsapp/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/agents/(?<nxtPslug>[^/]+?)/chat(?:\\.rsc)(?:/)?$",
+      "dest": "/api/agents/[slug]/chat.rsc?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/api/agents/(?<nxtPslug>[^/]+?)/chat(?:/)?$",
+      "dest": "/api/agents/[slug]/chat?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/api/files/(?<nxtPid>[^/]+?)/analyze(?:\\.rsc)(?:/)?$",
+      "dest": "/api/files/[id]/analyze.rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/files/(?<nxtPid>[^/]+?)/analyze(?:/)?$",
+      "dest": "/api/files/[id]/analyze?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/files/(?<nxtPid>[^/]+?)/chat(?:\\.rsc)(?:/)?$",
+      "dest": "/api/files/[id]/chat.rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/files/(?<nxtPid>[^/]+?)/chat(?:/)?$",
+      "dest": "/api/files/[id]/chat?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/studies/(?<nxtPid>[^/]+?)/export(?:\\.rsc)(?:/)?$",
+      "dest": "/api/studies/[id]/export.rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/studies/(?<nxtPid>[^/]+?)/export(?:/)?$",
+      "dest": "/api/studies/[id]/export?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/studies/(?<nxtPid>[^/]+?)/sections(?:\\.rsc)(?:/)?$",
+      "dest": "/api/studies/[id]/sections.rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/studies/(?<nxtPid>[^/]+?)/sections(?:/)?$",
+      "dest": "/api/studies/[id]/sections?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/whatsapp/conversations/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/api/whatsapp/conversations/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/api/whatsapp/conversations/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/api/whatsapp/conversations/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/app/agentes/(?<nxtPslug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/app/agentes/[slug].rsc?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/app/agentes/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/app/agentes/[slug]?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/app/arquivos/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/app/arquivos/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/app/arquivos/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/app/arquivos/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/app/estudos/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/app/estudos/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/app/estudos/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/app/estudos/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/app/whatsapp/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/app/whatsapp/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/app/whatsapp/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/app/whatsapp/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/(.*).json",
+      "headers": {
+        "x-nextjs-matched-path": "/$1"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/_next/data/Ogfm2G6JH6qbDlkDuOIwr/(.*).json",
+      "dest": "__next_data_catchall"
+    },
+    {
+      "handle": "hit"
+    },
+    {
+      "src": "/_next/static/(?:[^/]+/pages|pages|chunks|runtime|css|image|media|Ogfm2G6JH6qbDlkDuOIwr)/.+",
+      "headers": {
+        "cache-control": "public,max-age=31536000,immutable"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "src": "/index(?:/)?",
+      "headers": {
+        "x-matched-path": "/"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "src": "/((?!index$).*?)(?:/)?",
+      "headers": {
+        "x-matched-path": "/$1"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "handle": "error"
+    },
+    {
+      "src": "/.*",
+      "dest": "/404",
+      "status": 404,
+      "headers": {
+        "x-next-error-status": "404"
+      }
+    },
+    {
+      "src": "/.*",
+      "dest": "/500",
+      "status": 500,
+      "headers": {
+        "x-next-error-status": "500"
+      }
+    }
+  ],
+  "images": {
+    "domains": [],
+    "sizes": [
+      640,
+      750,
+      828,
+      1080,
+      1200,
+      1920,
+      2048,
+      3840,
+      16,
+      32,
+      48,
+      64,
+      96,
+      128,
+      256,
+      384
+    ],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "^(?:(?!\\.)(?:(?:(?!(?:^|\\/)\\.).)*?)\\/?)$",
+        "pathname": "^(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$))(?:(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$)).)*?)\\/?)$"
+      }
+    ],
+    "minimumCacheTTL": 60,
+    "formats": [
+      "image/webp"
+    ],
+    "dangerouslyAllowSVG": false,
+    "contentSecurityPolicy": "script-src 'none'; frame-src 'none'; sandbox;",
+    "contentDispositionType": "inline"
+  },
+  "overrides": {
+    "404.html": {
+      "path": "404",
+      "contentType": "text/html; charset=utf-8"
+    },
+    "500.html": {
+      "path": "500",
+      "contentType": "text/html; charset=utf-8"
+    },
+    "_app.rsc.json": {
+      "path": "_app.rsc",
+      "contentType": "application/json"
+    },
+    "_error.rsc.json": {
+      "path": "_error.rsc",
+      "contentType": "application/json"
+    },
+    "_document.rsc.json": {
+      "path": "_document.rsc",
+      "contentType": "application/json"
+    },
+    "404.rsc.json": {
+      "path": "404.rsc",
+      "contentType": "application/json"
+    },
+    "__next_data_catchall.json": {
+      "path": "__next_data_catchall",
+      "contentType": "application/json"
+    },
+    "_next/static/not-found.txt": {
+      "contentType": "text/plain"
+    }
+  },
+  "framework": {
+    "slug": "nextjs",
+    "version": "14.2.15"
+  },
+  "crons": []
+}

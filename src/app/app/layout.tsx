@@ -5,6 +5,8 @@ import { MobileNavDrawer } from "@/components/app/mobile-nav";
 import { Onboarding } from "@/components/app/onboarding";
 import { Toaster } from "@/components/ui/toaster";
 
+export const runtime = "edge";
+
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
   return (

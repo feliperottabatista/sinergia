@@ -4,6 +4,8 @@ export const dynamic = "force-dynamic";
 import { requireUserAPI } from "@/lib/session";
 import { fail, handleError, ok } from "@/lib/api";
 
+export const runtime = "edge";
+
 export async function GET(_req: Request, { params }: { params: { id: string } }) {
   try {
     const user = await requireUserAPI();

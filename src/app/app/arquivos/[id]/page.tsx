@@ -12,6 +12,8 @@ import { CompareButton } from "./compare-button";
 import { InteractiveChecklist } from "./interactive-checklist";
 import { CriticalPointsList } from "./critical-points";
 
+export const runtime = "edge";
+
 export default async function FileDetail({ params }: { params: { id: string } }) {
   const user = await requireUser();
   const file = await prisma.uploadedFile.findFirst({

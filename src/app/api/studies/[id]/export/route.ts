@@ -12,6 +12,8 @@ import {
 } from "@/lib/notion/client";
 import { ok } from "@/lib/api";
 
+export const runtime = "edge";
+
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const user = await requireUserAPI();

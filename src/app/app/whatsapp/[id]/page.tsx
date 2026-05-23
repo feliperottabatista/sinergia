@@ -5,6 +5,8 @@ import { requireUser } from "@/lib/session";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Conversa WhatsApp" };
 
 export default async function WhatsAppConversationPage({

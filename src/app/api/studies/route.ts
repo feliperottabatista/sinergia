@@ -1,6 +1,4 @@
 import { NextRequest } from "next/server";
-
-export const dynamic = "force-dynamic";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -10,6 +8,9 @@ import {
   clickUpCredentialsFromEnv,
   createClickUpTask,
 } from "@/lib/clickup/client";
+
+export const runtime = "edge";
+export const dynamic = "force-dynamic";
 
 const schema = z.object({
   title: z.string().min(2).max(160),

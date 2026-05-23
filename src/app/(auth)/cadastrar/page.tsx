@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { RegisterForm } from "./register-form";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Cadastrar" };
 
 export default function RegisterPage({

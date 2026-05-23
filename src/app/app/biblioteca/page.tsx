@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Biblioteca técnica" };
 
 export default async function LibraryPage({

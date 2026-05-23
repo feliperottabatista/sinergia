@@ -6,7 +6,7 @@ import { attachCloudflareBindings } from "@/lib/cloudflare";
 import { extractText } from "@/lib/files/extract";
 import { analyzeDocument } from "@/lib/files/analyze";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 export const maxDuration = 60;
 
 export async function POST(_: Request, { params }: { params: { id: string } }) {

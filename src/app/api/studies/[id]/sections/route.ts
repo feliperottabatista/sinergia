@@ -5,6 +5,8 @@ import { ensureFeature, requireUserAPI } from "@/lib/session";
 import { ok, fail, handleError } from "@/lib/api";
 import { generateSection } from "@/lib/studies/generate";
 
+export const runtime = "edge";
+
 const genSchema = z.object({
   sectionKey: z.string(),
   extraInstructions: z.string().optional(),

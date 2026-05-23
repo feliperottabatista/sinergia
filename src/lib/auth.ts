@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { getIronSession, type SessionOptions } from "iron-session";
-import bcrypt from "bcryptjs";
+
+export { hashPassword, verifyPassword } from "@/lib/passwords";
 
 export interface SessionData {
   userId?: string;
@@ -9,8 +10,6 @@ export interface SessionData {
 
 const password = process.env.IRON_SESSION_PASSWORD;
 if (!password || password.length < 32) {
-  // Não derruba o build, mas avisa cedo.
-  // Em produção a app exigirá a variável.
   console.warn(
     "[auth] IRON_SESSION_PASSWORD ausente ou curto demais (mín. 32 caracteres).",
   );
@@ -31,12 +30,4 @@ export const sessionOptions: SessionOptions = {
 
 export async function getSession() {
   return getIronSession<SessionData>(cookies(), sessionOptions);
-}
-
-export async function hashPassword(plain: string): Promise<string> {
-  return bcrypt.hash(plain, 12);
-}
-
-export async function verifyPassword(plain: string, hash: string): Promise<boolean> {
-  return bcrypt.compare(plain, hash);
 }

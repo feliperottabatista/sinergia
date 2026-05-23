@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChangePlanButton } from "./change-plan-button";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Assinatura" };
 
 const COMPARE: FeatureKey[] = [

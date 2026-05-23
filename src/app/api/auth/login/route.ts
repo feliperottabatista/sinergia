@@ -5,6 +5,8 @@ import { getSession, verifyPassword } from "@/lib/auth";
 import { ok, fail, handleError } from "@/lib/api";
 import { audit } from "@/lib/ai/logger";
 
+export const runtime = "edge";
+
 const schema = z.object({
   email: z.string().email(),
   password: z.string().min(1),

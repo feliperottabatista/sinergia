@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { verifySubscribeToken, verifyWebhookSignature } from "@/lib/whatsapp/verify";
 import { handleInbound } from "@/lib/whatsapp/handler";
 
+export const runtime = "edge";
+
 /**
  * GET — verificação do webhook (handshake da Meta).
  * Meta envia hub.mode=subscribe + hub.verify_token + hub.challenge e espera
@@ -32,7 +34,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const raw = await req.text();
   const signature = req.headers.get("x-hub-signature-256");
-  if (!verifyWebhookSignature(raw, signature)) {
+  if (!(await verifyWebhookSignature(raw, signature))) {
     return new NextResponse("invalid signature", { status: 401 });
   }
 

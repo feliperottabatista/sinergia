@@ -5,6 +5,8 @@ import { requireUserAPI } from "@/lib/session";
 import { ok, fail, handleError } from "@/lib/api";
 import { audit } from "@/lib/ai/logger";
 
+export const runtime = "edge";
+
 const schema = z.object({ plan: z.enum(["essencial", "profissional", "escala"]) });
 
 export async function POST(req: NextRequest) {

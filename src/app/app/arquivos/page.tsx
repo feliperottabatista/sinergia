@@ -7,6 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { bytes, formatRelative } from "@/lib/utils";
 
+export const runtime = "edge";
+
 export const metadata = { title: "Análise de Arquivos" };
 
 export default async function FilesPage() {

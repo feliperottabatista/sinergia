@@ -7,6 +7,8 @@ import { requireUserAPI } from "@/lib/session";
 import { fail, handleError, ok } from "@/lib/api";
 import { normalizePhone } from "@/lib/whatsapp/client";
 
+export const runtime = "edge";
+
 const upsertSchema = z.object({
   phoneNumber: z.string().min(8),
   name: z.string().optional(),

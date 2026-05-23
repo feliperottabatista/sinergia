@@ -6,6 +6,8 @@ import { requireUser } from "@/lib/session";
 import { planHasFeature } from "@/lib/plans";
 import { PlanGate } from "@/components/app/plan-gate";
 
+export const runtime = "edge";
+
 export default async function AgentDetailPage({ params }: { params: { slug: string } }) {
   const user = await requireUser();
   const agent = await prisma.agent.findUnique({ where: { slug: params.slug } });

@@ -3,6 +3,8 @@ import { getUser } from "@/lib/session";
 export const dynamic = "force-dynamic";
 import { ok } from "@/lib/api";
 
+export const runtime = "edge";
+
 export async function GET() {
   const user = await getUser();
   if (!user) return ok({ user: null });
