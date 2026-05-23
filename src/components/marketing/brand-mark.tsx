@@ -1,97 +1,52 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo da Sinergia Ambiental — v2 (manual de marca v1.3)
+ * Símbolo da Sinergia Ambiental — v3 (manual de marca v1.3)
  *
- * Construção: um único gesto em "S" desenhado com traço de espessura variável,
- * terminando em uma folha estilizada no topo e uma gota d'água na base.
+ * Uma ideia, uma forma:
  *
- * - Topo (folha) ............... vegetação · terra · estudo
- * - Base (gota) ................ recursos hídricos · efluentes · campo
- * - O S do meio ................ inicial de "Sinergia" + meandro de rio em mapa
+ *   • Uma folha confiante, sólida, ligeiramente assimétrica — ponta no topo
+ *     direito, pecíolo embaixo à esquerda. Silhueta natural, sem clichê eco.
+ *   • Uma nervura central em S, recortada da folha em tom Creme Papel.
+ *     Lê-se de três formas simultâneas — a nervura natural da folha, a
+ *     trilha de uma gota d'água escorrendo (recursos hídricos · efluentes,
+ *     a especialidade da titular) e a inicial "S" da Sinergia.
  *
- * Sem círculo de respiração — a marca ganha presença solta, sustentada pela
- * própria geometria. Em fundos escuros, recolore para Verde Limo Claro.
- *
- * Variantes:
- * - `tone="solid"` (padrão): gesto único em Verde Floresta.
- * - `tone="duotone"`: a folha herda Verde Floresta e a gota Verde Sálvia,
- *   reforçando os dois focos da titular.
+ * Sem círculo de respiração, sem elementos secundários. Funciona em 16 px
+ * (a silhueta lê) e em 256 px (a nervura aparece como detalhe). Em modo
+ * escuro a marca inteira recolore para Verde Limo Claro automaticamente.
  */
-export function BrandMark({
-  className,
-  tone = "solid",
-}: {
-  className?: string;
-  tone?: "solid" | "duotone";
-}) {
-  const accent = tone === "duotone" ? "text-sa-sage" : "";
+export function BrandMark({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 64 64"
       className={cn("text-sa-forest dark:text-sa-lichen", className)}
       role="img"
       aria-label="Sinergia Ambiental"
-      fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Folha (terminal superior) — ponta para a direita, vinco interno */}
+      {/* Folha sólida — silhueta assimétrica */}
       <path
         d="M48 6
-           C 56 8, 60 14, 58 22
-           C 56 26, 52 28, 48 28
-           C 44 22, 44 14, 48 6 Z"
+           C 57 9, 61 18, 60 28
+           C 59 40, 52 51, 41 57
+           C 33 60, 25 60, 21 56
+           C 16 51, 14 43, 17 33
+           C 22 19, 33 9, 48 6 Z"
         fill="currentColor"
       />
+
+      {/* Nervura em S — folha + água + inicial */}
       <path
-        d="M50 10 L 52 22"
+        d="M46 13
+           C 35 22, 40 32, 31 40
+           C 24 46, 22 52, 26 55"
         stroke="hsl(var(--sa-paper))"
-        strokeWidth="0.8"
+        strokeWidth="2"
         strokeLinecap="round"
-        opacity="0.45"
+        fill="none"
+        opacity="0.7"
       />
-
-      {/* Gesto principal em S — espessura cheia */}
-      <path
-        d="M48 18
-           C 36 16, 24 18, 18 26
-           C 13 32, 17 38, 28 40
-           L 38 42
-           C 49 44, 53 50, 48 56
-           C 42 62, 28 62, 18 56"
-        stroke="currentColor"
-        strokeWidth="6.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Linha de contorno topográfico — sombreamento técnico sutil */}
-      <path
-        d="M50 22
-           C 38 20, 28 22, 23 28"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.35"
-      />
-
-      {/* Gota d'água (terminal inferior) — espelhada em relação à folha */}
-      <g className={accent}>
-        <path
-          d="M16 58
-             C 8 56, 4 50, 6 42
-             C 8 38, 12 36, 16 36
-             C 20 42, 20 50, 16 58 Z"
-          fill={tone === "duotone" ? "currentColor" : "currentColor"}
-        />
-        <path
-          d="M14 54 C 11 50, 11 46, 14 42"
-          stroke="hsl(var(--sa-paper))"
-          strokeWidth="0.8"
-          strokeLinecap="round"
-          opacity="0.45"
-        />
-      </g>
     </svg>
   );
 }
