@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2200" width="1600" height="2200">
+  <defs>
+    <style>
+      .display { font-family: "Cormorant Garamond", Georgia, serif; }
+      .sans { font-family: "Inter", system-ui, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1600" height="2200" fill="#F2ECD8"/>
+
+  <text class="sans" x="60" y="50" font-size="11" letter-spacing="3" fill="#5B6B5A">SINERGIA AMBIENTAL · PACOTE DE DESIGN · 6 TELAS-CHAVE</text>
+  <text class="display" x="60" y="110" font-size="56" fill="#15201A">Pronto para o Claude Design</text>
+  <line x1="60" y1="140" x2="1540" y2="140" stroke="#E4D8B4"/>
+
+  <!-- Linha 1: Homepage + Dashboard -->
+  <g transform="translate(60, 180)">
+    <rect width="720" height="540" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+    <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">01 · HOMEPAGE</text>
+    <image href="01-homepage.png" x="20" y="48" width="680" height="450" preserveAspectRatio="xMidYMid meet"/>
+    <text class="sans" x="20" y="520" font-size="11" fill="#5B6B5A">site institucional · hero + KPIs + funcionalidades + pricing</text>
+  </g>
+  <g transform="translate(820, 180)">
+    <rect width="720" height="540" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+    <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">02 · DASHBOARD</text>
+    <image href="02-dashboard.png" x="20" y="48" width="680" height="450" preserveAspectRatio="xMidYMid meet"/>
+    <text class="sans" x="20" y="520" font-size="11" fill="#5B6B5A">app · saudação técnica + KPIs com sparkline + painéis recentes</text>
+  </g>
+
+  <!-- Linha 2: Chat + File analysis -->
+  <g transform="translate(60, 750)">
+    <rect width="720" height="540" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+    <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">03 · CHAT COM STREAMING SSE</text>
+    <image href="03-chat-streaming.png" x="20" y="48" width="680" height="450" preserveAspectRatio="xMidYMid meet"/>
+    <text class="sans" x="20" y="520" font-size="11" fill="#5B6B5A">conversa com agente · caret pulsante · contagem de tokens · botão parar</text>
+  </g>
+  <g transform="translate(820, 750)">
+    <rect width="720" height="540" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+    <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">04 · ANÁLISE DE ARQUIVOS REFINADA</text>
+    <image href="04-file-analysis.png" x="20" y="48" width="680" height="450" preserveAspectRatio="xMidYMid meet"/>
+    <text class="sans" x="20" y="520" font-size="11" fill="#5B6B5A">resumo + pontos críticos por severidade + checklist interativo + chat sticky</text>
+  </g>
+
+  <!-- Linha 3: Mobile + Onboarding -->
+  <g transform="translate(60, 1320)">
+    <rect width="720" height="540" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+    <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">05 · MOBILE — DRAWER FECHADO/ABERTO</text>
+    <image href="05-mobile.png" x="20" y="48" width="680" height="450" preserveAspectRatio="xMidYMid meet"/>
+    <text class="sans" x="20" y="520" font-size="11" fill="#5B6B5A">390 × 844 · ícone menu no topbar · backdrop em 40% · ESC fecha</text>
+  </g>
+  <g transform="translate(820, 1320)">
+    <rect width="720" height="540" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+    <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">06 · ONBOARDING — PRIMEIRA SESSÃO</text>
+    <image href="06-onboarding.png" x="20" y="48" width="680" height="450" preserveAspectRatio="xMidYMid meet"/>
+    <text class="sans" x="20" y="520" font-size="11" fill="#5B6B5A">5 passos · stepper · CTA por passo · persiste em localStorage</text>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(60, 1920)">
+    <text class="display" x="0" y="0" font-size="36" fill="#15201A">O que entregar ao Claude Design</text>
+    <g class="sans" fill="#15201A" font-size="14" transform="translate(0, 40)">
+      <text y="20">1. Cole o Bloco A do prompt (<tspan font-family="JetBrains Mono, monospace" font-size="13">docs/brand/design-prompt.md</tspan>) como contexto inicial.</text>
+      <text y="48">2. Importe os 6 SVGs de <tspan font-family="JetBrains Mono, monospace" font-size="13">docs/design/screens/</tspan> direto no Figma — todos vetoriais e editáveis.</text>
+      <text y="76">3. Anexe o manual de marca v1.2 como fonte da verdade da paleta, tipografia e escopo CFT/CRT/TRT.</text>
+      <text y="104">4. Itere por tela usando o Bloco D do prompt (resumo de estilo) em cada nova mensagem.</text>
+    </g>
+    <text class="sans" x="0" y="200" font-size="11" letter-spacing="2" fill="#5B6B5A">
+      SINERGIA CONSULTORIA AMBIENTAL LTDA · FLORIANÓPOLIS · SC · MANUAL DE MARCA V1.2 · BUILD VERDE
+    </text>
+  </g>
+</svg>

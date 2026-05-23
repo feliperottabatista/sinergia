@@ -3,6 +3,11 @@
 > Documento autocontido para colar em ferramentas de design assistido por IA
 > (Figma Make, v0, Claude Design, Galileo). Cada bloco pode ser usado isolado
 > ou em conjunto.
+>
+> **Já existem mockups SVG hi-fi de 6 telas-chave** em `docs/design/screens/`
+> (homepage, dashboard, chat com streaming, análise de arquivos refinada,
+> mobile com drawer, modal de onboarding). Importe direto no Figma — tudo
+> editável. Veja o guia em `docs/design/README.md`.
 
 ---
 

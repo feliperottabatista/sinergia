@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2400" width="1440" height="2400">
+  <defs>
+    <style>
+      .display { font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif; }
+      .sans    { font-family: "Inter", system-ui, sans-serif; }
+      .mono    { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    </style>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <path d="M48 6 C 57 9, 61 18, 60 28 C 59 40, 52 51, 41 57 C 33 60, 25 60, 21 56 C 16 51, 14 43, 17 33 C 22 19, 33 9, 48 6 Z" fill="currentColor"/>
+      <path d="M46 13 C 35 22, 40 32, 31 40 C 24 46, 22 52, 26 55" stroke="#F2ECD8" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+    </symbol>
+  </defs>
+
+  <rect width="1440" height="2400" fill="#F2ECD8"/>
+
+  <!-- NAVBAR -->
+  <g transform="translate(0,0)">
+    <rect width="1440" height="80" fill="#F2ECD8" opacity="0.95"/>
+    <line x1="0" y1="80" x2="1440" y2="80" stroke="#E4D8B4"/>
+    <g transform="translate(120, 26)" color="#1F3D2B">
+      <use href="#mark" width="28" height="28"/>
+      <text x="40" y="22" class="display" font-size="22" fill="#15201A">Sinergia <tspan font-weight="300" fill="#5B6B5A">Ambiental</tspan></text>
+    </g>
+    <g class="sans" font-size="14" fill="#5B6B5A" transform="translate(620, 50)">
+      <text x="0">Início</text>
+      <text x="80">Recursos</text>
+      <text x="170">Planos</text>
+      <text x="245">Empresa</text>
+      <text x="330">Oferta</text>
+      <text x="400">Contato</text>
+    </g>
+    <g transform="translate(1140, 30)">
+      <text class="sans" font-size="13" fill="#5B6B5A" x="0" y="20">Entrar</text>
+      <rect x="60" y="0" width="160" height="38" rx="8" fill="#1F3D2B"/>
+      <text class="sans" font-size="13" font-weight="500" fill="#F2ECD8" x="140" y="24" text-anchor="middle">Criar conta</text>
+    </g>
+  </g>
+
+  <!-- HERO -->
+  <g transform="translate(0, 130)">
+    <text class="sans" x="120" y="20" font-size="11" letter-spacing="3" fill="#5B6B5A">CONSULTORIA AMBIENTAL + INTELIGÊNCIA ARTIFICIAL</text>
+    <text class="display" x="120" y="100" font-size="68" fill="#15201A">Equilíbrio entre</text>
+    <text class="display" x="120" y="170" font-size="68" fill="#15201A">desenvolvimento e</text>
+    <text class="display" x="120" y="240" font-size="68" fill="#15201A">preservação,</text>
+    <text class="display" x="120" y="310" font-size="68" font-style="italic" fill="#2E5A3C">sustentado por inteligência.</text>
+
+    <text class="sans" x="120" y="370" font-size="17" fill="#5B6B5A" font-weight="400">A Sinergia reúne agentes técnicos, análise de documentos e</text>
+    <text class="sans" x="120" y="394" font-size="17" fill="#5B6B5A">construção assistida de RAS, PGRS, RAPP e laudos ambientais</text>
+    <text class="sans" x="120" y="418" font-size="17" fill="#5B6B5A">— em uma única plataforma.</text>
+
+    <g transform="translate(120, 450)">
+      <rect width="200" height="52" rx="10" fill="#1F3D2B"/>
+      <text class="sans" font-size="15" font-weight="500" fill="#F2ECD8" x="80" y="33">Começar agora</text>
+      <text x="170" y="34" font-size="18" fill="#F2ECD8">→</text>
+      <rect x="220" y="0" width="200" height="52" rx="10" fill="none" stroke="#1F3D2B" stroke-width="1.5"/>
+      <text class="sans" font-size="15" font-weight="500" fill="#1F3D2B" x="320" y="33" text-anchor="middle">Conhecer planos</text>
+    </g>
+
+    <g class="sans" fill="#5B6B5A" font-size="13" transform="translate(120, 540)">
+      <text y="0">· Dez agentes com prompts, fontes e limitações próprias</text>
+      <text y="24">· Estudos exportados em Markdown e DOCX prontos para revisão</text>
+      <text y="48">· Interface em PT-BR, modo claro e escuro</text>
+    </g>
+
+    <!-- Card de demonstração do agente -->
+    <g transform="translate(820, 80)">
+      <rect width="500" height="380" rx="14" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <rect x="0" y="0" width="500" height="380" rx="14" fill="none" stroke="#D9CDA8" stroke-width="1" opacity="0.4"/>
+      <text class="sans" x="32" y="40" font-size="10" letter-spacing="2.5" fill="#5B6B5A">AGENTE DE LEGISLAÇÃO AMBIENTAL</text>
+      <rect x="380" y="22" width="90" height="22" rx="11" fill="#E4D8B4"/>
+      <text class="sans" x="425" y="37" font-size="10" letter-spacing="1.5" fill="#5B6B5A" text-anchor="middle">DEMONSTRAÇÃO</text>
+
+      <text class="sans" x="32" y="80" font-size="13" font-weight="600" fill="#15201A">Consultora</text>
+      <text class="sans" x="32" y="105" font-size="14" fill="#15201A">Qual norma se aplica ao lançamento</text>
+      <text class="sans" x="32" y="125" font-size="14" fill="#15201A">de efluente sanitário em corpo classe 2</text>
+      <text class="sans" x="32" y="145" font-size="14" fill="#15201A">em Santa Catarina?</text>
+
+      <text class="sans" x="32" y="190" font-size="13" font-weight="600" fill="#15201A">Agente</text>
+      <text class="sans" x="32" y="215" font-size="14" fill="#5B6B5A">CONAMA 357/2005 (enquadramento) combinada</text>
+      <text class="sans" x="32" y="235" font-size="14" fill="#5B6B5A">com CONAMA 430/2011 (padrões de lançamento),</text>
+      <text class="sans" x="32" y="255" font-size="14" fill="#5B6B5A">observando ainda a Lei estadual 14.675/2009 e</text>
+      <text class="sans" x="32" y="275" font-size="14" fill="#5B6B5A">o regramento do IMA para o corpo receptor.</text>
+      <text class="sans" x="32" y="295" font-size="14" fill="#5B6B5A">Para dimensionamento, encaminho ao</text>
+      <text class="sans" x="32" y="315" font-size="14" fill="#5B6B5A">Agente de Efluentes.</text>
+
+      <line x1="32" y1="340" x2="468" y2="340" stroke="#E4D8B4"/>
+      <text class="sans" x="32" y="360" font-size="11" font-style="italic" fill="#5B6B5A">Resposta de exemplo. Em uso real, é sempre revisada por profissional habilitado.</text>
+    </g>
+  </g>
+
+  <!-- KPIs -->
+  <g transform="translate(0, 760)">
+    <line x1="0" y1="0" x2="1440" y2="0" stroke="#E4D8B4"/>
+    <g transform="translate(120, 60)">
+      <rect width="380" height="160" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="display" x="30" y="80" font-size="64" fill="#1F3D2B">10</text>
+      <text class="sans" x="30" y="115" font-size="14" fill="#5B6B5A">agentes técnicos</text>
+      <text class="sans" x="30" y="135" font-size="14" fill="#5B6B5A">especializados</text>
+    </g>
+    <g transform="translate(530, 60)">
+      <rect width="380" height="160" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="display" x="30" y="80" font-size="64" fill="#1F3D2B">5</text>
+      <text class="sans" x="30" y="115" font-size="14" fill="#5B6B5A">modelos de estudo</text>
+      <text class="sans" x="30" y="135" font-size="14" fill="#5B6B5A">no construtor</text>
+    </g>
+    <g transform="translate(940, 60)">
+      <rect width="380" height="160" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="display" x="30" y="80" font-size="64" fill="#1F3D2B">PT-BR</text>
+      <text class="sans" x="30" y="115" font-size="14" fill="#5B6B5A">interface, normas e</text>
+      <text class="sans" x="30" y="135" font-size="14" fill="#5B6B5A">referências brasileiras</text>
+    </g>
+  </g>
+
+  <!-- FUNCIONALIDADES -->
+  <g transform="translate(0, 1010)">
+    <line x1="0" y1="0" x2="1440" y2="0" stroke="#E4D8B4"/>
+    <text class="sans" x="120" y="80" font-size="11" letter-spacing="3" fill="#5B6B5A">PLATAFORMA</text>
+    <text class="display" x="120" y="135" font-size="44" fill="#15201A">Funcionalidades para a rotina técnica</text>
+
+    <g transform="translate(120, 200)">
+      <g><rect width="395" height="200" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <circle cx="40" cy="42" r="14" fill="none" stroke="#2E5A3C" stroke-width="1.5"/>
+        <text class="display" x="28" y="100" font-size="22" font-weight="500" fill="#15201A">Catálogo de agentes</text>
+        <text class="display" x="28" y="126" font-size="22" font-weight="500" fill="#15201A">especialistas</text>
+        <text class="sans" x="28" y="160" font-size="13" fill="#5B6B5A">Dez copilotos com escopo definido:</text>
+        <text class="sans" x="28" y="178" font-size="13" fill="#5B6B5A">legislação, fauna, efluentes, ISO.</text>
+      </g>
+      <g transform="translate(420, 0)"><rect width="395" height="200" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <rect x="26" y="28" width="28" height="28" rx="3" fill="none" stroke="#2E5A3C" stroke-width="1.5"/>
+        <text class="display" x="28" y="100" font-size="22" font-weight="500" fill="#15201A">Análise técnica</text>
+        <text class="display" x="28" y="126" font-size="22" font-weight="500" fill="#15201A">de documentos</text>
+        <text class="sans" x="28" y="160" font-size="13" fill="#5B6B5A">PDF · DOCX · CSV · TXT. Resumo,</text>
+        <text class="sans" x="28" y="178" font-size="13" fill="#5B6B5A">pontos críticos, checklist e chat.</text>
+      </g>
+      <g transform="translate(840, 0)"><rect width="395" height="200" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <path d="M28 32 L 40 28 L 52 32 L 40 36 Z M 40 36 L 40 56" stroke="#2E5A3C" stroke-width="1.5" fill="none"/>
+        <text class="display" x="28" y="100" font-size="22" font-weight="500" fill="#15201A">Construtor</text>
+        <text class="display" x="28" y="126" font-size="22" font-weight="500" fill="#15201A">de estudos</text>
+        <text class="sans" x="28" y="160" font-size="13" fill="#5B6B5A">LAS · RAS · RCA · PCA · EIA/RIMA</text>
+        <text class="sans" x="28" y="178" font-size="13" fill="#5B6B5A">com exportação .md e .docx.</text>
+      </g>
+    </g>
+    <g transform="translate(120, 430)">
+      <g><rect width="395" height="200" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <path d="M26 28 L 54 28 M 26 38 L 54 38 M 26 48 L 44 48" stroke="#2E5A3C" stroke-width="1.5"/>
+        <text class="display" x="28" y="100" font-size="22" font-weight="500" fill="#15201A">Biblioteca</text>
+        <text class="display" x="28" y="126" font-size="22" font-weight="500" fill="#15201A">técnica viva</text>
+        <text class="sans" x="28" y="160" font-size="13" fill="#5B6B5A">CONAMA · IBAMA · ICMBio · ABNT,</text>
+        <text class="sans" x="28" y="178" font-size="13" fill="#5B6B5A">com filtros por órgão, tema e tipo.</text>
+      </g>
+      <g transform="translate(420, 0)"><rect width="395" height="200" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <path d="M40 24 L 44 32 L 52 32 L 46 38 L 48 46 L 40 42 L 32 46 L 34 38 L 28 32 L 36 32 Z" fill="none" stroke="#2E5A3C" stroke-width="1.5"/>
+        <text class="display" x="28" y="100" font-size="22" font-weight="500" fill="#15201A">Provedores de IA</text>
+        <text class="display" x="28" y="126" font-size="22" font-weight="500" fill="#15201A">plugáveis</text>
+        <text class="sans" x="28" y="160" font-size="13" fill="#5B6B5A">OpenAI · Anthropic · Mock offline.</text>
+        <text class="sans" x="28" y="178" font-size="13" fill="#5B6B5A">Roteamento por feature e plano.</text>
+      </g>
+      <g transform="translate(840, 0)"><rect width="395" height="200" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <path d="M40 26 L 28 32 L 28 44 C 28 50, 34 56, 40 58 C 46 56, 52 50, 52 44 L 52 32 Z" fill="none" stroke="#2E5A3C" stroke-width="1.5"/>
+        <text class="display" x="28" y="100" font-size="22" font-weight="500" fill="#15201A">Auditoria e</text>
+        <text class="display" x="28" y="126" font-size="22" font-weight="500" fill="#15201A">segregação</text>
+        <text class="sans" x="28" y="160" font-size="13" fill="#5B6B5A">Trilha de uso por usuário, isolamento</text>
+        <text class="sans" x="28" y="178" font-size="13" fill="#5B6B5A">de dados, disclaimer em saídas.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- PRICING -->
+  <g transform="translate(0, 1740)">
+    <line x1="0" y1="0" x2="1440" y2="0" stroke="#E4D8B4"/>
+    <text class="sans" x="120" y="80" font-size="11" letter-spacing="3" fill="#5B6B5A">PLANOS</text>
+    <text class="display" x="120" y="135" font-size="44" fill="#15201A">Comece pelo essencial. Cresça sem fricção.</text>
+
+    <g transform="translate(120, 200)">
+      <g><rect width="395" height="380" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <text class="display" x="28" y="55" font-size="26" font-weight="500" fill="#15201A">Essencial</text>
+        <text class="display" x="28" y="120" font-size="46" fill="#15201A">R$ 79<tspan class="sans" font-size="14" font-weight="400" fill="#5B6B5A">/mês</tspan></text>
+        <text class="sans" x="28" y="155" font-size="13" fill="#5B6B5A">Catálogo completo de agentes especialistas.</text>
+        <g class="sans" font-size="13" fill="#15201A">
+          <text x="28" y="195">· Agentes especialistas</text>
+          <text x="28" y="218">· Biblioteca técnica</text>
+          <text x="28" y="241" fill="#A8A8A8" text-decoration="line-through">· Análise de arquivos</text>
+          <text x="28" y="264" fill="#A8A8A8" text-decoration="line-through">· Construtor de estudos</text>
+          <text x="28" y="287" fill="#A8A8A8" text-decoration="line-through">· WhatsApp · Modelo premium</text>
+        </g>
+        <rect x="28" y="320" width="339" height="40" rx="8" fill="#1F3D2B"/>
+        <text class="sans" x="197" y="345" font-size="14" font-weight="500" fill="#F2ECD8" text-anchor="middle">Escolher Essencial</text>
+      </g>
+
+      <g transform="translate(420, 0)">
+        <rect width="395" height="380" rx="12" fill="#FAF6E8" stroke="#2E5A3C" stroke-width="2"/>
+        <rect x="280" y="-12" width="115" height="24" rx="12" fill="#2E5A3C"/>
+        <text class="sans" x="337" y="3" font-size="10" letter-spacing="1.5" fill="#F2ECD8" text-anchor="middle">MAIS ESCOLHIDO</text>
+        <text class="display" x="28" y="55" font-size="26" font-weight="500" fill="#15201A">Profissional</text>
+        <text class="display" x="28" y="120" font-size="46" fill="#15201A">R$ 199<tspan class="sans" font-size="14" font-weight="400" fill="#5B6B5A">/mês</tspan></text>
+        <text class="sans" x="28" y="155" font-size="13" fill="#5B6B5A">Agentes + análise de arquivos + Obsidian.</text>
+        <g class="sans" font-size="13" fill="#15201A">
+          <text x="28" y="195">· Agentes especialistas</text>
+          <text x="28" y="218">· Análise de arquivos</text>
+          <text x="28" y="241">· Comparação entre versões</text>
+          <text x="28" y="264">· Exportar para Obsidian</text>
+          <text x="28" y="287" fill="#A8A8A8" text-decoration="line-through">· Construtor de estudos · WhatsApp</text>
+        </g>
+        <rect x="28" y="320" width="339" height="40" rx="8" fill="#1F3D2B"/>
+        <text class="sans" x="197" y="345" font-size="14" font-weight="500" fill="#F2ECD8" text-anchor="middle">Escolher Profissional</text>
+      </g>
+
+      <g transform="translate(840, 0)">
+        <rect width="395" height="380" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <text class="display" x="28" y="55" font-size="26" font-weight="500" fill="#15201A">Escala</text>
+        <text class="display" x="28" y="120" font-size="46" fill="#15201A">R$ 499<tspan class="sans" font-size="14" font-weight="400" fill="#5B6B5A">/mês</tspan></text>
+        <text class="sans" x="28" y="155" font-size="13" fill="#5B6B5A">Tudo + construtor + WhatsApp + LLM premium.</text>
+        <g class="sans" font-size="13" fill="#15201A">
+          <text x="28" y="195">· Tudo do Profissional</text>
+          <text x="28" y="218">· Construtor de estudos</text>
+          <text x="28" y="241">· Agente Consultor Sênior</text>
+          <text x="28" y="264">· Atendimento via WhatsApp</text>
+          <text x="28" y="287">· Modelo LLM premium · Multiusuário</text>
+        </g>
+        <rect x="28" y="320" width="339" height="40" rx="8" fill="#1F3D2B"/>
+        <text class="sans" x="197" y="345" font-size="14" font-weight="500" fill="#F2ECD8" text-anchor="middle">Escolher Escala</text>
+      </g>
+    </g>
+  </g>
+</svg>

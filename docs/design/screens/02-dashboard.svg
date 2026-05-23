@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1100" width="1440" height="1100">
+  <defs>
+    <style>
+      .display { font-family: "Cormorant Garamond", Georgia, serif; }
+      .sans { font-family: "Inter", system-ui, sans-serif; }
+      .mono { font-family: "JetBrains Mono", monospace; }
+    </style>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <path d="M48 6 C 57 9, 61 18, 60 28 C 59 40, 52 51, 41 57 C 33 60, 25 60, 21 56 C 16 51, 14 43, 17 33 C 22 19, 33 9, 48 6 Z" fill="currentColor"/>
+      <path d="M46 13 C 35 22, 40 32, 31 40 C 24 46, 22 52, 26 55" stroke="#F2ECD8" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+    </symbol>
+  </defs>
+
+  <rect width="1440" height="1100" fill="#F2ECD8"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="256" height="1100" fill="#FAF6E8"/>
+  <line x1="256" y1="0" x2="256" y2="1100" stroke="#E4D8B4"/>
+  <g transform="translate(20, 24)" color="#1F3D2B">
+    <use href="#mark" width="28" height="28"/>
+    <text class="display" x="40" y="22" font-size="18" fill="#15201A">Sinergia <tspan font-weight="300" fill="#5B6B5A">Ambiental</tspan></text>
+  </g>
+  <line x1="0" y1="64" x2="256" y2="64" stroke="#E4D8B4"/>
+
+  <g class="sans" font-size="13" transform="translate(0, 80)">
+    <g><rect x="12" y="0" width="232" height="40" rx="6" fill="#F2ECD8"/>
+      <rect x="0" y="6" width="3" height="28" fill="#C7D9A8"/>
+      <text x="24" y="26" fill="#1F3D2B" font-weight="500">⚏  Dashboard</text>
+    </g>
+    <text x="24" y="76" fill="#5B6B5A">○  Agentes</text>
+    <text x="24" y="116" fill="#5B6B5A">○  Análise de arquivos</text>
+    <text x="24" y="156" fill="#5B6B5A">○  Estudos ambientais</text>
+    <text x="24" y="196" fill="#5B6B5A">○  Biblioteca</text>
+    <text x="24" y="236" fill="#5B6B5A">○  WhatsApp</text>
+    <text x="24" y="276" fill="#5B6B5A">○  Configurações</text>
+    <text x="24" y="316" fill="#5B6B5A">○  Assinatura</text>
+  </g>
+
+  <line x1="0" y1="1040" x2="256" y2="1040" stroke="#E4D8B4"/>
+  <text class="sans" x="20" y="1066" font-size="11" font-style="italic" fill="#5B6B5A">A IA apoia o consultor —</text>
+  <text class="sans" x="20" y="1082" font-size="11" font-style="italic" fill="#5B6B5A">não substitui a assinatura técnica.</text>
+
+  <!-- Topbar -->
+  <rect x="256" y="0" width="1184" height="64" fill="#F2ECD8" opacity="0.95"/>
+  <line x1="256" y1="64" x2="1440" y2="64" stroke="#E4D8B4"/>
+  <text class="sans" x="288" y="40" font-size="13" fill="#5B6B5A">Olá, <tspan font-weight="500" fill="#15201A">Luana Cristina</tspan></text>
+  <g transform="translate(1240, 14)">
+    <rect width="80" height="32" rx="16" fill="#E4D8B4"/>
+    <text class="sans" x="40" y="20" font-size="11" letter-spacing="0.5" fill="#5B6B5A" text-anchor="middle">Escala</text>
+  </g>
+  <circle cx="1352" cy="32" r="14" fill="none" stroke="#5B6B5A" stroke-width="1"/>
+  <text class="sans" x="1380" y="36" font-size="12" fill="#5B6B5A">Sair</text>
+
+  <!-- Header — saudação técnica -->
+  <g transform="translate(288, 100)">
+    <text class="sans" x="0" y="0" font-size="11" letter-spacing="2.5" fill="#5B6B5A">BOM DIA · CAMPO ABERTO</text>
+    <text class="display" x="0" y="60" font-size="44" fill="#15201A">Olá, <tspan font-style="italic" fill="#2E5A3C">Luana</tspan>.</text>
+    <text class="sans" x="0" y="100" font-size="14" fill="#5B6B5A">Em corpos receptores classe 2 (SC), valem CONAMA 357/05 + 430/11 + Lei estadual 14.675/09.</text>
+  </g>
+
+  <!-- KPI cards -->
+  <g transform="translate(288, 240)">
+    <!-- Tokens com sparkline -->
+    <g><rect width="270" height="150" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">TOKENS ESTE MÊS</text>
+      <text class="display" x="20" y="92" font-size="36" fill="#15201A">847,231</text>
+      <!-- sparkline -->
+      <g transform="translate(160, 70)" color="#2E5A3C">
+        <path d="M 0 28 L 16 22 L 32 14 L 48 18 L 64 10 L 80 6 L 96 2"
+              stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 0 28 L 16 22 L 32 14 L 48 18 L 64 10 L 80 6 L 96 2 L 96 36 L 0 36 Z"
+              fill="currentColor" opacity="0.15"/>
+        <circle cx="96" cy="2" r="2.5" fill="currentColor"/>
+      </g>
+      <rect x="20" y="110" width="230" height="6" rx="3" fill="#E4D8B4"/>
+      <rect x="20" y="110" width="158" height="6" rx="3" fill="#2E5A3C"/>
+      <text class="sans" x="20" y="135" font-size="11" fill="#5B6B5A">68% de 1.250.000</text>
+    </g>
+
+    <g transform="translate(290, 0)">
+      <rect width="270" height="150" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">CONVERSAS COM AGENTES</text>
+      <circle cx="245" cy="28" r="12" fill="none" stroke="#5B6B5A" stroke-width="1"/>
+      <text class="display" x="20" y="92" font-size="36" fill="#15201A">5</text>
+      <text class="sans" x="20" y="135" font-size="11" fill="#5B6B5A">última: 12 min atrás</text>
+    </g>
+
+    <g transform="translate(580, 0)">
+      <rect width="270" height="150" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">ARQUIVOS ANALISADOS</text>
+      <rect x="234" y="20" width="20" height="20" rx="3" fill="none" stroke="#5B6B5A" stroke-width="1"/>
+      <text class="display" x="20" y="92" font-size="36" fill="#15201A">12</text>
+      <text class="sans" x="20" y="135" font-size="11" fill="#5B6B5A">Posto Atalho — Anexo III...</text>
+    </g>
+
+    <g transform="translate(870, 0)">
+      <rect width="270" height="150" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">ESTUDOS EM ANDAMENTO</text>
+      <path d="M 240 20 L 252 18 L 252 30 L 234 32 Z M 234 32 L 234 44" stroke="#5B6B5A" stroke-width="1" fill="none"/>
+      <text class="display" x="20" y="92" font-size="36" fill="#15201A">3</text>
+      <text class="sans" x="20" y="135" font-size="11" fill="#5B6B5A">PGRS — Construtora Catarinense</text>
+    </g>
+  </g>
+
+  <!-- Atalhos -->
+  <g transform="translate(288, 430)">
+    <text class="sans" x="0" y="0" font-size="11" letter-spacing="2.5" fill="#5B6B5A">ATALHOS</text>
+    <g transform="translate(0, 22)">
+      <rect width="370" height="80" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <rect x="20" y="20" width="40" height="40" rx="6" fill="#F2ECD8"/>
+      <text x="40" y="46" text-anchor="middle" fill="#2E5A3C" font-size="18">✦</text>
+      <text class="sans" x="76" y="38" font-size="14" font-weight="500" fill="#15201A">Iniciar nova conversa</text>
+      <text class="sans" x="76" y="58" font-size="11" fill="#5B6B5A">Escolher um agente especialista</text>
+      <text x="350" y="46" font-size="18" fill="#5B6B5A">→</text>
+    </g>
+    <g transform="translate(390, 22)">
+      <rect width="370" height="80" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <rect x="20" y="20" width="40" height="40" rx="6" fill="#F2ECD8"/>
+      <rect x="32" y="32" width="16" height="16" fill="none" stroke="#2E5A3C" stroke-width="1.5"/>
+      <text class="sans" x="76" y="38" font-size="14" font-weight="500" fill="#15201A">Analisar novo arquivo</text>
+      <text class="sans" x="76" y="58" font-size="11" fill="#5B6B5A">PDF, DOCX, CSV ou TXT</text>
+      <text x="350" y="46" font-size="18" fill="#5B6B5A">→</text>
+    </g>
+    <g transform="translate(780, 22)">
+      <rect width="370" height="80" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <rect x="20" y="20" width="40" height="40" rx="6" fill="#F2ECD8"/>
+      <path d="M 40 32 L 44 38 L 36 38 Z M 36 40 L 36 48" stroke="#2E5A3C" stroke-width="1.5" fill="none"/>
+      <text class="sans" x="76" y="38" font-size="14" font-weight="500" fill="#15201A">Começar um estudo</text>
+      <text class="sans" x="76" y="58" font-size="11" fill="#5B6B5A">LAS · RAS · PCA · RAPP · EIA/RIMA</text>
+      <text x="350" y="46" font-size="18" fill="#5B6B5A">→</text>
+    </g>
+  </g>
+
+  <!-- Painéis: Conversas + Arquivos -->
+  <g transform="translate(288, 580)">
+    <!-- Conversas recentes -->
+    <g>
+      <rect width="570" height="380" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="display" x="24" y="34" font-size="20" fill="#15201A">Conversas recentes</text>
+      <text class="sans" x="24" y="54" font-size="11" fill="#5B6B5A">Últimas interações com os agentes</text>
+      <text class="sans" x="546" y="34" font-size="11" fill="#5B6B5A" text-anchor="end">ver todos →</text>
+
+      <g transform="translate(24, 80)">
+        <rect width="522" height="62" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="13" font-weight="500" fill="#15201A">Outorga para captação de poço tubular</text>
+        <text class="sans" x="14" y="40" font-size="11" fill="#5B6B5A">Agente de Meio Físico · 12 min atrás</text>
+        <text class="sans" x="14" y="55" font-size="11" font-style="italic" fill="#5B6B5A">Para captação maior que 4 L/s no aquífero...</text>
+      </g>
+      <g transform="translate(24, 152)">
+        <rect width="522" height="62" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="13" font-weight="500" fill="#15201A">CONAMA 430 vs Lei estadual SC</text>
+        <text class="sans" x="14" y="40" font-size="11" fill="#5B6B5A">Agente de Efluentes · 1 h atrás</text>
+        <text class="sans" x="14" y="55" font-size="11" font-style="italic" fill="#5B6B5A">A Lei 14.675/09 traz parâmetros mais restritivos...</text>
+      </g>
+      <g transform="translate(24, 224)">
+        <rect width="522" height="62" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="13" font-weight="500" fill="#15201A">PGRS para indústria têxtil</text>
+        <text class="sans" x="14" y="40" font-size="11" fill="#5B6B5A">Agente Geral Ambiental · ontem</text>
+        <text class="sans" x="14" y="55" font-size="11" font-style="italic" fill="#5B6B5A">A matriz de classificação ABNT 10.004 organiza os...</text>
+      </g>
+      <g transform="translate(24, 296)">
+        <rect width="522" height="62" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="13" font-weight="500" fill="#15201A">Sobreposição de APP no CAR</text>
+        <text class="sans" x="14" y="40" font-size="11" fill="#5B6B5A">Agente de Geoprocessamento · 2 dias atrás</text>
+        <text class="sans" x="14" y="55" font-size="11" font-style="italic" fill="#5B6B5A">No QGIS você pode rodar o buffer e cruzar com a...</text>
+      </g>
+    </g>
+
+    <!-- Arquivos recentes -->
+    <g transform="translate(590, 0)">
+      <rect width="560" height="380" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="display" x="24" y="34" font-size="20" fill="#15201A">Arquivos recentes</text>
+      <text class="sans" x="24" y="54" font-size="11" fill="#5B6B5A">Últimos uploads</text>
+      <text class="sans" x="536" y="34" font-size="11" fill="#5B6B5A" text-anchor="end">ver todos →</text>
+
+      <g transform="translate(24, 80)">
+        <rect width="512" height="62" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="13" font-weight="500" fill="#15201A">Laudo de monitoramento de efluentes — 2025-Q1.pdf</text>
+        <text class="sans" x="14" y="40" font-size="11" fill="#5B6B5A">12 min atrás</text>
+        <rect x="430" y="14" width="68" height="20" rx="10" fill="#C7D9A8"/>
+        <text class="sans" x="464" y="28" font-size="10" fill="#3E7A4E" text-anchor="middle">analyzed</text>
+      </g>
+      <g transform="translate(24, 152)">
+        <rect width="512" height="62" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="13" font-weight="500" fill="#15201A">RAPP 2024 — versão revisada.docx</text>
+        <text class="sans" x="14" y="40" font-size="11" fill="#5B6B5A">1 dia atrás</text>
+        <rect x="430" y="14" width="68" height="20" rx="10" fill="#C7D9A8"/>
+        <text class="sans" x="464" y="28" font-size="10" fill="#3E7A4E" text-anchor="middle">analyzed</text>
+      </g>
+      <g transform="translate(24, 224)">
+        <rect width="512" height="62" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="13" font-weight="500" fill="#15201A">PGRS — Construtora Catarinense.pdf</text>
+        <text class="sans" x="14" y="40" font-size="11" fill="#5B6B5A">2 dias atrás</text>
+        <rect x="430" y="14" width="68" height="20" rx="10" fill="#E4D8B4"/>
+        <text class="sans" x="464" y="28" font-size="10" fill="#5B6B5A" text-anchor="middle">extracting</text>
+      </g>
+      <g transform="translate(24, 296)">
+        <rect width="512" height="62" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="13" font-weight="500" fill="#15201A">Outorga DNAEE — Posto Atalho.pdf</text>
+        <text class="sans" x="14" y="40" font-size="11" fill="#5B6B5A">3 dias atrás</text>
+        <rect x="430" y="14" width="68" height="20" rx="10" fill="#C7D9A8"/>
+        <text class="sans" x="464" y="28" font-size="10" fill="#3E7A4E" text-anchor="middle">analyzed</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- WhatsApp -->
+  <g transform="translate(870, 240)">
+    <rect width="280" height="150" rx="12" fill="#FAF6E8" stroke="#E4D8B4" opacity="0"/>
+  </g>
+</svg>

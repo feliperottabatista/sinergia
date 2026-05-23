@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1100" width="1440" height="1100">
+  <defs>
+    <style>
+      .display { font-family: "Cormorant Garamond", Georgia, serif; }
+      .sans { font-family: "Inter", system-ui, sans-serif; }
+      .mono { font-family: "JetBrains Mono", monospace; }
+    </style>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <path d="M48 6 C 57 9, 61 18, 60 28 C 59 40, 52 51, 41 57 C 33 60, 25 60, 21 56 C 16 51, 14 43, 17 33 C 22 19, 33 9, 48 6 Z" fill="currentColor"/>
+      <path d="M46 13 C 35 22, 40 32, 31 40 C 24 46, 22 52, 26 55" stroke="#F2ECD8" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+    </symbol>
+  </defs>
+
+  <rect width="1440" height="1100" fill="#F2ECD8"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="256" height="1100" fill="#FAF6E8"/>
+  <line x1="256" y1="0" x2="256" y2="1100" stroke="#E4D8B4"/>
+  <g transform="translate(20, 24)" color="#1F3D2B">
+    <use href="#mark" width="28" height="28"/>
+    <text class="display" x="40" y="22" font-size="18" fill="#15201A">Sinergia <tspan font-weight="300" fill="#5B6B5A">Ambiental</tspan></text>
+  </g>
+  <line x1="0" y1="64" x2="256" y2="64" stroke="#E4D8B4"/>
+  <g class="sans" font-size="13" transform="translate(0, 80)">
+    <text x="24" y="26" fill="#5B6B5A">⚏  Dashboard</text>
+    <text x="24" y="66" fill="#5B6B5A">○  Agentes</text>
+    <g><rect x="12" y="90" width="232" height="40" rx="6" fill="#F2ECD8"/>
+      <rect x="0" y="96" width="3" height="28" fill="#C7D9A8"/>
+      <text x="24" y="116" fill="#1F3D2B" font-weight="500">●  Análise de arquivos</text>
+    </g>
+    <text x="24" y="156" fill="#5B6B5A">○  Estudos ambientais</text>
+    <text x="24" y="196" fill="#5B6B5A">○  Biblioteca</text>
+    <text x="24" y="236" fill="#5B6B5A">○  WhatsApp</text>
+  </g>
+
+  <!-- Topbar -->
+  <line x1="256" y1="64" x2="1440" y2="64" stroke="#E4D8B4"/>
+  <text class="sans" x="288" y="40" font-size="13" fill="#5B6B5A">Olá, <tspan font-weight="500" fill="#15201A">Luana Cristina</tspan></text>
+
+  <!-- Header arquivo -->
+  <g transform="translate(288, 96)">
+    <text class="sans" x="0" y="0" font-size="11" fill="#5B6B5A">← Voltar aos arquivos</text>
+    <g transform="translate(0, 20)">
+      <rect width="56" height="56" rx="8" fill="#FAF6E8"/>
+      <text class="sans" x="28" y="36" font-size="20" fill="#2E5A3C" text-anchor="middle">📄</text>
+    </g>
+    <text class="display" x="76" y="50" font-size="32" fill="#15201A">Laudo de monitoramento de efluentes — 2025-Q1.pdf</text>
+    <text class="mono" x="76" y="74" font-size="11" fill="#5B6B5A">2.4 MB · application/pdf · enviado 12 min atrás</text>
+
+    <g transform="translate(990, 28)">
+      <rect width="80" height="28" rx="14" fill="#C7D9A8"/>
+      <text class="sans" x="40" y="18" font-size="11" fill="#3E7A4E" text-anchor="middle">analyzed</text>
+    </g>
+    <g transform="translate(1085, 24)">
+      <rect width="120" height="36" rx="8" fill="#1F3D2B"/>
+      <text class="sans" x="60" y="22" font-size="13" font-weight="500" fill="#F2ECD8" text-anchor="middle">✦ Reanalisar</text>
+    </g>
+  </g>
+
+  <!-- Conteúdo principal -->
+  <!-- Coluna esquerda (Resumo + Pontos críticos + Checklist) -->
+  <g transform="translate(288, 220)">
+    <!-- Resumo -->
+    <g>
+      <rect width="720" height="220" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">RESUMO EXECUTIVO</text>
+      <text class="display" x="20" y="62" font-size="22" fill="#15201A">Síntese técnica</text>
+      <text x="690" y="32" font-size="14" fill="#2E5A3C">✦</text>
+
+      <text class="sans" x="20" y="98" font-size="13" fill="#15201A">Documento de monitoramento trimestral de efluentes da ETE do Posto Atalho (Florianópolis/SC).</text>
+      <text class="sans" x="20" y="120" font-size="13" fill="#15201A">Resultados de 13 parâmetros (DBO, DQO, óleos e graxas, pH, sólidos sedimentáveis, surfactantes,</text>
+      <text class="sans" x="20" y="142" font-size="13" fill="#15201A">fenóis, metais), com 4 coletas mensais. Conformidade geral com CONAMA 430/2011, mas com</text>
+      <text class="sans" x="20" y="164" font-size="13" fill="#15201A">duas medições de óleos e graxas próximas ao limite e variação de pH a investigar.</text>
+      <text class="sans" x="20" y="186" font-size="13" fill="#15201A">Apresentado em formato compatível com protocolo no IMA.</text>
+    </g>
+
+    <!-- Pontos críticos -->
+    <g transform="translate(0, 245)">
+      <rect width="720" height="320" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">PONTOS CRÍTICOS</text>
+      <text class="display" x="20" y="62" font-size="22" fill="#15201A">O que merece atenção</text>
+      <rect x="664" y="14" width="36" height="22" rx="11" fill="#E4D8B4"/>
+      <text class="sans" x="682" y="29" font-size="11" fill="#5B6B5A" text-anchor="middle">4</text>
+
+      <!-- Contadores de severidade -->
+      <g class="sans" font-size="11" fill="#5B6B5A" transform="translate(20, 86)">
+        <circle cx="4" cy="0" r="3" fill="#A24A37"/>
+        <text x="14" y="4">1 risco alto</text>
+        <circle cx="104" cy="0" r="3" fill="#B58A3A"/>
+        <text x="114" y="4">2 atenção</text>
+        <circle cx="184" cy="0" r="3" fill="#3E7A4E"/>
+        <text x="194" y="4">1 observação</text>
+      </g>
+
+      <!-- Item alto -->
+      <g transform="translate(20, 108)">
+        <rect width="680" height="56" rx="6" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <rect x="0" y="0" width="4" height="56" fill="#A24A37"/>
+        <text class="sans" x="16" y="24" font-size="13" font-weight="500" fill="#15201A">Variação anormal de pH na coleta de fevereiro</text>
+        <rect x="500" y="10" width="100" height="20" rx="10" fill="#A24A37" opacity="0.15"/>
+        <text class="sans" x="550" y="24" font-size="9" letter-spacing="1.5" fill="#A24A37" text-anchor="middle">⚠ RISCO ALTO</text>
+        <text class="sans" x="16" y="44" font-size="11" fill="#5B6B5A">pH = 9.2 — acima do limite CONAMA 430 (5 a 9). Investigar fonte e reportar ao IMA.</text>
+      </g>
+
+      <!-- Item médio -->
+      <g transform="translate(20, 174)">
+        <rect width="680" height="56" rx="6" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <rect x="0" y="0" width="4" height="56" fill="#B58A3A"/>
+        <text class="sans" x="16" y="24" font-size="13" font-weight="500" fill="#15201A">Óleos e graxas próximos ao limite (45/50 mg/L)</text>
+        <rect x="500" y="10" width="100" height="20" rx="10" fill="#B58A3A" opacity="0.15"/>
+        <text class="sans" x="550" y="24" font-size="9" letter-spacing="1.5" fill="#B58A3A" text-anchor="middle">▲ ATENÇÃO</text>
+        <text class="sans" x="16" y="44" font-size="11" fill="#5B6B5A">Duas medições em 90% do limite. Avaliar separador de gordura e frequência de limpeza.</text>
+      </g>
+
+      <!-- Item baixo -->
+      <g transform="translate(20, 240)">
+        <rect width="680" height="56" rx="6" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <rect x="0" y="0" width="4" height="56" fill="#3E7A4E"/>
+        <text class="sans" x="16" y="24" font-size="13" font-weight="500" fill="#15201A">Faltam dados de medição da semana 3 de janeiro</text>
+        <rect x="500" y="10" width="100" height="20" rx="10" fill="#3E7A4E" opacity="0.15"/>
+        <text class="sans" x="550" y="24" font-size="9" letter-spacing="1.5" fill="#3E7A4E" text-anchor="middle">○ OBSERVAÇÃO</text>
+        <text class="sans" x="16" y="44" font-size="11" fill="#5B6B5A">Justificar lacuna no laudo ou substituir por medição adicional na sequência.</text>
+      </g>
+    </g>
+
+    <!-- Checklist -->
+    <g transform="translate(0, 590)">
+      <rect width="720" height="280" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">CHECKLIST DE CONFORMIDADE</text>
+      <text class="display" x="20" y="62" font-size="22" fill="#15201A">Para conferência</text>
+
+      <!-- Barra de progresso -->
+      <g transform="translate(20, 84)">
+        <text class="sans" x="0" y="14" font-size="11" fill="#5B6B5A">3 de 6 itens concluídos</text>
+        <text class="mono" x="540" y="14" font-size="11" fill="#5B6B5A" text-anchor="end">50%</text>
+        <rect x="0" y="22" width="540" height="6" rx="3" fill="#E4D8B4"/>
+        <rect x="0" y="22" width="270" height="6" rx="3" fill="#2E5A3C"/>
+        <rect x="560" y="14" width="60" height="28" rx="6" fill="none" stroke="#1F3D2B"/>
+        <text class="sans" x="590" y="32" font-size="11" fill="#1F3D2B" text-anchor="middle">.md</text>
+      </g>
+
+      <!-- Itens checklist -->
+      <g transform="translate(20, 138)">
+        <g><rect width="680" height="30" rx="6" fill="#C7D9A8" opacity="0.25" stroke="#3E7A4E" stroke-opacity="0.4"/>
+          <rect x="10" y="8" width="14" height="14" rx="3" fill="#3E7A4E"/>
+          <text x="17" y="19" font-size="10" fill="white" text-anchor="middle">✓</text>
+          <text class="sans" x="34" y="20" font-size="12" fill="#5B6B5A" text-decoration="line-through">Frequência de coleta atende CONAMA 430/2011 (mensal)</text></g>
+        <g transform="translate(0, 36)"><rect width="680" height="30" rx="6" fill="#C7D9A8" opacity="0.25" stroke="#3E7A4E" stroke-opacity="0.4"/>
+          <rect x="10" y="8" width="14" height="14" rx="3" fill="#3E7A4E"/>
+          <text x="17" y="19" font-size="10" fill="white" text-anchor="middle">✓</text>
+          <text class="sans" x="34" y="20" font-size="12" fill="#5B6B5A" text-decoration="line-through">Laudo do laboratório acreditado pelo INMETRO</text></g>
+        <g transform="translate(0, 72)"><rect width="680" height="30" rx="6" fill="#C7D9A8" opacity="0.25" stroke="#3E7A4E" stroke-opacity="0.4"/>
+          <rect x="10" y="8" width="14" height="14" rx="3" fill="#3E7A4E"/>
+          <text x="17" y="19" font-size="10" fill="white" text-anchor="middle">✓</text>
+          <text class="sans" x="34" y="20" font-size="12" fill="#5B6B5A" text-decoration="line-through">Cadeia de custódia documentada</text></g>
+        <g transform="translate(0, 108)"><rect width="680" height="30" rx="6" fill="none" stroke="#E4D8B4"/>
+          <rect x="10" y="8" width="14" height="14" rx="3" fill="none" stroke="#5B6B5A"/>
+          <text class="sans" x="34" y="20" font-size="12" fill="#15201A">Justificativa para variação de pH apresentada <tspan class="mono" font-size="10" fill="#5B6B5A">· CONAMA 430</tspan></text></g>
+        <g transform="translate(0, 144)"><rect width="680" height="30" rx="6" fill="none" stroke="#E4D8B4"/>
+          <rect x="10" y="8" width="14" height="14" rx="3" fill="none" stroke="#5B6B5A"/>
+          <text class="sans" x="34" y="20" font-size="12" fill="#15201A">Conjunto de fotos da ETE anexado</text></g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Coluna direita: chat + versões -->
+  <g transform="translate(1040, 220)">
+    <!-- Chat sobre o documento -->
+    <g>
+      <rect width="360" height="500" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">CONVERSE COM O DOCUMENTO</text>
+
+      <g transform="translate(20, 70)">
+        <rect width="320" height="48" rx="8" fill="#E4D8B4"/>
+        <text class="sans" x="14" y="20" font-size="12" fill="#15201A">A variação de pH em fevereiro</text>
+        <text class="sans" x="14" y="38" font-size="12" fill="#15201A">é tendência ou pontual?</text>
+      </g>
+      <g transform="translate(20, 130)">
+        <rect width="320" height="120" rx="8" fill="#F2ECD8" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="12" fill="#15201A">É pontual — pH médio do trimestre</text>
+        <text class="sans" x="14" y="40" font-size="12" fill="#15201A">é 7.4 (dentro da faixa). Recomendo</text>
+        <text class="sans" x="14" y="58" font-size="12" fill="#15201A">cruzar a data com o registro de</text>
+        <text class="sans" x="14" y="76" font-size="12" fill="#15201A">limpeza do separador para</text>
+        <text class="sans" x="14" y="94" font-size="12" fill="#15201A">descartar interferência operacional.</text>
+        <text class="sans" x="14" y="112" font-size="12" fill="#15201A">Posso gerar a justificativa?</text>
+      </g>
+
+      <line x1="20" y1="430" x2="340" y2="430" stroke="#E4D8B4"/>
+      <g transform="translate(20, 444)">
+        <rect width="280" height="40" rx="8" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <text class="sans" x="12" y="25" font-size="12" fill="#5B6B5A">Pergunte sobre o documento…</text>
+        <rect x="288" y="0" width="40" height="40" rx="8" fill="#1F3D2B"/>
+        <text class="sans" x="308" y="26" font-size="14" fill="#F2ECD8" text-anchor="middle">↑</text>
+      </g>
+    </g>
+
+    <!-- Versões -->
+    <g transform="translate(0, 525)">
+      <rect width="360" height="345" rx="12" fill="#FAF6E8" stroke="#E4D8B4"/>
+      <text class="sans" x="20" y="32" font-size="10" letter-spacing="2" fill="#5B6B5A">VERSÕES</text>
+
+      <g transform="translate(20, 50)">
+        <rect width="320" height="80" rx="8" fill="none" stroke-dasharray="6 4" stroke="#E4D8B4" stroke-width="1.5"/>
+        <text x="160" y="42" font-size="16" fill="#5B6B5A" text-anchor="middle">↑</text>
+        <text class="sans" x="160" y="60" font-size="11" fill="#5B6B5A" text-anchor="middle">Subir nova versão deste documento</text>
+      </g>
+
+      <g transform="translate(20, 148)">
+        <rect width="320" height="40" rx="6" fill="#F2ECD8" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="25" font-size="12" font-weight="500" fill="#15201A">v1 (atual)</text>
+        <text class="sans" x="306" y="25" font-size="11" fill="#5B6B5A" text-anchor="end">12 min atrás</text>
+      </g>
+      <g transform="translate(20, 198)">
+        <rect width="320" height="40" rx="6" fill="none" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="25" font-size="12" fill="#15201A">v2 <tspan font-size="11" fill="#5B6B5A" dx="6">1 dia atrás</tspan></text>
+        <rect x="250" y="8" width="60" height="24" rx="6" fill="none" stroke="#1F3D2B"/>
+        <text class="sans" x="280" y="24" font-size="11" fill="#1F3D2B" text-anchor="middle">Comparar</text>
+      </g>
+    </g>
+  </g>
+</svg>

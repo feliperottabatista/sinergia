@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900">
+  <defs>
+    <style>
+      .display { font-family: "Cormorant Garamond", Georgia, serif; }
+      .sans { font-family: "Inter", system-ui, sans-serif; }
+      .mono { font-family: "JetBrains Mono", monospace; }
+    </style>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <path d="M48 6 C 57 9, 61 18, 60 28 C 59 40, 52 51, 41 57 C 33 60, 25 60, 21 56 C 16 51, 14 43, 17 33 C 22 19, 33 9, 48 6 Z" fill="currentColor"/>
+      <path d="M46 13 C 35 22, 40 32, 31 40 C 24 46, 22 52, 26 55" stroke="#F2ECD8" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+    </symbol>
+  </defs>
+
+  <rect width="1100" height="900" fill="#FAF6E8"/>
+
+  <text class="sans" x="80" y="50" font-size="11" letter-spacing="3" fill="#5B6B5A">MOBILE · 390 × 844 (IPHONE 14 PRO)</text>
+  <text class="display" x="80" y="90" font-size="32" fill="#15201A">Drawer fechado / aberto</text>
+
+  <!-- Mobile fechado -->
+  <g transform="translate(80, 150)">
+    <rect width="390" height="700" rx="38" fill="#F2ECD8" stroke="#15201A" stroke-width="6"/>
+    <rect x="0" y="0" width="390" height="36" rx="38" fill="#15201A" opacity="0.05"/>
+    <rect x="160" y="14" width="70" height="20" rx="10" fill="#15201A"/>
+
+    <!-- Topbar -->
+    <g transform="translate(0, 50)">
+      <rect width="390" height="56" fill="#F2ECD8"/>
+      <line x1="0" y1="56" x2="390" y2="56" stroke="#E4D8B4"/>
+      <rect x="16" y="12" width="32" height="32" rx="6" fill="none" stroke="#E4D8B4"/>
+      <line x1="22" y1="22" x2="42" y2="22" stroke="#15201A" stroke-width="1.5"/>
+      <line x1="22" y1="28" x2="42" y2="28" stroke="#15201A" stroke-width="1.5"/>
+      <line x1="22" y1="34" x2="42" y2="34" stroke="#15201A" stroke-width="1.5"/>
+      <text class="sans" x="58" y="33" font-size="12" fill="#5B6B5A">Olá, <tspan font-weight="500" fill="#15201A">Luana</tspan></text>
+      <circle cx="320" cy="28" r="11" fill="none" stroke="#5B6B5A"/>
+      <text class="sans" x="358" y="32" font-size="11" fill="#5B6B5A">Sair</text>
+    </g>
+
+    <!-- Conteúdo (Dashboard mobile) -->
+    <g transform="translate(20, 130)">
+      <text class="sans" x="0" y="0" font-size="10" letter-spacing="2" fill="#5B6B5A">BOM DIA · CAMPO ABERTO</text>
+      <text class="display" x="0" y="36" font-size="28" fill="#15201A">Olá, <tspan font-style="italic" fill="#2E5A3C">Luana</tspan>.</text>
+      <text class="sans" x="0" y="62" font-size="11" fill="#5B6B5A">Em corpos receptores classe 2 (SC),</text>
+      <text class="sans" x="0" y="76" font-size="11" fill="#5B6B5A">valem CONAMA 357 + 430 + Lei estadual.</text>
+
+      <!-- KPI cards verticais -->
+      <g transform="translate(0, 100)">
+        <rect width="350" height="100" rx="10" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="9" letter-spacing="2" fill="#5B6B5A">TOKENS ESTE MÊS</text>
+        <text class="display" x="14" y="60" font-size="28" fill="#15201A">847,231</text>
+        <g transform="translate(220, 30)" color="#2E5A3C">
+          <path d="M 0 24 L 16 18 L 32 12 L 48 16 L 64 8 L 80 4 L 96 0"
+                stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <path d="M 0 24 L 16 18 L 32 12 L 48 16 L 64 8 L 80 4 L 96 0 L 96 32 L 0 32 Z"
+                fill="currentColor" opacity="0.15"/>
+        </g>
+        <rect x="14" y="76" width="322" height="5" rx="2.5" fill="#E4D8B4"/>
+        <rect x="14" y="76" width="222" height="5" rx="2.5" fill="#2E5A3C"/>
+      </g>
+
+      <g transform="translate(0, 218)">
+        <rect width="170" height="80" rx="10" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="9" letter-spacing="2" fill="#5B6B5A">CONVERSAS</text>
+        <text class="display" x="14" y="56" font-size="28" fill="#15201A">5</text>
+      </g>
+      <g transform="translate(180, 218)">
+        <rect width="170" height="80" rx="10" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <text class="sans" x="14" y="22" font-size="9" letter-spacing="2" fill="#5B6B5A">ARQUIVOS</text>
+        <text class="display" x="14" y="56" font-size="28" fill="#15201A">12</text>
+      </g>
+
+      <text class="sans" x="0" y="328" font-size="10" letter-spacing="2" fill="#5B6B5A">ATALHOS</text>
+      <g transform="translate(0, 340)">
+        <rect width="350" height="62" rx="10" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <rect x="14" y="16" width="30" height="30" rx="5" fill="#F2ECD8"/>
+        <text x="29" y="36" text-anchor="middle" fill="#2E5A3C" font-size="14">✦</text>
+        <text class="sans" x="56" y="32" font-size="13" font-weight="500" fill="#15201A">Iniciar nova conversa</text>
+        <text class="sans" x="56" y="48" font-size="10" fill="#5B6B5A">Escolher um agente especialista</text>
+        <text x="330" y="38" fill="#5B6B5A">→</text>
+      </g>
+      <g transform="translate(0, 412)">
+        <rect width="350" height="62" rx="10" fill="#FAF6E8" stroke="#E4D8B4"/>
+        <rect x="14" y="16" width="30" height="30" rx="5" fill="#F2ECD8"/>
+        <rect x="22" y="24" width="14" height="14" fill="none" stroke="#2E5A3C" stroke-width="1.5"/>
+        <text class="sans" x="56" y="32" font-size="13" font-weight="500" fill="#15201A">Analisar novo arquivo</text>
+        <text class="sans" x="56" y="48" font-size="10" fill="#5B6B5A">PDF, DOCX, CSV ou TXT</text>
+        <text x="330" y="38" fill="#5B6B5A">→</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Mobile aberto (drawer) -->
+  <g transform="translate(580, 150)">
+    <rect width="390" height="700" rx="38" fill="#F2ECD8" stroke="#15201A" stroke-width="6"/>
+    <rect x="0" y="0" width="390" height="36" rx="38" fill="#15201A" opacity="0.05"/>
+    <rect x="160" y="14" width="70" height="20" rx="10" fill="#15201A"/>
+
+    <!-- Backdrop -->
+    <rect x="0" y="50" width="390" height="650" rx="32" fill="#15201A" opacity="0.4"/>
+
+    <!-- Drawer -->
+    <g transform="translate(0, 50)">
+      <rect width="280" height="650" fill="#FAF6E8"/>
+
+      <g transform="translate(16, 16)" color="#1F3D2B">
+        <use href="#mark" width="26" height="26"/>
+        <text class="display" x="36" y="20" font-size="16" fill="#15201A">Sinergia <tspan font-weight="300" fill="#5B6B5A">Ambiental</tspan></text>
+      </g>
+      <rect x="240" y="16" width="26" height="26" rx="4" fill="none" stroke="#5B6B5A"/>
+      <line x1="248" y1="24" x2="258" y2="34" stroke="#15201A" stroke-width="1.5"/>
+      <line x1="248" y1="34" x2="258" y2="24" stroke="#15201A" stroke-width="1.5"/>
+
+      <line x1="0" y1="58" x2="280" y2="58" stroke="#E4D8B4"/>
+
+      <g class="sans" font-size="13" transform="translate(0, 72)">
+        <g><rect x="12" y="0" width="256" height="40" rx="6" fill="#F2ECD8"/>
+          <rect x="0" y="6" width="3" height="28" fill="#C7D9A8"/>
+          <text x="24" y="26" fill="#1F3D2B" font-weight="500">⚏  Dashboard</text></g>
+        <text x="24" y="72" fill="#5B6B5A">○  Agentes</text>
+        <text x="24" y="112" fill="#5B6B5A">○  Análise de arquivos</text>
+        <text x="24" y="152" fill="#5B6B5A">○  Estudos ambientais</text>
+        <text x="24" y="192" fill="#5B6B5A">○  Biblioteca</text>
+        <text x="24" y="232" fill="#5B6B5A">○  WhatsApp</text>
+        <text x="24" y="272" fill="#5B6B5A">○  Configurações</text>
+        <text x="24" y="312" fill="#5B6B5A">○  Assinatura</text>
+      </g>
+
+      <line x1="0" y1="610" x2="280" y2="610" stroke="#E4D8B4"/>
+      <text class="sans" x="16" y="630" font-size="10" font-style="italic" fill="#5B6B5A">A IA apoia o consultor —</text>
+      <text class="sans" x="16" y="644" font-size="10" font-style="italic" fill="#5B6B5A">não substitui a assinatura técnica.</text>
+    </g>
+  </g>
+
+  <text class="sans" x="80" y="880" font-size="11" font-style="italic" fill="#5B6B5A">
+    Drawer fechado (esquerda) com ícone Menu no topbar · Aberto (direita) com backdrop em #15201A 40% e fechar no canto
+  </text>
+</svg>
