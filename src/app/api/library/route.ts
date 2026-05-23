@@ -1,4 +1,6 @@
 import { requireUserAPI } from "@/lib/session";
+
+export const dynamic = "force-dynamic";
 import { ok, handleError } from "@/lib/api";
 import { searchLibrary, listLibraryFacets } from "@/lib/library/search";
 import { NextRequest } from "next/server";

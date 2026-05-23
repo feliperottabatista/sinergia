@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
 import { requireUserAPI } from "@/lib/session";
 import { handleError, ok } from "@/lib/api";
 

@@ -1,4 +1,6 @@
 import { getUser } from "@/lib/session";
+
+export const dynamic = "force-dynamic";
 import { ok } from "@/lib/api";
 
 export async function GET() {

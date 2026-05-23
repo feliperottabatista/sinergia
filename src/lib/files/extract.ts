@@ -10,9 +10,9 @@ export async function extractText(filename: string, mimeType: string, buf: Buffe
   if (mimeType === "application/pdf" || ext === "pdf") {
     // Importa o arquivo interno de pdf-parse para evitar o teste de leitura
     // que o index.js tenta executar quando require.main === module.
-    const pdfParse = (await import("pdf-parse/lib/pdf-parse.js")).default as (
-      b: Buffer,
-    ) => Promise<{ text: string }>;
+    // @ts-expect-error — pdf-parse não publica tipos para o submódulo interno.
+    const mod = await import("pdf-parse/lib/pdf-parse.js");
+    const pdfParse = mod.default as (b: Buffer) => Promise<{ text: string }>;
     const out = await pdfParse(buf);
     return cleanWhitespace(out.text);
   }

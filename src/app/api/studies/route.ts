@@ -1,5 +1,8 @@
 import { NextRequest } from "next/server";
+
+export const dynamic = "force-dynamic";
 import { z } from "zod";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { ensureFeature, requireUserAPI } from "@/lib/session";
 import { ok, fail, handleError } from "@/lib/api";
@@ -21,7 +24,7 @@ export async function POST(req: NextRequest) {
         userId: user.id,
         title: parsed.data.title,
         template: parsed.data.template,
-        projectData: parsed.data.projectData,
+        projectData: parsed.data.projectData as Prisma.InputJsonValue,
         status: "in_progress",
       },
     });

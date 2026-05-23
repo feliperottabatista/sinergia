@@ -1,4 +1,6 @@
 import { NextRequest } from "next/server";
+
+export const dynamic = "force-dynamic";
 import { prisma } from "@/lib/prisma";
 import { ensureFeature, requireUserAPI } from "@/lib/session";
 import { fail, handleError } from "@/lib/api";
@@ -25,7 +27,11 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 
     if (format === "docx") {
       const buf = await exportDocx(payload);
-      return new Response(buf, {
+      // TS 5.6 endureceu BufferSource para exigir ArrayBuffer (não ArrayBufferLike).
+      // Copiamos para um Uint8Array novo com backing-store ArrayBuffer.
+      const bytes = new Uint8Array(buf.byteLength);
+      bytes.set(buf);
+      return new Response(bytes, {
         headers: {
           "Content-Type":
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
