@@ -113,17 +113,17 @@ export default function HomePage() {
           <div className="space-y-7 animate-fade-in">
             <div className="eyebrow">Consultoria ambiental + inteligência artificial</div>
             <h1 className="display-xl text-balance">
-              Engenharia que transforma.
+              Equilíbrio entre desenvolvimento e preservação,
               <br />
               <span className="italic text-sa-mata dark:text-sa-lichen">
-                Natureza que inspira.
+                sustentado por inteligência.
               </span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-prose leading-relaxed">
-              A Sinergia Ambiental reúne agentes especialistas, análise de documentos
-              técnicos e construção assistida de estudos em uma única plataforma —
-              pensada para a rotina do consultor brasileiro, com a profundidade
-              técnica de quem trabalha em Santa Catarina.
+              A Sinergia reúne agentes técnicos, análise de documentos e construção
+              assistida de RAS, PGRS, RAPP e laudos ambientais — em uma única
+              plataforma. Pensada para a rotina do consultor brasileiro, com a
+              profundidade técnica de quem trabalha em Santa Catarina.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">

@@ -18,15 +18,53 @@ export default function ContactPage() {
         <div className="space-y-3 text-sm pt-4">
           <div>
             <div className="eyebrow">E-mail</div>
-            <div className="text-foreground/90 mt-1">contato@sinergiaambiental.com.br</div>
+            <div className="text-foreground/90 mt-1">
+              <a href="mailto:salessluana@gmail.com" className="hover:underline">
+                salessluana@gmail.com
+              </a>
+            </div>
+          </div>
+          <div>
+            <div className="eyebrow">WhatsApp</div>
+            <div className="text-foreground/90 mt-1">
+              <a
+                href="https://wa.me/5561991312290"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:underline"
+              >
+                (61) 99131-2290
+              </a>
+            </div>
+          </div>
+          <div>
+            <div className="eyebrow">Instagram</div>
+            <div className="text-foreground/90 mt-1">
+              <a
+                href="https://instagram.com/sinergiaconsultoriaamb"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:underline"
+              >
+                @sinergiaconsultoriaamb
+              </a>
+            </div>
           </div>
           <div>
             <div className="eyebrow">Atendimento</div>
-            <div className="text-foreground/90 mt-1">Segunda a sexta, 9h às 18h (horário de Brasília)</div>
+            <div className="text-foreground/90 mt-1">
+              Segunda a sexta, 9h às 18h (horário de Brasília)
+            </div>
           </div>
           <div>
             <div className="eyebrow">Sede</div>
-            <div className="text-foreground/90 mt-1">Florianópolis · Santa Catarina · atendendo todo o Brasil</div>
+            <div className="text-foreground/90 mt-1">
+              Florianópolis · Santa Catarina · atendendo todo o Brasil
+            </div>
+          </div>
+          <div className="pt-3 border-t border-sa-sand/60 text-xs text-muted-foreground">
+            Sinergia Consultoria Ambiental Ltda. — ME optante pelo Simples
+            Nacional, atuante no escopo do Técnico em Controle Ambiental (CRT).
           </div>
         </div>
       </div>

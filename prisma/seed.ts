@@ -269,23 +269,23 @@ async function main() {
   }
   console.log(`  ✓ ${LIBRARY_DOCS.length} documentos da biblioteca`);
 
-  // USUÁRIO ADMIN DE EXEMPLO
-  const adminEmail = "admin@sinergiaambiental.local";
-  const adminPassword = "Sinergia@2026";
+  // CONTA TITULAR — Luana Sales (proprietária da Sinergia Consultoria Ambiental)
+  const ownerEmail = "salessluana@gmail.com";
+  const ownerPassword = "Sinergia@2026";
   const escalaPlan = await prisma.plan.findUnique({ where: { slug: "escala" } });
 
   await prisma.user.upsert({
-    where: { email: adminEmail },
+    where: { email: ownerEmail },
     create: {
-      email: adminEmail,
-      name: "Administrador",
+      email: ownerEmail,
+      name: "Luana Cristina Alves Sales",
       role: "ADMIN",
-      passwordHash: await bcrypt.hash(adminPassword, 12),
+      passwordHash: await bcrypt.hash(ownerPassword, 12),
       planId: escalaPlan?.id,
     },
-    update: { planId: escalaPlan?.id },
+    update: { planId: escalaPlan?.id, name: "Luana Cristina Alves Sales" },
   });
-  console.log(`  ✓ Admin demo: ${adminEmail} / ${adminPassword}`);
+  console.log(`  ✓ Titular: ${ownerEmail} / ${ownerPassword} (plano Escala)`);
 
   console.log("→ Seed concluído.");
 }

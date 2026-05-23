@@ -1,8 +1,8 @@
 # Sinergia Ambiental
-## Manual de Marca · v1.0
+## Manual de Marca · v1.1
 
-> Consultoria ambiental potencializada por inteligência artificial.
-> Um sistema desenvolvido sob medida para a engenheira ambiental e sanitária Luana Sales — para uso próprio e comercialização.
+> Consultoria ambiental técnica potencializada por inteligência artificial.
+> Um sistema desenvolvido sob medida para a **Sinergia Consultoria Ambiental Ltda.** — ME unipessoal da Técnica em Controle Ambiental **Luana Cristina Alves Sales** (Florianópolis/SC) — para uso próprio e comercialização nacional.
 
 ---
 
@@ -327,14 +327,21 @@ Nunca usar como decoração interna de cards — é elemento de capa.
 
 ---
 
-## 9. Marca de produto — Sinergia Ambiental IA
+## 9. Arquitetura de marca
 
-O sistema entregue à Luana Sales é o produto **Sinergia Ambiental IA** dentro da marca-mãe.
+A marca opera em duas camadas:
 
-- Nome curto na interface: **Sinergia**.
+- **Marca-mãe**: *Sinergia Consultoria Ambiental Ltda.* — empresa de Luana Sales, ME optante pelo Simples Nacional, sediada em Florianópolis · SC. Atuação no escopo do Técnico em Controle Ambiental (CRT).
+- **Marca-produto**: *Sinergia Ambiental* — plataforma SaaS comercializada nacionalmente.
+
+Hierarquia tipográfica em assinaturas:
+
+- Nome curto na interface do produto: **Sinergia**.
 - Versão acrônimo (favicon, ícones): **S∞** (a curva da sinergia).
-- Tagline do produto: *Consultoria ambiental com inteligência artificial.*
-- A marca-mãe (Sinergia Ambiental) cobre serviço de consultoria; a marca-produto (Sinergia Ambiental IA) cobre a plataforma SaaS e a comercialização para terceiros consultores.
+- Tagline-mãe: *Equilíbrio entre desenvolvimento e preservação.*
+- Tagline-produto: *Consultoria ambiental técnica, com inteligência artificial.*
+
+Restrição importante: o material institucional não usa termos como "engenharia que" ou "projeto executivo" ao descrever entregas da empresa — a Sinergia Consultoria Ambiental Ltda. atua estritamente no escopo do Técnico em Controle Ambiental (CRT), não em atividades privativas de engenheiro. Quando a graduação em Engenharia Ambiental da titular for concluída, este capítulo deve ser revisado.
 
 ---
 

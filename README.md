@@ -1,9 +1,11 @@
-# Sinergia Ambiental
+# Sinergia Ambiental — plataforma da Sinergia Consultoria Ambiental Ltda.
 
-> Consultoria ambiental com inteligência artificial.
-> *Engenharia que transforma. Natureza que inspira.*
+> Consultoria ambiental técnica com inteligência artificial.
+> *Equilíbrio entre desenvolvimento e preservação, sustentado por inteligência.*
 
-Plataforma SaaS desenhada como presente técnico para a engenheira ambiental e sanitária **Luana Sales** (Florianópolis/SC), pronta também para comercialização nacional. Reúne, em uma única superfície, agentes especialistas, análise documental e construção assistida de estudos ambientais.
+Plataforma SaaS criada como ferramenta proprietária para a **Sinergia Consultoria Ambiental Ltda.** — ME unipessoal de **Luana Cristina Alves Sales** (Florianópolis/SC), Técnica em Controle Ambiental com registro no CRT — e pronta para comercialização nacional a outros consultores ambientais.
+
+A empresa atua no escopo do Técnico em Controle Ambiental (CRT), com foco em recursos hídricos, tratamento de efluentes, RAS, RAPP, PGRS e Licenciamento Ambiental Simplificado (LAS). A IA do produto é instrumento de trabalho — não substitui a assinatura do profissional habilitado.
 
 ## O que está dentro
 
@@ -42,10 +44,10 @@ npm run db:seed        # 3 planos + 10 agentes + biblioteca + admin demo
 npm run dev            # http://localhost:3000
 ```
 
-Conta de exemplo criada pelo seed:
+Conta titular criada pelo seed (Luana Sales):
 
-- **E-mail**: `admin@sinergiaambiental.local`
-- **Senha**: `Sinergia@2026`
+- **E-mail**: `salessluana@gmail.com`
+- **Senha inicial**: `Sinergia@2026` (trocar no primeiro acesso)
 - **Plano**: Escala (todas as features liberadas)
 
 ### Variáveis de ambiente
@@ -242,6 +244,18 @@ Tipografia: **Cormorant Garamond** (display) · **Inter** (texto) · **JetBrains
 
 Marca, copy, paleta, system prompts, modelos de estudo, biblioteca e agentes foram desenhados do zero para este projeto. Nenhum texto, asset ou estrutura foi copiado de produto concorrente — a inspiração é apenas de posicionamento.
 
+## Empresa
+
+**Sinergia Consultoria Ambiental Ltda.** — ME unipessoal, optante pelo Simples Nacional.
+Atuação exclusivamente no âmbito das atribuições legais do Técnico em Controle Ambiental, conforme regulamentação do Conselho Regional dos Técnicos Industriais (CRT).
+
+- CNAE principal: **7490-1/99** (Outras atividades profissionais, científicas e técnicas n.e.)
+- CNAEs secundários: **7120-1/00** (Testes e análises técnicas), **7020-4/00** (Consultoria em gestão empresarial), **8599-6/04** (Treinamento profissional)
+- Sede: Florianópolis · Santa Catarina
+- E-mail: salessluana@gmail.com · WhatsApp: (61) 99131-2290
+- Instagram: [@sinergiaconsultoriaamb](https://instagram.com/sinergiaconsultoriaamb)
+- LinkedIn: [Luana Sales](https://www.linkedin.com/in/luana-sales-55813812b)
+
 ## Licença
 
-Uso da titular do projeto (Luana Sales) com direito de comercialização. Os textos de leis, normas e resoluções citados pertencem aos respectivos órgãos emissores.
+Uso da titular do projeto — **Luana Cristina Alves Sales** / Sinergia Consultoria Ambiental Ltda. — com direito de comercialização. Os textos de leis, normas e resoluções citados pertencem aos respectivos órgãos emissores.
