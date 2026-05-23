@@ -1,23 +1,25 @@
 # Sinergia Ambiental
-## Manual de Marca · v1.1
+## Manual de Marca · v1.2
 
 > Consultoria ambiental técnica potencializada por inteligência artificial.
-> Um sistema desenvolvido sob medida para a **Sinergia Consultoria Ambiental Ltda.** — ME unipessoal da Técnica em Controle Ambiental **Luana Cristina Alves Sales** (Florianópolis/SC) — para uso próprio e comercialização nacional.
+> Um sistema desenvolvido sob medida para a **Sinergia Consultoria Ambiental Ltda.** — ME unipessoal da Técnica em Controle Ambiental **Luana Cristina Alves Sales** (Florianópolis/SC), com registro no CRT — para uso próprio e comercialização nacional.
+>
+> Escopo profissional ancorado na **Resolução CFT nº 110/2020** (Conselho Federal dos Técnicos Industriais), **Lei nº 13.639/2018**, **Lei nº 5.524/1968** e **Decreto nº 90.922/1985** — que definem 30 serviços ambientais em 8 categorias, com responsabilização técnica via **TRT** (Termo de Responsabilidade Técnica).
 
 ---
 
 ## 1. Essência
 
-**Conceito-chave:** *Sinergia* — a força que nasce quando ciência, técnica e natureza operam em harmonia.
+**Conceito-chave:** *Sinergia* — a força que nasce quando técnica regulatória, sensibilidade ambiental e inteligência computacional operam em harmonia.
 
-A marca traduz a soma de três competências que raramente convivem no mesmo lugar: rigor de engenharia, sensibilidade ambiental e inteligência computacional. O resultado é uma consultoria que não apenas atende a legislação — ela antecipa decisões, organiza evidências e amplia o alcance do consultor.
+A marca traduz a soma de três competências que raramente convivem no mesmo lugar: rigor técnico em controle ambiental, leitura serena do território e inteligência de máquina aplicada à rotina do consultor. O resultado é uma plataforma que não apenas atende a legislação — ela antecipa decisões, organiza evidências e amplia o alcance do profissional habilitado.
 
 ### 1.1 Manifesto
 
-> Há um ponto em que a engenharia encontra o ecossistema, e a decisão técnica encontra a paisagem.
+> Há um ponto em que a norma encontra o ecossistema, e a decisão técnica encontra a paisagem.
 > A Sinergia Ambiental nasce nesse encontro.
-> Conduzimos estudos, pareceres e licenciamentos com a precisão de quem entende a norma e o cuidado de quem entende o território.
-> Trabalhamos com inteligência artificial como instrumento — nunca como substituto da assinatura responsável de um profissional habilitado.
+> Conduzimos estudos, pareceres, licenciamentos e monitoramentos com a precisão de quem entende o regramento e o cuidado de quem entende o território.
+> Trabalhamos com inteligência artificial como instrumento — nunca como substituto do Termo de Responsabilidade Técnica.
 > Sinergia, para nós, é fazer mais com menos atrito, com mais clareza e com mais consciência.
 
 ### 1.2 Atributos
@@ -323,7 +325,8 @@ Nunca usar como decoração interna de cards — é elemento de capa.
 
 - Cartão de visita 85 × 55 mm, papel pólen marfim 180 g.
 - Frente: símbolo em Verde Floresta centralizado.
-- Verso: nome, ART/CREA, e-mail e telefone em Inter Caption, fundo Creme Papel; linha de assinatura em Verde Sálvia atravessando o terço inferior.
+- Verso: nome, registro **CRT** (Técnico em Controle Ambiental), e-mail e telefone em Inter Caption, fundo Creme Papel; linha de assinatura em Verde Sálvia atravessando o terço inferior.
+- Em entregas técnicas formais, anotar o número do **TRT** (Termo de Responsabilidade Técnica) do serviço, conforme exigência do CFT.
 
 ---
 
@@ -331,8 +334,8 @@ Nunca usar como decoração interna de cards — é elemento de capa.
 
 A marca opera em duas camadas:
 
-- **Marca-mãe**: *Sinergia Consultoria Ambiental Ltda.* — empresa de Luana Sales, ME optante pelo Simples Nacional, sediada em Florianópolis · SC. Atuação no escopo do Técnico em Controle Ambiental (CRT).
-- **Marca-produto**: *Sinergia Ambiental* — plataforma SaaS comercializada nacionalmente.
+- **Marca-mãe**: *Sinergia Consultoria Ambiental Ltda.* — empresa de Luana Sales, ME optante pelo Simples Nacional, sediada em Florianópolis · SC. Atuação no escopo do **Técnico em Controle Ambiental** (registro CRT), conforme Resolução CFT 110/2020.
+- **Marca-produto**: *Sinergia Ambiental* — plataforma SaaS comercializada nacionalmente para consultores ambientais.
 
 Hierarquia tipográfica em assinaturas:
 
@@ -341,11 +344,47 @@ Hierarquia tipográfica em assinaturas:
 - Tagline-mãe: *Equilíbrio entre desenvolvimento e preservação.*
 - Tagline-produto: *Consultoria ambiental técnica, com inteligência artificial.*
 
-Restrição importante: o material institucional não usa termos como "engenharia que" ou "projeto executivo" ao descrever entregas da empresa — a Sinergia Consultoria Ambiental Ltda. atua estritamente no escopo do Técnico em Controle Ambiental (CRT), não em atividades privativas de engenheiro. Quando a graduação em Engenharia Ambiental da titular for concluída, este capítulo deve ser revisado.
+Disciplina de linguagem: ao descrever as entregas da empresa, preferir termos do vocabulário do CFT — *executar, coordenar, monitorar, elaborar, emitir TRT, prestar assistência técnica* — e evitar verbos que dão a entender atividade privativa de engenheiro (*assinar projeto executivo, dimensionar, fazer cálculo estrutural*). Quando a graduação em Engenharia Ambiental da titular for concluída e o registro adequado emitido, este capítulo deve ser revisado para incorporar o novo escopo.
 
 ---
 
-## 10. Tokens de marca para uso técnico
+## 10. Escopo profissional (CFT)
+
+O Técnico em Controle Ambiental — categoria do Técnico Industrial em Meio Ambiente — é regulado por:
+
+- **Lei nº 13.639/2018** — cria o Conselho Federal dos Técnicos Industriais (CFT).
+- **Resolução CFT nº 110/2020** — atribuições específicas do Técnico Industrial em Meio Ambiente.
+- **Lei nº 5.524/1968** e **Decreto nº 90.922/1985** — campos de atuação dos técnicos industriais de nível médio.
+- **TRT (Termo de Responsabilidade Técnica)** — substitui a ART do CREA; vincula o profissional à qualidade técnica do serviço.
+
+Os 30 serviços ambientais autorizados se organizam em **8 categorias** que estruturam a oferta da Sinergia:
+
+| # | Categoria | Exemplos de serviços que entram no catálogo da plataforma |
+|---|---|---|
+| 1 | **Documentos técnico-legais** | Licenciamento ambiental (implantação e operação), EIA/RIMA (execução e coordenação), PCA, RDA, RAS, laudos e pareceres ambientais. |
+| 2 | **Monitoramento e análise de qualidade** | Coleta e interpretação de dados de água, ar, solo, ruído e poluição visual; análises físico-químicas e microbiológicas; planos de amostragem. |
+| 3 | **Tratamento de efluentes e gestão de resíduos** | Operação de sistemas de tratamento; controle de resíduos sólidos, industriais e da construção civil; logística reversa; coleta seletiva; PGRS. |
+| 4 | **Conservação, preservação e educação ambiental** | Programas de educação ambiental; redução, reuso e reciclagem; modelos de gestão para SGA/ISO 14001. |
+| 5 | **Recuperação e restauração de áreas degradadas** | Remediação de solos, restauração de APP, reflorestamento ecológico; prescrição de insumos para reflorestamento e tratamento de água. |
+| 6 | **Gestão de emissões atmosféricas** | Planos de gestão de emissões; relatórios periódicos de aspectos e impactos; controle setorial (siderurgia, cimentária, manufatura). |
+| 7 | **Perícia e consultoria ambiental** | Perícia perante órgãos públicos e setor privado; laudos de vistoria, avaliação, arbitramento e consultoria. |
+| 8 | **Responsabilidade técnica regulatória** | Emissão de certificados de serviços ambientais; emissão de **TRT** para cada atividade sob responsabilidade técnica. |
+
+**Limitações do escopo** (a serem honradas pelo produto e pelo discurso):
+
+- Não cabe à empresa o **planejamento macro de políticas ambientais** — competência de profissionais de nível superior.
+- Em EIA/RIMA, o técnico **executa e coordena**; a assinatura final, quando exigida por lei, recai sobre profissional de nível superior registrado (engenheiro ambiental, biólogo).
+- Dimensionamentos de engenharia (projeto executivo, cálculo estrutural, parecer estritamente de engenharia) ficam fora — a plataforma orienta o caminho e remete ao engenheiro responsável.
+
+**Como isso aparece no produto:**
+
+- O construtor de estudos oferece templates exatamente nos serviços da tabela acima.
+- Os agentes do catálogo são desenhados para cobrir as 8 categorias, com limitações explícitas no system prompt.
+- Toda exportação carrega um rodapé com o lembrete de **TRT**: *"Este documento foi apoiado por IA. Responsabilidade técnica formalizada via TRT do profissional habilitado."*
+
+---
+
+## 11. Tokens de marca para uso técnico
 
 Estes tokens são exportados para o sistema de design (Tailwind/CSS) — referência canônica para a implementação.
 
@@ -384,25 +423,27 @@ Estes tokens são exportados para o sistema de design (Tailwind/CSS) — referê
 
 ---
 
-## 11. O que **não** fazer
+## 12. O que **não** fazer
 
 - Misturar verdes da paleta com verdes-neon, esmeraldas saturadas ou verde-bandeira.
 - Aplicar gradientes diagonais "sustentáveis".
 - Usar emojis 🌱 🌍 ♻️ em peças oficiais.
 - Reescrever o claim em primeira pessoa do plural inflada ("Nós, da Sinergia, acreditamos…").
 - Tratar IA como protagonista — ela é instrumento.
+- Sugerir atividades privativas de engenheiro como entrega da Sinergia — *"projetamos, dimensionamos, calculamos"* fica fora do vocabulário oficial.
 - Comprometer a legibilidade por estética: contraste mínimo AA em todos os textos.
 
 ---
 
-## 12. Governança da marca
+## 13. Governança da marca
 
-- Atualizações de manual são versionadas (`v1.0`, `v1.1`).
-- Mudanças de núcleo (logotipo, paleta núcleo, claim) exigem aprovação da titular: **Luana Sales — Engenheira Ambiental e Sanitária**.
+- Atualizações de manual são versionadas (`v1.0`, `v1.1`, `v1.2`).
+- Mudanças de núcleo (logotipo, paleta núcleo, claim) exigem aprovação da titular: **Luana Cristina Alves Sales — Técnica em Controle Ambiental (CRT), Sinergia Consultoria Ambiental Ltda.**
 - Mudanças de suporte (cores secundárias, iconografia, fotografia) seguem proposta documentada e aprovação por escrito.
-- O símbolo, o wordmark e o claim são ativos da marca Sinergia Ambiental.
+- O símbolo, o wordmark, o claim e o vocabulário do escopo CFT são ativos da marca Sinergia Ambiental.
+- Revisão obrigatória deste manual após a conclusão da graduação em Engenharia Ambiental da titular, para incorporação do novo escopo profissional.
 
 ---
 
-*Sinergia Ambiental — Manual de Marca v1.0*
+*Sinergia Ambiental — Manual de Marca v1.2*
 *Documento de referência interna · 2026*
