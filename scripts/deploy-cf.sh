@@ -131,14 +131,25 @@ ok "cloudflare adapter concluído (.vercel/output/static)"
 # ----------------------------------------------------------------------------
 bold "6. Subindo deploy"
 
-DEPLOY_OUT=$(npx -y wrangler@4 pages deploy .vercel/output/static \
+# Roda em foreground + tee para log temporário — desliga set -e localmente
+# para que erros não silenciem a saída (era esse o bug da v1).
+set +e
+DEPLOY_LOG=$(mktemp)
+npx -y wrangler@4 pages deploy .vercel/output/static \
   --project-name "$PROJECT_NAME" \
   --branch "$PRODUCTION_BRANCH" \
-  --commit-dirty=true 2>&1)
+  --commit-dirty=true 2>&1 | tee "$DEPLOY_LOG"
+DEPLOY_EXIT=${PIPESTATUS[0]}
+set -e
 
-echo "$DEPLOY_OUT" | tail -20 | sed 's/^/  /'
+if [ "$DEPLOY_EXIT" -ne 0 ]; then
+  echo
+  warn "wrangler pages deploy retornou código $DEPLOY_EXIT — log completo acima."
+  exit "$DEPLOY_EXIT"
+fi
 
-URL=$(echo "$DEPLOY_OUT" | grep -oE "https://[a-z0-9.-]+\.pages\.dev" | head -1)
+URL=$(grep -oE "https://[a-z0-9.-]+\.pages\.dev" "$DEPLOY_LOG" | head -1)
+rm -f "$DEPLOY_LOG"
 if [ -n "$URL" ]; then
   echo
   bold "✓ Deploy concluído"
