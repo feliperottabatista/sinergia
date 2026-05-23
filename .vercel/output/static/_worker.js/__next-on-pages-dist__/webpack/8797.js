@@ -1,1 +1,0 @@
-var t={},d=(n,o,r)=>(t.__chunk_8797=(_,s,e)=>{"use strict";e.d(s,{Z:()=>l});let l=(0,e(8264).D)(String.raw`/home/user/frb7/node_modules/next/dist/esm/client/link.js#default`)},t);export{d as __getNamedExports};
