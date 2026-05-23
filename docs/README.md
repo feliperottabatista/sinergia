@@ -9,8 +9,8 @@
 docs/
 ├── README.md                       (este arquivo)
 ├── brand/
-│   ├── manual-de-marca.md          v1.2 — paleta, tipografia, escopo CFT/CRT/TRT
-│   ├── logo-sinergia.svg           símbolo v3 — folha com nervura em S
+│   ├── manual-de-marca.md          v1.2 — referência textual (paleta, escopo CFT)
+│   ├── logo-sinergia.svg           símbolo oficial v4 (duas folhas + círculo)
 │   └── design-prompt.md            briefing para Figma Make · v0 · Claude Design
 ├── design/
 │   ├── README.md                   guia de handoff para o time de design
@@ -19,7 +19,20 @@ docs/
 │                                   + PNGs renderizados em 1600 px
 └── architecture/
     └── MIGRATION.md                como mover o projeto para outro repositório
+
+public/manual-de-marca/             Deck editorial v1.2 — 27 slides 1920×1080
+├── index.html                       servido em /manual-de-marca/ (interativo,
+│                                    teclado ←/→, scaling automático)
+├── print.html                       versão print para Save as PDF
+├── styles.css                       tokens canônicos da marca
+└── deck-stage.js                    web component <deck-stage>
 ```
+
+O **deck oficial** vive em `public/manual-de-marca/`. Quando o app está rodando,
+acesse `http://localhost:3000/manual-de-marca/` para ver os 27 spreads editoriais
+(capa, manifesto, paleta, tipografia, logo, aplicações, escopo CFT, governança).
+A versão `.md` em `docs/brand/manual-de-marca.md` segue como referência textual
+rápida — útil para grep, edição e citação no código.
 
 ## Para o time de design
 

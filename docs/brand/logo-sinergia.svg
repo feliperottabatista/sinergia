@@ -1,30 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="256" height="256">
   <!--
-    Logotipo Sinergia Ambiental — símbolo v3
-    Uma única forma confiante: folha sólida com nervura em S.
-    A nervura é simultaneamente a nervura natural, a trilha de uma gota
-    d'água escorrendo (recursos hídricos · efluentes) e a inicial "S".
-    Cores: Verde Floresta #1F3D2B em claro, Verde Limo Claro #C7D9A8 em escuro.
+    Logotipo Sinergia Ambiental — símbolo oficial v4
+    (Manual de Marca v1.2)
+
+    Duas formas foliares preenchidas que se encaixam dentro de um círculo de
+    respiração. O espaço negativo entre elas traça a curva da sinergia em S.
+    Cores: Verde Floresta #1F3D2B em claro · Verde Limo Claro #C7D9A8 em escuro.
   -->
   <title>Sinergia Ambiental</title>
   <desc>Marca da Sinergia Consultoria Ambiental Ltda. — Florianópolis · SC</desc>
 
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#1F3D2B" stroke-width="1.4" opacity="0.55"/>
+
+  <!-- Folha A — superior, curva à direita -->
   <path
-    d="M48 6
-       C 57 9, 61 18, 60 28
-       C 59 40, 52 51, 41 57
-       C 33 60, 25 60, 21 56
-       C 16 51, 14 43, 17 33
-       C 22 19, 33 9, 48 6 Z"
+    d="M 100 22
+       C 138 24, 172 50, 176 90
+       C 178 122, 158 138, 124 132
+       C 130 104, 118 64, 106 36
+       C 104 30, 102 26, 100 22 Z"
     fill="#1F3D2B"/>
 
+  <!-- Folha B — inferior, curva à esquerda -->
   <path
-    d="M46 13
-       C 35 22, 40 32, 31 40
-       C 24 46, 22 52, 26 55"
-    stroke="#F2ECD8"
-    stroke-width="2"
-    stroke-linecap="round"
-    fill="none"
-    opacity="0.7"/>
+    d="M 100 178
+       C 62 176, 28 150, 24 110
+       C 22 78, 42 62, 76 68
+       C 70 96, 82 136, 94 164
+       C 96 170, 98 174, 100 178 Z"
+    fill="#1F3D2B"/>
 </svg>

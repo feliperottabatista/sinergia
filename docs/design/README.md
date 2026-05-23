@@ -3,6 +3,17 @@
 Tudo o que o time de design (Figma Make, v0, Claude Design ou humano)
 precisa para entregar a versão visual final do produto.
 
+## Deck editorial oficial
+
+O manual de marca completo, em formato visual de 27 slides 1920×1080, vive em
+`public/manual-de-marca/` e fica acessível em `/manual-de-marca/` quando o app
+está rodando. É a peça canônica para handoff, apresentações e PDF.
+
+- `index.html` — visualizador interativo (←/→ navegam, R reseta, click no
+  thumbnail rail abre slide específico).
+- `print.html` — versão um-slide-por-página para `File → Print → Save as PDF`.
+- `styles.css` e `deck-stage.js` — sistema de design + web component reusável.
+
 ## O que tem aqui
 
 ```

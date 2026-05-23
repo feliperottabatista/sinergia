@@ -70,6 +70,7 @@ export function MarketingFooter() {
             { href: "/empresa", label: "Quem somos" },
             { href: "/contato", label: "Contato" },
             { href: "/faq", label: "Perguntas frequentes" },
+            { href: "/manual-de-marca/", label: "Manual de marca" },
           ]}
         />
         <FooterCol
