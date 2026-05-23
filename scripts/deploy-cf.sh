@@ -138,6 +138,8 @@ DEPLOY_LOG=$(mktemp)
 npx -y wrangler@4 pages deploy .vercel/output/static \
   --project-name "$PROJECT_NAME" \
   --branch "$PRODUCTION_BRANCH" \
+  --commit-message "deploy via script" \
+  --commit-hash "$(git rev-parse --short HEAD 2>/dev/null || echo manual)" \
   --commit-dirty=true 2>&1 | tee "$DEPLOY_LOG"
 DEPLOY_EXIT=${PIPESTATUS[0]}
 set -e
