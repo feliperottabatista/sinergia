@@ -15,7 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 import { BrandMark } from "@/components/marketing/brand-mark";
 
-const items = [
+export const NAV_ITEMS = [
   { href: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/app/agentes", label: "Agentes", icon: Bot },
   { href: "/app/arquivos", label: "Análise de arquivos", icon: FileSearch },
@@ -27,7 +27,6 @@ const items = [
 ];
 
 export function Sidebar() {
-  const pathname = usePathname();
   return (
     <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-sa-sand/60 bg-card/40">
       <div className="h-16 flex items-center px-5 border-b border-sa-sand/60">
@@ -39,35 +38,43 @@ export function Sidebar() {
           </div>
         </Link>
       </div>
-      <nav className="flex-1 p-3 space-y-1">
-        {items.map((it) => {
-          const active = pathname.startsWith(it.href);
-          return (
-            <Link
-              key={it.href}
-              href={it.href}
-              className={cn(
-                "relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
-                active
-                  ? "bg-sa-paper-soft text-sa-forest font-medium dark:bg-sa-mata/20 dark:text-sa-lichen"
-                  : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-              )}
-            >
-              {active && (
-                <span
-                  className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-sa-lichen"
-                  aria-hidden
-                />
-              )}
-              <it.icon className="h-4 w-4" />
-              {it.label}
-            </Link>
-          );
-        })}
-      </nav>
+      <SidebarNav />
       <div className="p-4 text-[11px] leading-relaxed text-muted-foreground border-t border-sa-sand/60 italic">
         A IA apoia o consultor — não substitui a assinatura técnica responsável.
       </div>
     </aside>
+  );
+}
+
+export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  return (
+    <nav className="flex-1 p-3 space-y-1">
+      {NAV_ITEMS.map((it) => {
+        const active = pathname.startsWith(it.href);
+        return (
+          <Link
+            key={it.href}
+            href={it.href}
+            onClick={onNavigate}
+            className={cn(
+              "relative flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors",
+              active
+                ? "bg-sa-paper-soft text-sa-forest font-medium dark:bg-sa-mata/20 dark:text-sa-lichen"
+                : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+            )}
+          >
+            {active && (
+              <span
+                className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-sa-lichen"
+                aria-hidden
+              />
+            )}
+            <it.icon className="h-4 w-4 shrink-0" />
+            {it.label}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }

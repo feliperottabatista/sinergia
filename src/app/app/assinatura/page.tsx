@@ -54,7 +54,7 @@ export default async function SubscriptionPage() {
                     · {FEATURE_LABELS[k]}
                   </div>
                 ))}
-                <ChangePlanButton planSlug={p.slug} isCurrent={isCurrent} />
+                <ChangePlanButton planSlug={p.slug} planName={p.name} isCurrent={isCurrent} />
               </CardContent>
             </Card>
           );
