@@ -9,6 +9,8 @@ export type FeatureKey =
   | "studies.builder"
   | "library.search"
   | "library.semantic"
+  | "integrations.obsidian"
+  | "integrations.whatsapp"
   | "models.premium"
   | "team.multi";
 
@@ -39,6 +41,8 @@ export const PLANS: PlanSpec[] = [
       "studies.builder": false,
       "library.search": true,
       "library.semantic": false,
+      "integrations.obsidian": false,
+      "integrations.whatsapp": false,
       "models.premium": false,
       "team.multi": false,
     },
@@ -60,6 +64,8 @@ export const PLANS: PlanSpec[] = [
       "studies.builder": false,
       "library.search": true,
       "library.semantic": false,
+      "integrations.obsidian": true,
+      "integrations.whatsapp": false,
       "models.premium": false,
       "team.multi": false,
     },
@@ -81,6 +87,8 @@ export const PLANS: PlanSpec[] = [
       "studies.builder": true,
       "library.search": true,
       "library.semantic": true,
+      "integrations.obsidian": true,
+      "integrations.whatsapp": true,
       "models.premium": true,
       "team.multi": true,
     },
@@ -109,6 +117,8 @@ export const FEATURE_LABELS: Record<FeatureKey, string> = {
   "studies.builder": "Construtor de estudos ambientais",
   "library.search": "Biblioteca técnica",
   "library.semantic": "Busca semântica na biblioteca",
+  "integrations.obsidian": "Exportar para Obsidian",
+  "integrations.whatsapp": "Atendimento via WhatsApp",
   "models.premium": "Modelo LLM premium",
   "team.multi": "Multiusuário",
 };

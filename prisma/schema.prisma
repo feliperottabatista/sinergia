@@ -23,11 +23,13 @@ model User {
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
 
-  conversations Conversation[]
-  files         UploadedFile[]
-  studies       Study[]
-  auditLogs     AuditLog[]
-  usageLogs     UsageLog[]
+  conversations    Conversation[]
+  files            UploadedFile[]
+  studies          Study[]
+  auditLogs        AuditLog[]
+  usageLogs        UsageLog[]
+  waContacts       WhatsAppContact[]
+  integrations     IntegrationCredential[]
 
   @@index([planId])
 }
@@ -72,7 +74,9 @@ model Agent {
   isActive        Boolean        @default(true)
   createdAt       DateTime       @default(now())
 
-  conversations   Conversation[]
+  conversations      Conversation[]
+  waConversations    WhatsAppConversation[]
+  waContactDefaults  WhatsAppContact[]
 }
 
 model Conversation {
@@ -220,4 +224,70 @@ model AuditLog {
 
   @@index([userId])
   @@index([action])
+}
+
+// ----------------------- Integrações: WhatsApp Business -----------------------
+
+model WhatsAppContact {
+  id              String                 @id @default(cuid())
+  userId          String
+  phoneNumber     String                 // E.164, ex: +5548999999999
+  name            String?
+  defaultAgentId  String?
+  optedIn         Boolean                @default(false)
+  notes           String?                @db.Text
+  lastSeenAt      DateTime?
+  createdAt       DateTime               @default(now())
+  user            User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  defaultAgent    Agent?                 @relation(fields: [defaultAgentId], references: [id])
+  conversations   WhatsAppConversation[]
+
+  @@unique([userId, phoneNumber])
+  @@index([userId])
+}
+
+model WhatsAppConversation {
+  id          String              @id @default(cuid())
+  contactId   String
+  agentId     String?
+  status      String              @default("active") // active | archived
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  contact     WhatsAppContact     @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  agent       Agent?              @relation(fields: [agentId], references: [id])
+  messages    WhatsAppMessage[]
+
+  @@index([contactId])
+  @@index([agentId])
+}
+
+model WhatsAppMessage {
+  id              String                @id @default(cuid())
+  conversationId  String
+  direction       String                // inbound | outbound
+  wamid           String?               @unique // ID retornado pela Meta
+  text            String                @db.Text
+  agentId         String?
+  status          String                @default("received") // received | sent | delivered | read | failed
+  errorMessage    String?
+  createdAt       DateTime              @default(now())
+  conversation    WhatsAppConversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+// ----------------------- Credenciais de integrações por usuário -----------------------
+
+model IntegrationCredential {
+  id         String   @id @default(cuid())
+  userId     String
+  provider   String   // whatsapp | obsidian | claude_pro
+  payload    Json     // tokens, ids, paths — armazenado por usuário
+  enabled    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@index([provider])
 }

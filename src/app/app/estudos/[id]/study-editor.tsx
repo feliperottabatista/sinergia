@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ObsidianButton } from "./obsidian-button";
 
 interface SectionDef { key: string; title: string; hint: string }
 interface ExistingSection { key: string; title: string; content: string }
@@ -59,13 +60,14 @@ export function StudyEditor({
           <h1 className="text-2xl font-semibold">{title}</h1>
           <p className="text-sm text-muted-foreground">Modelo: {templateTitle}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           <Button asChild variant="outline">
             <a href={`/api/studies/${studyId}/export?format=md`}>Exportar .md</a>
           </Button>
-          <Button asChild>
+          <Button asChild variant="outline">
             <a href={`/api/studies/${studyId}/export?format=docx`}>Exportar .docx</a>
           </Button>
+          <ObsidianButton studyId={studyId} studyTitle={title} />
         </div>
       </header>
 

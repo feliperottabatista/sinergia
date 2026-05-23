@@ -148,6 +148,8 @@ UI: `<PlanGate feature="...">` mostra caminho de upgrade.
 | Construtor de estudos | — | — | ✓ |
 | Biblioteca técnica | ✓ | ✓ | ✓ |
 | Busca semântica | — | — | ✓ |
+| Exportar para Obsidian | — | ✓ | ✓ |
+| Atendimento via WhatsApp | — | — | ✓ |
 | Modelo LLM premium | — | — | ✓ |
 | Multiusuário | — | — | ✓ |
 
@@ -168,10 +170,40 @@ UI: `<PlanGate feature="...">` mostra caminho de upgrade.
 | GET  | `/api/library` | busca + filtros + facets |
 | POST | `/api/studies` | cria estudo |
 | POST | `/api/studies/[id]/sections` | gera/atualiza seção (POST gera, PUT salva) |
-| GET  | `/api/studies/[id]/export?format=md\|docx` | exporta |
+| GET  | `/api/studies/[id]/export?format=md\|docx\|obsidian` | exporta (.md, .docx ou .md com frontmatter Obsidian) |
 | GET  | `/api/plans` | planos públicos |
 | POST | `/api/subscription` | troca de plano |
 | POST | `/api/contato` | submissão de contato |
+| GET  | `/api/whatsapp/webhook` | verificação do webhook Meta |
+| POST | `/api/whatsapp/webhook` | recebe mensagens e responde via bot por agente |
+| GET/POST | `/api/whatsapp/contacts` | lista/cadastra contatos de WhatsApp |
+| GET  | `/api/whatsapp/conversations` | lista conversas recentes |
+| GET  | `/api/whatsapp/conversations/[id]` | detalhe da conversa |
+
+## Integrações
+
+### WhatsApp Business Cloud API — bot automático por agente
+
+Clientes conversam direto com seus agentes especialistas pelo WhatsApp. Cada mensagem inbound passa por um **classificador heurístico** (`src/lib/whatsapp/router.ts`) que escolhe o agente com base em palavras-chave (CONAMA, ISO 14001, efluentes, GIS, fauna, vegetação…), respeita o agente padrão configurado no contato e aceita o comando `/agente <slug>` para forçar um especialista.
+
+Setup:
+1. Crie um app no Meta for Developers, ative WhatsApp e obtenha `phoneNumberId` + access token permanente.
+2. Configure as variáveis `WHATSAPP_*` no `.env`.
+3. Aponte o webhook da Meta para `https://SEU_DOMINIO/api/whatsapp/webhook` (com o mesmo `WHATSAPP_VERIFY_TOKEN`).
+4. Acesse `/app/whatsapp` para cadastrar contatos, atribuir agente padrão e ver o histórico.
+
+Sem credenciais a aplicação ainda registra as mensagens (modo dev), só não envia a resposta para a Meta.
+
+### Obsidian — estudos exportados com frontmatter
+
+Em qualquer estudo, o botão **Enviar para Obsidian** gera um `.md` com frontmatter YAML (modelo, cliente, município, UF, tags) e tenta abrir o vault via `obsidian://advanced-uri` — basta ter o plugin Advanced URI instalado. Se o plugin não estiver presente, o link `ou baixar o .md` faz o download direto. Vault e pasta de destino ficam em `localStorage`.
+
+### Claude reforçado
+
+O `AnthropicProvider` agora suporta:
+- **Streaming**: `chatStream()` devolve um async iterable de eventos com deltas de texto, exposto via `lib/ai/stream.ts` (helper SSE).
+- **Prompt caching**: system prompts longos viajam com `cache_control: { type: "ephemeral" }`, reduzindo custo em conversas com o mesmo agente.
+- **Tool use**: o `ChatRequest` aceita `tools[]` repassados ao SDK.
 
 ## Marca
 
@@ -191,10 +223,10 @@ Tipografia: **Cormorant Garamond** (display) · **Inter** (texto) · **JetBrains
 
 ## Roadmap
 
-- **Fase 1 (este entregável)**: site institucional, auth, agentes, análise de arquivos, wizard de estudos, biblioteca textual, planos com gating, MockProvider funcional e OpenAI/Anthropic plugáveis, marca completa aplicada.
-- **Fase 2**: streaming de respostas, embeddings + pgvector para busca semântica real, RAG por agente, base de conhecimento por organização.
+- **Fase 1 (este entregável)**: site institucional, auth, agentes, análise de arquivos, wizard de estudos, biblioteca textual, planos com gating, MockProvider funcional e OpenAI/Anthropic plugáveis, marca completa aplicada, **WhatsApp Business com bot por agente**, **exportação para Obsidian** e **Claude com streaming + prompt caching + tool use**.
+- **Fase 2**: embeddings + pgvector para busca semântica real, RAG por agente, base de conhecimento por organização, painel de métricas de uso por agente.
 - **Fase 3**: Stripe (checkout/webhook), organizações multiusuário, RBAC, convites.
-- **Fase 4**: storage S3, fila para análises longas (BullMQ), painel admin, observabilidade, métricas de qualidade por agente.
+- **Fase 4**: storage S3, fila para análises longas (BullMQ), painel admin, observabilidade.
 
 ## Segurança e compliance
 

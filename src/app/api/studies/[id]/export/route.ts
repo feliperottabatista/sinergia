@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { ensureFeature, requireUserAPI } from "@/lib/session";
 import { fail, handleError } from "@/lib/api";
 import { exportDocx, exportMarkdown } from "@/lib/studies/export";
+import { exportObsidianMarkdown } from "@/lib/obsidian/export";
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   try {
@@ -26,8 +27,19 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
       const buf = await exportDocx(payload);
       return new Response(buf, {
         headers: {
-          "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "Content-Type":
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
           "Content-Disposition": `attachment; filename="${slug(study.title)}.docx"`,
+        },
+      });
+    }
+
+    if (format === "obsidian") {
+      const md = exportObsidianMarkdown(payload);
+      return new Response(md, {
+        headers: {
+          "Content-Type": "text/markdown; charset=utf-8",
+          "Content-Disposition": `attachment; filename="${slug(study.title)}.obsidian.md"`,
         },
       });
     }
@@ -45,11 +57,13 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 }
 
 function slug(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "")
-    .slice(0, 60) || "estudo";
+  return (
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)+/g, "")
+      .slice(0, 60) || "estudo"
+  );
 }

@@ -8,6 +8,7 @@ import {
   FileSearch,
   FolderTree,
   Library,
+  MessageCircle,
   Settings,
   CreditCard,
 } from "lucide-react";
@@ -20,6 +21,7 @@ const items = [
   { href: "/app/arquivos", label: "Análise de arquivos", icon: FileSearch },
   { href: "/app/estudos", label: "Estudos ambientais", icon: FolderTree },
   { href: "/app/biblioteca", label: "Biblioteca", icon: Library },
+  { href: "/app/whatsapp", label: "WhatsApp", icon: MessageCircle },
   { href: "/app/configuracoes", label: "Configurações", icon: Settings },
   { href: "/app/assinatura", label: "Assinatura", icon: CreditCard },
 ];
