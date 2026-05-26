@@ -1,15 +1,19 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo da Sinergia Consultoria Ambiental — v11 oficial.
+ * Símbolo da Sinergia Consultoria Ambiental — v12 oficial.
  *
- * Composição (sem vela, conforme imagem de referência atualizada):
- *   • Anel horizontal sólido no topo (o "anel" que a titular pediu preservar).
- *   • Duas folhas emergindo do anel, anguladas para cima e para fora —
- *     folha direita rotacionada 25° em relação à esquerda.
- *   • Gargalo curto e estreito abaixo do anel.
+ * Composição completa (correção: restaurar o tubo de ensaio / artefato
+ * de laboratório que tinha sido cortado em v11):
+ *
+ *   • Tubo de ensaio elongado no topo (topo arredondado fechado, sem chama,
+ *     corpo cilíndrico estreito) — representa o artefato/laboratório.
+ *   • Anel sólido horizontal na base do tubo — preserva o "anel em volta".
+ *   • Duas folhas largas saem das laterais do tubo, com a direita
+ *     rotacionada 25° para cima.
+ *   • Gargalo curto entre o anel e o corpo cônico.
  *   • Corpo cônico do frasco com base arredondada.
- *   • Linha d'água ondulada + tick marks dentro do vidro + bolhas no fundo.
+ *   • Linha d'água + tick marks dentro + bolhas no fundo.
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -25,70 +29,78 @@ export function BrandMark({ className }: { className?: string }) {
       strokeLinejoin="round"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Folha esquerda — emerge do anel, sobe pra fora */}
+      {/* Tubo de ensaio — topo arredondado fechado, corpo cilíndrico */}
       <path
-        d="M 84 70
-           C 68 52, 38 50, 22 66
-           C 36 84, 68 86, 84 70 Z"
+        d="M 91 22
+           Q 100 16, 109 22
+           L 109 92
+           L 91 92 Z"
+      />
+
+      {/* Folha esquerda — sai do lado do tubo */}
+      <path
+        d="M 89 62
+           C 72 46, 42 44, 26 60
+           C 40 78, 70 80, 89 62 Z"
       />
       <path
-        d="M 22 66 C 42 70, 66 72, 84 70"
+        d="M 26 60 C 44 64, 68 66, 89 62"
         strokeWidth="1.5"
       />
 
-      {/* Folha direita — rotacionada 25° para cima */}
-      <g transform="rotate(-25, 116, 70)">
+      {/* Folha direita — espelho, rotacionada 25° para cima */}
+      <g transform="rotate(-25, 111, 62)">
         <path
-          d="M 116 70
-             C 132 52, 162 50, 178 66
-             C 164 84, 132 86, 116 70 Z"
+          d="M 111 62
+             C 128 46, 158 44, 174 60
+             C 160 78, 130 80, 111 62 Z"
         />
         <path
-          d="M 178 66 C 158 70, 134 72, 116 70"
+          d="M 174 60 C 156 64, 132 66, 111 62"
           strokeWidth="1.5"
         />
       </g>
 
-      {/* Anel horizontal — sólido, ancora as folhas e marca o topo do frasco */}
+      {/* Anel sólido na base do tubo */}
       <rect
-        x="80"
-        y="70"
-        width="40"
+        x="78"
+        y="92"
+        width="44"
         height="8"
         rx="2"
         fill="currentColor"
         stroke="none"
       />
 
-      {/* Gargalo curto e estreito */}
-      <line x1="92" y1="78" x2="92" y2="92" />
-      <line x1="108" y1="78" x2="108" y2="92" />
+      {/* Gargalo curto */}
+      <line x1="92" y1="100" x2="92" y2="112" />
+      <line x1="108" y1="100" x2="108" y2="112" />
 
       {/* Corpo cônico do frasco com base arredondada */}
       <path
-        d="M 92 92
-           L 50 168
-           Q 48 180, 60 180
-           L 140 180
-           Q 152 180, 150 168
-           L 108 92"
+        d="M 92 112
+           L 52 168
+           Q 50 180, 62 180
+           L 138 180
+           Q 150 180, 148 168
+           L 108 112"
       />
 
-      {/* Linha d'água — atravessa o corpo */}
+      {/* Linha d'água */}
       <path
-        d="M 56 158 C 70 154, 84 160, 100 156 C 116 152, 130 160, 144 158"
+        d="M 58 158 C 72 154, 86 160, 100 156 C 114 152, 128 160, 142 158"
         strokeWidth="1.8"
       />
 
       {/* Tick marks dentro do vidro */}
-      <line x1="62" y1="158" x2="70" y2="158" strokeWidth="1.8" />
-      <line x1="130" y1="158" x2="138" y2="158" strokeWidth="1.8" />
+      <line x1="64" y1="158" x2="72" y2="158" strokeWidth="1.8" />
+      <line x1="128" y1="158" x2="136" y2="158" strokeWidth="1.8" />
 
       {/* Bolhas no fundo */}
-      <circle cx="70" cy="170" r="2.8" strokeWidth="1.5" />
-      <circle cx="86" cy="173" r="2.2" strokeWidth="1.5" />
-      <circle cx="114" cy="170" r="2.8" strokeWidth="1.5" />
-      <circle cx="130" cy="173" r="2.2" strokeWidth="1.5" />
+      <circle cx="72" cy="170" r="2.8" strokeWidth="1.5" />
+      <circle cx="88" cy="173" r="2.2" strokeWidth="1.5" />
+      <circle cx="112" cy="170" r="2.8" strokeWidth="1.5" />
+      <circle cx="128" cy="173" r="2.2" strokeWidth="1.5" />
     </svg>
   );
 }
