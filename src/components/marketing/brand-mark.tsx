@@ -1,17 +1,18 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo da Sinergia Consultoria Ambiental — v5 oficial.
+ * Símbolo da Sinergia Consultoria Ambiental — v6 oficial.
  *
- * Composição:
- *   • Frasco erlenmeyer estilizado (silhueta cônica + gargalo + base reta)
- *     com linha de líquido e bolhas — laboratório técnico ambiental.
- *   • Rolha cônica no topo + tarja com duas folhas pontudas emergindo
- *     lateralmente — vida que nasce do trabalho técnico.
+ * Composição (de cima para baixo):
+ *   • Broto central — haste vertical com ponta afilada, simbolizando a vida
+ *     que nasce do trabalho técnico.
+ *   • Duas folhas laterais — emergem da base do broto, anguladas para cima
+ *     e para fora (≈ 45°), almond-shape sólida.
+ *   • Tarja horizontal — selo entre o broto e o gargalo.
+ *   • Frasco erlenmeyer — gargalo curto, corpo cônico com base reta.
+ *   • Linha d'água + 4 bolhas — laboratório técnico ambiental.
  *
- * Cores via currentColor — recolore para Verde Floresta no modo claro e
- * Verde Limo Claro no escuro automaticamente. Funciona em 16 px (silhueta
- * flask + folhas lê) e em 256 px (bolhas + linha d'água aparecem).
+ * Cores via currentColor: Verde Floresta no claro, Verde Limo Claro no escuro.
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -27,55 +28,60 @@ export function BrandMark({ className }: { className?: string }) {
       strokeLinejoin="round"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Folha esquerda */}
+      {/* Broto central — haste com ponta */}
       <path
-        d="M 100 52 C 78 42, 56 46, 50 62 C 54 76, 78 72, 100 56 Z"
-        fill="currentColor"
-        stroke="none"
-      />
-      {/* Folha direita */}
-      <path
-        d="M 100 52 C 122 42, 144 46, 150 62 C 146 76, 122 72, 100 56 Z"
+        d="M 100 32 L 96 88 L 104 88 Z"
         fill="currentColor"
         stroke="none"
       />
 
-      {/* Rolha — cone pontudo */}
+      {/* Folha esquerda — sobe e abre pra fora */}
       <path
-        d="M 100 42 L 90 92 L 110 92 Z"
+        d="M 96 78
+           C 80 56, 56 50, 44 64
+           C 56 78, 78 80, 96 78 Z"
         fill="currentColor"
         stroke="none"
       />
 
-      {/* Tarja da rolha */}
+      {/* Folha direita — espelho */}
+      <path
+        d="M 104 78
+           C 120 56, 144 50, 156 64
+           C 144 78, 122 80, 104 78 Z"
+        fill="currentColor"
+        stroke="none"
+      />
+
+      {/* Tarja/selo */}
       <rect
-        x="84"
-        y="92"
-        width="32"
-        height="7"
-        rx="1.5"
+        x="80"
+        y="86"
+        width="40"
+        height="8"
+        rx="2"
         fill="currentColor"
         stroke="none"
       />
 
       {/* Gargalo */}
-      <line x1="92" y1="99" x2="92" y2="112" />
-      <line x1="108" y1="99" x2="108" y2="112" />
+      <line x1="94" y1="94" x2="94" y2="108" />
+      <line x1="106" y1="94" x2="106" y2="108" />
 
       {/* Corpo cônico do frasco */}
-      <path d="M 92 112 L 52 180 L 148 180 L 108 112" />
+      <path d="M 94 108 L 50 178 L 150 178 L 106 108" />
 
       {/* Linha d'água */}
       <path
-        d="M 66 158 C 76 152, 88 156, 100 154 C 112 152, 124 158, 134 156"
+        d="M 64 156 C 76 150, 88 156, 100 154 C 112 152, 124 158, 136 156"
         strokeWidth="2"
       />
 
       {/* Bolhas */}
-      <circle cx="76" cy="167" r="2.5" strokeWidth="1.8" />
-      <circle cx="92" cy="170" r="2" strokeWidth="1.8" />
-      <circle cx="112" cy="168" r="2.5" strokeWidth="1.8" />
-      <circle cx="128" cy="170" r="2" strokeWidth="1.8" />
+      <circle cx="74" cy="167" r="2.5" strokeWidth="1.8" />
+      <circle cx="90" cy="170" r="2" strokeWidth="1.8" />
+      <circle cx="110" cy="168" r="2.5" strokeWidth="1.8" />
+      <circle cx="126" cy="170" r="2" strokeWidth="1.8" />
     </svg>
   );
 }
