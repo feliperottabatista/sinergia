@@ -2,44 +2,46 @@
      fill="none" stroke="#1F3D2B" stroke-width="2.5"
      stroke-linecap="round" stroke-linejoin="round">
   <!--
-    Logotipo Sinergia Consultoria Ambiental — símbolo oficial v7
-    Vela com folhas sobre frasco erlenmeyer. Réplica fiel da imagem oficial.
+    Logotipo Sinergia Consultoria Ambiental — símbolo oficial v8
+    Vela grossa com folhas largas (uma rotacionada 25°) sobre frasco.
     Cores: Verde Floresta #1F3D2B em claro; Verde Limo Claro #C7D9A8 em escuro.
   -->
   <title>Sinergia Consultoria Ambiental</title>
   <desc>Marca da Sinergia Consultoria Ambiental Ltda. — Florianópolis · SC</desc>
 
   <!-- Chama -->
-  <path d="M 100 18 C 96 24, 96 30, 100 32 C 104 30, 104 24, 100 18 Z" fill="#1F3D2B" stroke="none"/>
+  <path d="M 100 14 C 94 22, 94 32, 100 36 C 106 32, 106 22, 100 14 Z" fill="#1F3D2B" stroke="none"/>
 
-  <!-- Corpo da vela -->
-  <path d="M 96 34 L 96 92 L 104 92 L 104 34"/>
-  <line x1="96" y1="34" x2="104" y2="34"/>
+  <!-- Corpo da vela grossa -->
+  <path d="M 91 38 L 91 92 L 109 92 L 109 38"/>
+  <line x1="91" y1="38" x2="109" y2="38"/>
 
   <!-- Tarja/saucer -->
-  <rect x="82" y="94" width="36" height="7" rx="2" fill="#1F3D2B" stroke="none"/>
+  <rect x="78" y="94" width="44" height="8" rx="2" fill="#1F3D2B" stroke="none"/>
 
-  <!-- Folha esquerda -->
-  <path d="M 80 78 C 70 70, 56 70, 46 78 C 56 86, 70 86, 80 78 Z"/>
-  <path d="M 46 78 C 56 80, 68 80, 80 78" stroke-width="1.5"/>
+  <!-- Folha esquerda larga, com nervura -->
+  <path d="M 78 80 C 60 62, 38 60, 26 76 C 36 92, 62 92, 78 80 Z"/>
+  <path d="M 26 76 C 44 78, 62 80, 78 80" stroke-width="1.5"/>
 
-  <!-- Folha direita -->
-  <path d="M 120 78 C 130 70, 144 70, 154 78 C 144 86, 130 86, 120 78 Z"/>
-  <path d="M 154 78 C 144 80, 132 80, 120 78" stroke-width="1.5"/>
+  <!-- Folha direita larga, rotacionada 25° -->
+  <g transform="rotate(-25, 122, 80)">
+    <path d="M 122 80 C 140 62, 162 60, 174 76 C 164 92, 138 92, 122 80 Z"/>
+    <path d="M 174 76 C 156 78, 138 80, 122 80" stroke-width="1.5"/>
+  </g>
 
   <!-- Gargalo -->
   <path d="M 94 102 L 94 114"/>
   <path d="M 106 102 L 106 114"/>
 
-  <!-- Corpo do frasco com base arredondada -->
+  <!-- Frasco com base arredondada -->
   <path d="M 94 114 L 56 168 Q 54 178, 64 180 L 136 180 Q 146 178, 144 168 L 106 114"/>
 
   <!-- Linha d'água -->
   <path d="M 64 158 C 74 154, 86 160, 100 156 C 114 152, 124 160, 136 158" stroke-width="1.8"/>
 
-  <!-- Tick marks -->
-  <line x1="56" y1="158" x2="62" y2="158" stroke-width="1.8"/>
-  <line x1="138" y1="158" x2="144" y2="158" stroke-width="1.8"/>
+  <!-- Tick marks DENTRO do vidro -->
+  <line x1="66" y1="158" x2="73" y2="158" stroke-width="1.8"/>
+  <line x1="127" y1="158" x2="134" y2="158" stroke-width="1.8"/>
 
   <!-- Bolhas -->
   <circle cx="74" cy="170" r="2.8" stroke-width="1.5"/>

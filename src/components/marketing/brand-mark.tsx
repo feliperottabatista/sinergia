@@ -1,19 +1,15 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo da Sinergia Consultoria Ambiental — v7 oficial.
+ * Símbolo da Sinergia Consultoria Ambiental — v8 oficial.
  *
- * Replica fielmente o logo enviado pela titular:
- *   • Chama pequena sólida no topo (vida, energia).
- *   • Vela contornada (corpo vertical estreito, hermeticidade).
- *   • Tarja/saucer sólida na base da vela (selo entre vela e frasco).
- *   • Duas folhas almond contornadas com nervura interna, emergindo
- *     horizontalmente da tarja (asas espalhadas, não caindo).
- *   • Frasco erlenmeyer com cantos arredondados na base.
- *   • Linha d'água ondulada + tick marks laterais (volume marcado).
- *   • Quatro bolhas contornadas no fundo.
- *
- * Cores via currentColor: Verde Floresta no claro, Verde Limo Claro no escuro.
+ * Ajustes da v7 → v8 (feedback da titular):
+ *   • Vela mais grossa (largura 18 px no viewBox, antes 8).
+ *   • Folhas mais largas e com formato natural (ponta + corpo curvo +
+ *     nervura central), não almond achatada.
+ *   • Folha direita rotacionada 25° para cima — quebra a simetria
+ *     conforme a imagem oficial.
+ *   • Tick marks deslocados para DENTRO do vidro (eram externos).
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -29,37 +25,51 @@ export function BrandMark({ className }: { className?: string }) {
       strokeLinejoin="round"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Chama — pequena teardrop sólida */}
+      {/* Chama — teardrop sólida */}
       <path
-        d="M 100 18 C 96 24, 96 30, 100 32 C 104 30, 104 24, 100 18 Z"
+        d="M 100 14 C 94 22, 94 32, 100 36 C 106 32, 106 22, 100 14 Z"
         fill="currentColor"
         stroke="none"
       />
 
-      {/* Corpo da vela — retângulo vertical contornado */}
-      <path d="M 96 34 L 96 92 L 104 92 L 104 34" />
-      <line x1="96" y1="34" x2="104" y2="34" />
+      {/* Corpo da vela — mais grosso (18 px no viewBox) */}
+      <path d="M 91 38 L 91 92 L 109 92 L 109 38" />
+      <line x1="91" y1="38" x2="109" y2="38" />
 
-      {/* Tarja/saucer — sólido */}
+      {/* Tarja/saucer — acompanha vela mais larga */}
       <rect
-        x="82"
+        x="78"
         y="94"
-        width="36"
-        height="7"
+        width="44"
+        height="8"
         rx="2"
         fill="currentColor"
         stroke="none"
       />
 
-      {/* Folha esquerda — almond contornada, horizontal */}
-      <path d="M 80 78 C 70 70, 56 70, 46 78 C 56 86, 70 86, 80 78 Z" />
-      {/* Nervura esquerda */}
-      <path d="M 46 78 C 56 80, 68 80, 80 78" strokeWidth="1.5" />
+      {/* Folha esquerda — larga, formato natural com ponta e nervura */}
+      <path
+        d="M 78 80
+           C 60 62, 38 60, 26 76
+           C 36 92, 62 92, 78 80 Z"
+      />
+      <path
+        d="M 26 76 C 44 78, 62 80, 78 80"
+        strokeWidth="1.5"
+      />
 
-      {/* Folha direita — espelho */}
-      <path d="M 120 78 C 130 70, 144 70, 154 78 C 144 86, 130 86, 120 78 Z" />
-      {/* Nervura direita */}
-      <path d="M 154 78 C 144 80, 132 80, 120 78" strokeWidth="1.5" />
+      {/* Folha direita — espelho, rotacionada 25° para cima */}
+      <g transform="rotate(-25, 122, 80)">
+        <path
+          d="M 122 80
+             C 140 62, 162 60, 174 76
+             C 164 92, 138 92, 122 80 Z"
+        />
+        <path
+          d="M 174 76 C 156 78, 138 80, 122 80"
+          strokeWidth="1.5"
+        />
+      </g>
 
       {/* Gargalo curto */}
       <path d="M 94 102 L 94 114" />
@@ -81,9 +91,9 @@ export function BrandMark({ className }: { className?: string }) {
         strokeWidth="1.8"
       />
 
-      {/* Tick marks nas laterais */}
-      <line x1="56" y1="158" x2="62" y2="158" strokeWidth="1.8" />
-      <line x1="138" y1="158" x2="144" y2="158" strokeWidth="1.8" />
+      {/* Tick marks DENTRO do vidro */}
+      <line x1="66" y1="158" x2="73" y2="158" strokeWidth="1.8" />
+      <line x1="127" y1="158" x2="134" y2="158" strokeWidth="1.8" />
 
       {/* Bolhas contornadas */}
       <circle cx="74" cy="170" r="2.8" strokeWidth="1.5" />
