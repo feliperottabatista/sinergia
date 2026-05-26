@@ -37,26 +37,26 @@ export function BrandMark({ className }: { className?: string }) {
            L 91 92 Z"
       />
 
-      {/* Folha esquerda — encosta no tubo (anchor x=91) */}
+      {/* Folha esquerda — 14 px de gap do tubo (anchor x=77) */}
       <path
-        d="M 91 62
-           C 77 49, 53 48, 41 60
-           C 52 75, 76 76, 91 62 Z"
+        d="M 77 62
+           C 63 49, 39 48, 27 60
+           C 38 75, 62 76, 77 62 Z"
       />
       <path
-        d="M 41 60 C 55 64, 74 65, 91 62"
+        d="M 27 60 C 41 64, 60 65, 77 62"
         strokeWidth="1.5"
       />
 
-      {/* Folha direita — encosta no tubo (anchor x=109), rotacionada 25° */}
-      <g transform="rotate(-25, 109, 62)">
+      {/* Folha direita — 14 px de gap (anchor x=123), rotacionada 25° */}
+      <g transform="rotate(-25, 123, 62)">
         <path
-          d="M 109 62
-             C 123 49, 147 48, 159 60
-             C 148 75, 124 76, 109 62 Z"
+          d="M 123 62
+             C 137 49, 161 48, 173 60
+             C 162 75, 138 76, 123 62 Z"
         />
         <path
-          d="M 159 60 C 145 64, 126 65, 109 62"
+          d="M 173 60 C 159 64, 140 65, 123 62"
           strokeWidth="1.5"
         />
       </g>
