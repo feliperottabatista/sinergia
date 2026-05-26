@@ -1,18 +1,17 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo da Sinergia Ambiental — v4 oficial (manual de marca v1.2).
+ * Símbolo da Sinergia Consultoria Ambiental — v5 oficial.
  *
- * Duas formas foliares preenchidas que se encaixam dentro de um círculo de
- * respiração. O espaço negativo entre as duas folhas traça a "curva da
- * sinergia" em S — assinatura editorial da marca.
+ * Composição:
+ *   • Frasco erlenmeyer estilizado (silhueta cônica + gargalo + base reta)
+ *     com linha de líquido e bolhas — laboratório técnico ambiental.
+ *   • Rolha cônica no topo + tarja com duas folhas pontudas emergindo
+ *     lateralmente — vida que nasce do trabalho técnico.
  *
- *   • Folha A — superior, curvando para a direita. Ponta no topo, corpo
- *     varrendo no sentido horário.
- *   • Folha B — inferior, curvando para a esquerda. Espelho de A em 180°.
- *   • Círculo de respiração — 1,4 pt em currentColor, opacidade 0,55.
- *
- * Em modo escuro recolore automaticamente para Verde Limo Claro.
+ * Cores via currentColor — recolore para Verde Floresta no modo claro e
+ * Verde Limo Claro no escuro automaticamente. Funciona em 16 px (silhueta
+ * flask + folhas lê) e em 256 px (bolhas + linha d'água aparecem).
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -20,36 +19,63 @@ export function BrandMark({ className }: { className?: string }) {
       viewBox="0 0 200 200"
       className={cn("text-sa-forest dark:text-sa-lichen", className)}
       role="img"
-      aria-label="Sinergia Ambiental"
+      aria-label="Sinergia Consultoria Ambiental"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <circle
-        cx="100"
-        cy="100"
-        r="92"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        opacity="0.55"
-      />
-      {/* Folha A — superior, curva à direita */}
+      {/* Folha esquerda */}
       <path
-        d="M 100 22
-           C 138 24, 172 50, 176 90
-           C 178 122, 158 138, 124 132
-           C 130 104, 118 64, 106 36
-           C 104 30, 102 26, 100 22 Z"
+        d="M 100 52 C 78 42, 56 46, 50 62 C 54 76, 78 72, 100 56 Z"
         fill="currentColor"
+        stroke="none"
       />
-      {/* Folha B — inferior, curva à esquerda (espelho de A) */}
+      {/* Folha direita */}
       <path
-        d="M 100 178
-           C 62 176, 28 150, 24 110
-           C 22 78, 42 62, 76 68
-           C 70 96, 82 136, 94 164
-           C 96 170, 98 174, 100 178 Z"
+        d="M 100 52 C 122 42, 144 46, 150 62 C 146 76, 122 72, 100 56 Z"
         fill="currentColor"
+        stroke="none"
       />
+
+      {/* Rolha — cone pontudo */}
+      <path
+        d="M 100 42 L 90 92 L 110 92 Z"
+        fill="currentColor"
+        stroke="none"
+      />
+
+      {/* Tarja da rolha */}
+      <rect
+        x="84"
+        y="92"
+        width="32"
+        height="7"
+        rx="1.5"
+        fill="currentColor"
+        stroke="none"
+      />
+
+      {/* Gargalo */}
+      <line x1="92" y1="99" x2="92" y2="112" />
+      <line x1="108" y1="99" x2="108" y2="112" />
+
+      {/* Corpo cônico do frasco */}
+      <path d="M 92 112 L 52 180 L 148 180 L 108 112" />
+
+      {/* Linha d'água */}
+      <path
+        d="M 66 158 C 76 152, 88 156, 100 154 C 112 152, 124 158, 134 156"
+        strokeWidth="2"
+      />
+
+      {/* Bolhas */}
+      <circle cx="76" cy="167" r="2.5" strokeWidth="1.8" />
+      <circle cx="92" cy="170" r="2" strokeWidth="1.8" />
+      <circle cx="112" cy="168" r="2.5" strokeWidth="1.8" />
+      <circle cx="128" cy="170" r="2" strokeWidth="1.8" />
     </svg>
   );
 }

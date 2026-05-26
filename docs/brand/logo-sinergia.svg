@@ -1,32 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="256" height="256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="256" height="256"
+     fill="none" stroke="#1F3D2B" stroke-width="3"
+     stroke-linecap="round" stroke-linejoin="round">
   <!--
-    Logotipo Sinergia Ambiental — símbolo oficial v4
-    (Manual de Marca v1.2)
-
-    Duas formas foliares preenchidas que se encaixam dentro de um círculo de
-    respiração. O espaço negativo entre elas traça a curva da sinergia em S.
-    Cores: Verde Floresta #1F3D2B em claro · Verde Limo Claro #C7D9A8 em escuro.
+    Logotipo Sinergia Consultoria Ambiental — símbolo oficial v5
+    Erlenmeyer com folhas + bolhas. Laboratório + vida + sinergia técnica.
+    Cores: Verde Floresta #1F3D2B em claro; Verde Limo Claro #C7D9A8 em escuro.
   -->
-  <title>Sinergia Ambiental</title>
+  <title>Sinergia Consultoria Ambiental</title>
   <desc>Marca da Sinergia Consultoria Ambiental Ltda. — Florianópolis · SC</desc>
 
-  <circle cx="100" cy="100" r="92" fill="none" stroke="#1F3D2B" stroke-width="1.4" opacity="0.55"/>
+  <!-- Folha esquerda -->
+  <path d="M 100 52 C 78 42, 56 46, 50 62 C 54 76, 78 72, 100 56 Z"
+        fill="#1F3D2B" stroke="none"/>
 
-  <!-- Folha A — superior, curva à direita -->
-  <path
-    d="M 100 22
-       C 138 24, 172 50, 176 90
-       C 178 122, 158 138, 124 132
-       C 130 104, 118 64, 106 36
-       C 104 30, 102 26, 100 22 Z"
-    fill="#1F3D2B"/>
+  <!-- Folha direita -->
+  <path d="M 100 52 C 122 42, 144 46, 150 62 C 146 76, 122 72, 100 56 Z"
+        fill="#1F3D2B" stroke="none"/>
 
-  <!-- Folha B — inferior, curva à esquerda -->
-  <path
-    d="M 100 178
-       C 62 176, 28 150, 24 110
-       C 22 78, 42 62, 76 68
-       C 70 96, 82 136, 94 164
-       C 96 170, 98 174, 100 178 Z"
-    fill="#1F3D2B"/>
+  <!-- Rolha cônica -->
+  <path d="M 100 42 L 90 92 L 110 92 Z" fill="#1F3D2B" stroke="none"/>
+
+  <!-- Tarja da rolha -->
+  <rect x="84" y="92" width="32" height="7" rx="1.5" fill="#1F3D2B" stroke="none"/>
+
+  <!-- Gargalo -->
+  <line x1="92" y1="99" x2="92" y2="112"/>
+  <line x1="108" y1="99" x2="108" y2="112"/>
+
+  <!-- Corpo do frasco -->
+  <path d="M 92 112 L 52 180 L 148 180 L 108 112"/>
+
+  <!-- Linha d'água -->
+  <path d="M 66 158 C 76 152, 88 156, 100 154 C 112 152, 124 158, 134 156"
+        stroke-width="2"/>
+
+  <!-- Bolhas -->
+  <circle cx="76" cy="167" r="2.5" stroke-width="1.8"/>
+  <circle cx="92" cy="170" r="2" stroke-width="1.8"/>
+  <circle cx="112" cy="168" r="2.5" stroke-width="1.8"/>
+  <circle cx="128" cy="170" r="2" stroke-width="1.8"/>
 </svg>
