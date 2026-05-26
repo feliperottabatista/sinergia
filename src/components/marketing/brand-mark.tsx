@@ -37,26 +37,26 @@ export function BrandMark({ className }: { className?: string }) {
            L 91 92 Z"
       />
 
-      {/* Folha esquerda — sai do lado do tubo */}
+      {/* Folha esquerda — 20% menor, sai do lado do tubo */}
       <path
         d="M 89 62
-           C 72 46, 42 44, 26 60
-           C 40 78, 70 80, 89 62 Z"
+           C 75 49, 51 48, 39 60
+           C 50 75, 74 76, 89 62 Z"
       />
       <path
-        d="M 26 60 C 44 64, 68 66, 89 62"
+        d="M 39 60 C 53 64, 72 65, 89 62"
         strokeWidth="1.5"
       />
 
-      {/* Folha direita — espelho, rotacionada 25° para cima */}
+      {/* Folha direita — 20% menor, rotacionada 25° para cima */}
       <g transform="rotate(-25, 111, 62)">
         <path
           d="M 111 62
-             C 128 46, 158 44, 174 60
-             C 160 78, 130 80, 111 62 Z"
+             C 125 49, 149 48, 161 60
+             C 150 75, 126 76, 111 62 Z"
         />
         <path
-          d="M 174 60 C 156 64, 132 66, 111 62"
+          d="M 161 60 C 147 64, 128 65, 111 62"
           strokeWidth="1.5"
         />
       </g>
