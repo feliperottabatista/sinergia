@@ -32,15 +32,15 @@ export function BrandMark({ className }: { className?: string }) {
         stroke="none"
       />
 
-      {/* Corpo da vela — mais grosso (18 px no viewBox) */}
-      <path d="M 91 38 L 91 92 L 109 92 L 109 38" />
-      <line x1="91" y1="38" x2="109" y2="38" />
+      {/* Corpo da vela — grosso (26 px no viewBox) */}
+      <path d="M 87 38 L 87 92 L 113 92 L 113 38" />
+      <line x1="87" y1="38" x2="113" y2="38" />
 
-      {/* Tarja/saucer — acompanha vela mais larga */}
+      {/* Tarja/saucer — acompanha vela grossa */}
       <rect
-        x="78"
+        x="74"
         y="94"
-        width="44"
+        width="52"
         height="8"
         rx="2"
         fill="currentColor"

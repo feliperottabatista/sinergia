@@ -12,12 +12,12 @@
   <!-- Chama -->
   <path d="M 100 14 C 94 22, 94 32, 100 36 C 106 32, 106 22, 100 14 Z" fill="#1F3D2B" stroke="none"/>
 
-  <!-- Corpo da vela grossa -->
-  <path d="M 91 38 L 91 92 L 109 92 L 109 38"/>
-  <line x1="91" y1="38" x2="109" y2="38"/>
+  <!-- Corpo da vela grossa (26 px) -->
+  <path d="M 87 38 L 87 92 L 113 92 L 113 38"/>
+  <line x1="87" y1="38" x2="113" y2="38"/>
 
   <!-- Tarja/saucer -->
-  <rect x="78" y="94" width="44" height="8" rx="2" fill="#1F3D2B" stroke="none"/>
+  <rect x="74" y="94" width="52" height="8" rx="2" fill="#1F3D2B" stroke="none"/>
 
   <!-- Folha esquerda larga, com nervura -->
   <path d="M 78 80 C 60 62, 38 60, 26 76 C 36 92, 62 92, 78 80 Z"/>
