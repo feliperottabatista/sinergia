@@ -1,18 +1,16 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo da Sinergia Consultoria Ambiental — v12 oficial.
+ * Símbolo da Sinergia Consultoria Ambiental — v18 oficial.
  *
- * Composição completa (correção: restaurar o tubo de ensaio / artefato
- * de laboratório que tinha sido cortado em v11):
- *
- *   • Tubo de ensaio elongado no topo (topo arredondado fechado, sem chama,
- *     corpo cilíndrico estreito) — representa o artefato/laboratório.
- *   • Anel sólido horizontal na base do tubo — preserva o "anel em volta".
- *   • Duas folhas largas saem das laterais do tubo, com a direita
- *     rotacionada 25° para cima.
- *   • Gargalo curto entre o anel e o corpo cônico.
- *   • Corpo cônico do frasco com base arredondada.
+ * Replica a logo enviada pela titular:
+ *   • Chama pequena sólida no topo da vela.
+ *   • Corpo da vela estreito e alto (contornado).
+ *   • Anel/tarja sólido horizontal na base da vela.
+ *   • Duas folhas contornadas com nervura, emergindo das laterais da
+ *     vela em altura média. Folha direita rotacionada 25° para cima.
+ *   • Gargalo curto abaixo do anel.
+ *   • Frasco erlenmeyer com base arredondada.
  *   • Linha d'água + tick marks dentro + bolhas no fundo.
  */
 export function BrandMark({ className }: { className?: string }) {
@@ -29,64 +27,67 @@ export function BrandMark({ className }: { className?: string }) {
       strokeLinejoin="round"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Tubo de ensaio — topo arredondado fechado, corpo cilíndrico */}
+      {/* Chama — teardrop sólida no topo */}
       <path
-        d="M 91 22
-           Q 100 16, 109 22
-           L 109 92
-           L 91 92 Z"
+        d="M 100 12 C 96 18, 96 26, 100 28 C 104 26, 104 18, 100 12 Z"
+        fill="currentColor"
+        stroke="none"
       />
 
-      {/* Folha esquerda — anchor 84,55 (subiu 4), 20% menor */}
-      <path
-        d="M 84 55
-           C 73 45, 54 44, 44 53
-           C 53 65, 72 66, 84 55 Z"
-      />
-      <path
-        d="M 44 53 C 55 57, 70 57, 84 55"
-        strokeWidth="1.5"
-      />
+      {/* Corpo da vela — contornado, estreito */}
+      <path d="M 93 30 L 93 88 L 107 88 L 107 30" />
+      <line x1="93" y1="30" x2="107" y2="30" />
 
-      {/* Folha direita — anchor 116,55 (subiu 4), 20% menor, rotacionada 25° */}
-      <g transform="rotate(-25, 116, 55)">
-        <path
-          d="M 116 55
-             C 127 45, 146 44, 156 53
-             C 147 65, 128 66, 116 55 Z"
-        />
-        <path
-          d="M 156 53 C 145 57, 130 57, 116 55"
-          strokeWidth="1.5"
-        />
-      </g>
-
-      {/* Anel sólido na base do tubo */}
+      {/* Anel/tarja sólido na base da vela */}
       <rect
-        x="78"
-        y="92"
-        width="44"
+        x="82"
+        y="88"
+        width="36"
         height="8"
         rx="2"
         fill="currentColor"
         stroke="none"
       />
 
+      {/* Folha esquerda — emerge do meio da vela, ponta pra fora */}
+      <path
+        d="M 93 55
+           C 80 42, 62 41, 56 54
+           C 64 68, 84 68, 93 55 Z"
+      />
+      <path
+        d="M 56 54 C 70 58, 84 58, 93 55"
+        strokeWidth="1.5"
+      />
+
+      {/* Folha direita — espelho, rotacionada 25° para cima */}
+      <g transform="rotate(-25, 107, 55)">
+        <path
+          d="M 107 55
+             C 120 42, 138 41, 144 54
+             C 136 68, 116 68, 107 55 Z"
+        />
+        <path
+          d="M 144 54 C 130 58, 116 58, 107 55"
+          strokeWidth="1.5"
+        />
+      </g>
+
       {/* Gargalo curto */}
-      <line x1="92" y1="100" x2="92" y2="112" />
-      <line x1="108" y1="100" x2="108" y2="112" />
+      <line x1="93" y1="96" x2="93" y2="110" />
+      <line x1="107" y1="96" x2="107" y2="110" />
 
       {/* Corpo cônico do frasco com base arredondada */}
       <path
-        d="M 92 112
+        d="M 93 110
            L 52 168
            Q 50 180, 62 180
            L 138 180
            Q 150 180, 148 168
-           L 108 112"
+           L 107 110"
       />
 
-      {/* Linha d'água */}
+      {/* Linha d'água ondulada */}
       <path
         d="M 58 158 C 72 154, 86 160, 100 156 C 114 152, 128 160, 142 158"
         strokeWidth="1.8"
