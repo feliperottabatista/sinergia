@@ -1,15 +1,18 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo da Sinergia Consultoria Ambiental — v8 oficial.
+ * Símbolo da Sinergia Consultoria Ambiental — v10 oficial.
  *
- * Ajustes da v7 → v8 (feedback da titular):
- *   • Vela mais grossa (largura 18 px no viewBox, antes 8).
- *   • Folhas mais largas e com formato natural (ponta + corpo curvo +
- *     nervura central), não almond achatada.
- *   • Folha direita rotacionada 25° para cima — quebra a simetria
- *     conforme a imagem oficial.
- *   • Tick marks deslocados para DENTRO do vidro (eram externos).
+ * Composição correta (correção de interpretação):
+ *   • UM ÚNICO tubo de ensaio / frasco volumétrico contínuo — topo
+ *     arredondado, gargalo estreito e alto, transição em flange para
+ *     o corpo cônico de base arredondada.
+ *   • Duas folhas almond contornadas com nervura, emergindo das laterais
+ *     do gargalo. Folha direita rotacionada 25° para cima.
+ *   • Conteúdo interno: linha d'água ondulada, tick marks dentro do vidro,
+ *     bolhas no fundo.
+ *
+ * Sem vela. Sem chama. Sem tarja separada. O frasco é íntegro.
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -25,65 +28,44 @@ export function BrandMark({ className }: { className?: string }) {
       strokeLinejoin="round"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Chama — teardrop sólida */}
+      {/* Tubo de ensaio íntegro — topo + gargalo + corpo cônico + base */}
       <path
-        d="M 100 14 C 94 22, 94 32, 100 36 C 106 32, 106 22, 100 14 Z"
-        fill="currentColor"
-        stroke="none"
+        d="M 91 16
+           Q 100 12, 109 16
+           L 109 92
+           Q 109 100, 117 102
+           L 144 168
+           Q 146 178, 136 180
+           L 64 180
+           Q 54 178, 56 168
+           L 83 102
+           Q 91 100, 91 92
+           Z"
       />
 
-      {/* Corpo da vela — grosso (26 px no viewBox) */}
-      <path d="M 87 38 L 87 92 L 113 92 L 113 38" />
-      <line x1="87" y1="38" x2="113" y2="38" />
-
-      {/* Tarja/saucer — acompanha vela grossa */}
-      <rect
-        x="74"
-        y="94"
-        width="52"
-        height="8"
-        rx="2"
-        fill="currentColor"
-        stroke="none"
-      />
-
-      {/* Folha esquerda — larga, formato natural com ponta e nervura */}
+      {/* Folha esquerda — larga, formato natural, sai do gargalo */}
       <path
-        d="M 78 80
-           C 60 62, 38 60, 26 76
-           C 36 92, 62 92, 78 80 Z"
+        d="M 91 60
+           C 75 44, 50 42, 36 56
+           C 48 74, 74 76, 91 60 Z"
       />
       <path
-        d="M 26 76 C 44 78, 62 80, 78 80"
+        d="M 36 56 C 54 60, 74 64, 91 60"
         strokeWidth="1.5"
       />
 
-      {/* Folha direita — espelho, rotacionada 25° para cima */}
-      <g transform="rotate(-25, 122, 80)">
+      {/* Folha direita — rotacionada 25° para cima */}
+      <g transform="rotate(-25, 109, 60)">
         <path
-          d="M 122 80
-             C 140 62, 162 60, 174 76
-             C 164 92, 138 92, 122 80 Z"
+          d="M 109 60
+             C 125 44, 150 42, 164 56
+             C 152 74, 126 76, 109 60 Z"
         />
         <path
-          d="M 174 76 C 156 78, 138 80, 122 80"
+          d="M 164 56 C 146 60, 126 64, 109 60"
           strokeWidth="1.5"
         />
       </g>
-
-      {/* Gargalo curto */}
-      <path d="M 94 102 L 94 114" />
-      <path d="M 106 102 L 106 114" />
-
-      {/* Corpo do frasco — cônico com base arredondada */}
-      <path
-        d="M 94 114
-           L 56 168
-           Q 54 178, 64 180
-           L 136 180
-           Q 146 178, 144 168
-           L 106 114"
-      />
 
       {/* Linha d'água ondulada */}
       <path
