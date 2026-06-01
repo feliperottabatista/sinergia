@@ -16,10 +16,13 @@ export function MarketingNavbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-sa-sand/60 bg-background/85 backdrop-blur">
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 tracking-tight">
+        <Link href="/" className="flex items-center gap-2.5">
           <BrandMark className="h-7 w-7" />
-          <span className="font-display text-xl leading-none">
-            Sinergia <span className="font-light text-muted-foreground">Ambiental</span>
+          <span className="font-display text-xl leading-none tracking-[0.04em]">
+            Sinergia{" "}
+            <span className="font-light italic text-muted-foreground">
+              Ambiental
+            </span>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-7 text-sm">

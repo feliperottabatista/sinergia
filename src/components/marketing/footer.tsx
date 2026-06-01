@@ -11,9 +11,11 @@ export function MarketingFooter() {
         <div>
           <div className="flex items-center gap-2.5">
             <BrandMark className="h-7 w-7" />
-            <div className="font-display text-xl leading-none">
+            <div className="font-display text-xl leading-none tracking-[0.04em]">
               Sinergia{" "}
-              <span className="font-light text-muted-foreground">Ambiental</span>
+              <span className="font-light italic text-muted-foreground">
+                Ambiental
+              </span>
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">

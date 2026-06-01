@@ -106,11 +106,15 @@ Em rodapé de páginas de resultado, exportações e respostas de agentes:
 
 **Composição:** símbolo + wordmark "Sinergia Ambiental".
 
-**Símbolo:** duas formas foliares espelhadas, encaixando-se como uma assinatura — a metáfora visual da sinergia (duas forças em uma só). Traço de 1,5 pt em verde profundo, dentro de um círculo de respiração com 1 pt.
+**Símbolo:** *Erlenmeyer com broto — ciência que faz crescer.* Um erlenmeyer de fundo chato com um broto rompendo a rolha, abraçados por um círculo de respiração — ciência aplicada e natureza que crescem juntas. Traço fino contínuo em verde profundo (1,5 pt), dentro de um círculo de respiração (1 pt).
+
+**Lockups oficiais:**
+1. **Opção A — Negativa:** símbolo e tipografia em Verde Limo (#C7D9A8) sobre fundo Verde Floresta (#1F3D2B). Uso primário em superfícies escuras e capas.
+2. **Opção B — Positiva:** símbolo e tipografia em Verde Floresta (#1F3D2B) sobre fundo Creme Papel (#F2ECD8). Uso primário em superfícies claras e impressos.
 
 **Wordmark:**
-- "Sinergia" em peso *Regular*, espaçamento de letras (tracking) +20.
-- "Ambiental" em peso *Light*, mesma altura óptica.
+- "Sinergia" em peso *Regular* (400), tracking +0.08em.
+- "Ambiental" em peso *Light* (300) **itálico**, tracking +0.08em, mesma altura óptica.
 - Definido em **Cormorant Garamond** (serifa de transição, contraste elegante).
 
 **Versões:**
@@ -425,13 +429,15 @@ Estes tokens são exportados para o sistema de design (Tailwind/CSS) — referê
 
 ## 12. O que **não** fazer
 
-- Misturar verdes da paleta com verdes-neon, esmeraldas saturadas ou verde-bandeira.
-- Aplicar gradientes diagonais "sustentáveis".
-- Usar emojis 🌱 🌍 ♻️ em peças oficiais.
-- Reescrever o claim em primeira pessoa do plural inflada ("Nós, da Sinergia, acreditamos…").
-- Tratar IA como protagonista — ela é instrumento.
-- Sugerir atividades privativas de engenheiro como entrega da Sinergia — *"projetamos, dimensionamos, calculamos"* fica fora do vocabulário oficial.
-- Comprometer a legibilidade por estética: contraste mínimo AA em todos os textos.
+**Sete violações que comprometem a marca:**
+
+1. **Verdes neon ou esmeraldas saturadas.** A paleta é vegetal de mata atlântica. Verdes-bandeira, neon ou metalizados ficam fora do sistema.
+2. **Gradientes diagonais "sustentáveis".** Sem glow, neumorphism ou transições verde-azul. A marca tem cor sólida, contida.
+3. **Emojis 🌱 🌍 ♻️ em peças oficiais.** A iconografia tem família própria.
+4. **Claim em primeira pessoa do plural inflada** ("Nós, da Sinergia, acreditamos…"). A voz é técnica e serena.
+5. **IA como protagonista.** Ela é instrumento. O protagonista é o profissional habilitado.
+6. **Vocabulário de engenheiro como entrega da Sinergia** — *"projetamos, dimensionamos, calculamos"* fica fora; a empresa atua no escopo do Técnico em Controle Ambiental.
+7. **Comprometer legibilidade por estética.** Contraste mínimo AA em todos os textos. Cormorant nunca abaixo de 24 px.
 
 ---
 

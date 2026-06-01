@@ -1,17 +1,27 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo da Sinergia Consultoria Ambiental — v18 oficial.
+ * Símbolo da Sinergia Ambiental.
  *
- * Replica a logo enviada pela titular:
- *   • Chama pequena sólida no topo da vela.
- *   • Corpo da vela estreito e alto (contornado).
- *   • Anel/tarja sólido horizontal na base da vela.
- *   • Duas folhas contornadas com nervura, emergindo das laterais da
- *     vela em altura média. Folha direita rotacionada 25° para cima.
+ * Definição oficial (Manual de Marca v1.2 · §4.2):
+ *   "Erlenmeyer com broto — ciência que faz crescer.
+ *    Um erlenmeyer de fundo chato com um broto rompendo a rolha,
+ *    abraçados por um círculo — ciência aplicada e natureza
+ *    que crescem juntas."
+ *
+ * Esta implementação SVG é a marca v18 aprovada pela titular:
+ *   • Broto sólido rompendo a rolha no topo.
+ *   • Corpo cilíndrico estreito (rolha do frasco) contornado.
+ *   • Anel sólido horizontal na base da rolha.
+ *   • Duas folhas contornadas com nervura, emergindo das laterais.
+ *     Folha direita rotacionada 25° para cima.
  *   • Gargalo curto abaixo do anel.
  *   • Frasco erlenmeyer com base arredondada.
- *   • Linha d'água + tick marks dentro + bolhas no fundo.
+ *   • Linha d'água + tick marks + bolhas no fundo.
+ *
+ * Lockups oficiais (Opção A negativa · Opção B positiva) disponíveis
+ * em /public/brand/lockup-{negative,positive}.png para uso em capas e
+ * documentos exportados.
  */
 export function BrandMark({ className }: { className?: string }) {
   return (

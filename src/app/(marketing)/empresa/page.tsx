@@ -29,7 +29,7 @@ const CATEGORIAS_CFT = [
   },
   {
     n: 2,
-    titulo: "Monitoramento e análise de qualidade",
+    titulo: "Monitoramento & qualidade",
     itens: [
       "Coleta e interpretação de água, ar, solo e ruído",
       "Análises físico-químicas e microbiológicas",
@@ -38,7 +38,7 @@ const CATEGORIAS_CFT = [
   },
   {
     n: 3,
-    titulo: "Tratamento de efluentes e gestão de resíduos",
+    titulo: "Efluentes & resíduos",
     itens: [
       "Operação de sistemas de tratamento de efluentes",
       "PGRS — Plano de Gerenciamento de Resíduos Sólidos",
@@ -48,7 +48,7 @@ const CATEGORIAS_CFT = [
   },
   {
     n: 4,
-    titulo: "Conservação, preservação e educação ambiental",
+    titulo: "Conservação & educação",
     itens: [
       "Programas de educação ambiental",
       "Redução, reuso e reciclagem",
@@ -57,7 +57,7 @@ const CATEGORIAS_CFT = [
   },
   {
     n: 5,
-    titulo: "Recuperação e restauração de áreas degradadas",
+    titulo: "Recuperação de áreas",
     itens: [
       "Remediação de solos",
       "Restauração de APP e reflorestamento ecológico",
@@ -66,7 +66,7 @@ const CATEGORIAS_CFT = [
   },
   {
     n: 6,
-    titulo: "Gestão de emissões atmosféricas",
+    titulo: "Emissões atmosféricas",
     itens: [
       "Planos de gestão de emissões",
       "Relatórios de aspectos e impactos ambientais",
@@ -75,7 +75,7 @@ const CATEGORIAS_CFT = [
   },
   {
     n: 7,
-    titulo: "Perícia e consultoria ambiental",
+    titulo: "Perícia & consultoria",
     itens: [
       "Perícia perante órgãos públicos e setor privado",
       "Laudos de vistoria, avaliação e arbitramento",
@@ -84,11 +84,34 @@ const CATEGORIAS_CFT = [
   },
   {
     n: 8,
-    titulo: "Responsabilidade técnica regulatória",
+    titulo: "Responsabilidade técnica",
     itens: [
       "Emissão de certificados de serviços ambientais",
-      "Emissão de TRT por atividade sob responsabilidade técnica",
+      "Emissão de TRT por atividade sob responsabilidade",
     ],
+    destaque: true,
+  },
+];
+
+const POSICIONAMENTO = [
+  {
+    titulo: "Quem somos",
+    texto: "Plataforma de consultoria ambiental assistida por IA.",
+  },
+  {
+    titulo: "Para quem",
+    texto:
+      "Consultores, engenheiros ambientais, sanitaristas e escritórios técnicos.",
+  },
+  {
+    titulo: "O que entregamos",
+    texto:
+      "Agentes especialistas, análise de documentos e construção assistida de estudos.",
+  },
+  {
+    titulo: "Diferencial",
+    texto:
+      "Técnica regulatória brasileira + fluxo do consultor + modelos cuidadosamente roteados.",
   },
 ];
 
@@ -209,6 +232,37 @@ export default function EmpresaPage() {
       </section>
 
       <section className="space-y-5">
+        <div className="space-y-2 max-w-3xl">
+          <div className="eyebrow">Posicionamento</div>
+          <h2 className="display-md">
+            Onde a técnica regulatória encontra{" "}
+            <span className="italic font-light text-sa-mata dark:text-sa-lichen">
+              o fluxo do consultor.
+            </span>
+          </h2>
+        </div>
+        <div className="grid gap-5 md:grid-cols-4">
+          {POSICIONAMENTO.map((p) => (
+            <div key={p.titulo} className="surface p-5">
+              <div className="text-xs uppercase tracking-widest text-sa-mata dark:text-sa-lichen font-medium mb-2">
+                {p.titulo}
+              </div>
+              <p className="text-sm leading-relaxed">{p.texto}</p>
+            </div>
+          ))}
+        </div>
+        <div className="surface p-6 mt-4 bg-sa-sand/40 dark:bg-card border-sa-sand">
+          <div className="eyebrow">Frase-marca · claim</div>
+          <p className="font-display text-2xl md:text-3xl leading-snug mt-2">
+            Inteligência ambiental,{" "}
+            <span className="italic text-sa-mata dark:text-sa-lichen">
+              com a calma de quem entende o terreno.
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <section className="space-y-5">
         <div className="eyebrow">Pilares</div>
         <div className="grid gap-4 md:grid-cols-3">
           {PILARES.map((p) => (
@@ -247,29 +301,59 @@ export default function EmpresaPage() {
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          {CATEGORIAS_CFT.map((c) => (
-            <article
-              key={c.n}
-              className="surface p-6 space-y-3 transition hover:border-sa-sage"
-            >
-              <header className="flex items-baseline gap-3">
-                <span className="font-display text-3xl text-sa-mata dark:text-sa-lichen leading-none">
-                  {String(c.n).padStart(2, "0")}
-                </span>
-                <h3 className="font-display text-xl text-foreground leading-tight">
-                  {c.titulo}
-                </h3>
-              </header>
-              <ul className="space-y-1 text-sm text-muted-foreground leading-relaxed">
-                {c.itens.map((it) => (
-                  <li key={it} className="flex gap-2">
-                    <span className="text-sa-sage">·</span>
-                    <span>{it}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+          {CATEGORIAS_CFT.map((c) => {
+            const destaque = "destaque" in c && c.destaque;
+            return (
+              <article
+                key={c.n}
+                className={
+                  destaque
+                    ? "rounded-md p-6 space-y-3 bg-sa-forest text-sa-paper dark:bg-sa-mata"
+                    : "surface p-6 space-y-3 transition hover:border-sa-sage"
+                }
+              >
+                <header className="flex items-baseline gap-3">
+                  <span
+                    className={`font-display text-3xl leading-none ${
+                      destaque
+                        ? "text-sa-lichen"
+                        : "text-sa-mata dark:text-sa-lichen"
+                    }`}
+                  >
+                    {String(c.n).padStart(2, "0")}
+                  </span>
+                  <h3
+                    className={`font-display text-xl leading-tight ${
+                      destaque ? "text-sa-paper" : "text-foreground"
+                    }`}
+                  >
+                    {c.titulo}
+                  </h3>
+                </header>
+                <ul
+                  className={`space-y-1 text-sm leading-relaxed ${
+                    destaque ? "text-sa-paper/85" : "text-muted-foreground"
+                  }`}
+                >
+                  {c.itens.map((it) => (
+                    <li key={it} className="flex gap-2">
+                      <span
+                        className={destaque ? "text-sa-lichen" : "text-sa-sage"}
+                      >
+                        ·
+                      </span>
+                      <span>{it}</span>
+                    </li>
+                  ))}
+                </ul>
+                {destaque && (
+                  <p className="text-xs text-sa-lichen italic pt-2">
+                    Responsabilidade técnica via TRT — destaque do escopo CFT.
+                  </p>
+                )}
+              </article>
+            );
+          })}
         </div>
       </section>
 
