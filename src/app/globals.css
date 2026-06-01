@@ -144,11 +144,39 @@
   .prose-sa code {
     @apply px-1 py-0.5 rounded bg-muted font-mono text-xs;
   }
+  /*
+   * "Curva da sinergia" — fundo quente de papel artesanal.
+   * A linha em "S" em si é renderizada via <SinergiaCurve />, §7.4 do manual.
+   */
   .sinergia-curve {
-    background-image: radial-gradient(
-      ellipse at left bottom,
-      hsl(var(--sa-sage) / 0.18),
-      transparent 60%
-    );
+    background-image:
+      radial-gradient(
+        ellipse 90% 60% at 12% 88%,
+        hsl(var(--sa-sage) / 0.12),
+        transparent 65%
+      ),
+      radial-gradient(
+        ellipse 70% 50% at 88% 12%,
+        hsl(var(--sa-lichen) / 0.18),
+        transparent 70%
+      );
+  }
+  .dark .sinergia-curve {
+    background-image:
+      radial-gradient(
+        ellipse 90% 60% at 12% 88%,
+        hsl(var(--sa-sage) / 0.08),
+        transparent 65%
+      ),
+      radial-gradient(
+        ellipse 70% 50% at 88% 12%,
+        hsl(var(--sa-mata) / 0.20),
+        transparent 70%
+      );
+  }
+  /* Chip de proteção do logotipo sobre alto contraste — §4.2 */
+  .brand-chip {
+    @apply rounded-md p-2;
+    background-color: hsl(var(--sa-paper) / 0.9);
   }
 }

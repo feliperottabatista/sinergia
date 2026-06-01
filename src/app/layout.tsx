@@ -25,12 +25,20 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Sinergia Ambiental — consultoria ambiental com inteligência artificial",
+    default:
+      "Sinergia Ambiental — inteligência ambiental, com a calma de quem entende o terreno",
     template: "%s · Sinergia Ambiental",
   },
   description:
-    "Plataforma de consultoria ambiental com IA: agentes especialistas, análise de documentos técnicos e construção assistida de estudos ambientais — para consultores do Brasil, com a profundidade técnica de Santa Catarina.",
+    "Plataforma de consultoria ambiental técnica com inteligência artificial: agentes especialistas, análise de documentos, construção assistida de estudos e biblioteca regulatória — para o ciclo de trabalho do consultor brasileiro.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  openGraph: {
+    title: "Sinergia Ambiental",
+    description:
+      "Inteligência ambiental, com a calma de quem entende o terreno.",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

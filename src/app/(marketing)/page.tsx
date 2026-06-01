@@ -19,6 +19,30 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { AGENTS } from "@/lib/agents";
 import { PLANS, formatBRL, FEATURE_LABELS } from "@/lib/plans";
+import { SinergiaCurve } from "@/components/marketing/sinergia-curve";
+
+const ATRIBUTOS = [
+  {
+    titulo: "Técnica",
+    descricao: "Precisão regulatória, vocabulário correto, fontes citadas.",
+  },
+  {
+    titulo: "Serenidade",
+    descricao: "Tom calmo, ausência de alarmismo, respiros visuais amplos.",
+  },
+  {
+    titulo: "Confiança",
+    descricao: "Consistência em todas as superfícies, sem ruído.",
+  },
+  {
+    titulo: "Natureza",
+    descricao: "Paleta vegetal, paisagem, materialidade orgânica.",
+  },
+  {
+    titulo: "Inteligência",
+    descricao: "Interface limpa, decisões por dado, IA como copiloto.",
+  },
+];
 
 const FEATURES = [
   {
@@ -108,21 +132,21 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="sinergia-curve border-b border-sa-sand/60">
+      <section className="sinergia-curve border-b border-sa-sand/60 relative overflow-hidden">
         <div className="container py-24 grid gap-12 md:grid-cols-2 items-center">
           <div className="space-y-7 animate-fade-in">
-            <div className="eyebrow">Consultoria ambiental + inteligência artificial</div>
+            <div className="eyebrow">Sinergia Ambiental · plataforma técnica com IA</div>
             <h1 className="display-xl text-balance">
-              Equilíbrio entre desenvolvimento e preservação,
+              Inteligência ambiental,
               <br />
               <span className="italic text-sa-mata dark:text-sa-lichen">
-                sustentado por inteligência.
+                com a calma de quem entende o terreno.
               </span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-prose leading-relaxed">
-              A Sinergia reúne agentes técnicos, análise de documentos e construção
-              assistida de RAS, PGRS, RAPP e laudos ambientais — em uma única
-              plataforma. Pensada para a rotina do consultor brasileiro, com a
+              Agentes especialistas, análise de documentos técnicos e construção
+              assistida de estudos ambientais — em uma única plataforma. Pensada
+              para o ciclo de trabalho do consultor brasileiro, com a
               profundidade técnica de quem trabalha em Santa Catarina.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -173,26 +197,47 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        <SinergiaCurve className="absolute bottom-0 left-0 right-0 h-16 opacity-60" />
       </section>
 
-      {/* Proposta de valor */}
-      <section className="border-b border-sa-sand/60">
-        <div className="container py-16">
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { kpi: "10", label: "agentes técnicos especializados" },
-              { kpi: "5", label: "modelos de estudo no construtor" },
-              { kpi: "PT-BR", label: "interface, normas e referências brasileiras" },
-            ].map((c) => (
-              <div key={c.label} className="surface p-7">
-                <div className="font-display text-5xl text-sa-forest dark:text-sa-lichen">
-                  {c.kpi}
+      {/* Manifesto + atributos (§1.1 e §1.2 do manual) */}
+      <section className="border-b border-sa-sand/60 bg-sa-paper-soft/40 dark:bg-card/30">
+        <div className="container py-24 grid gap-14 lg:grid-cols-[1.1fr_1.4fr] items-start">
+          <div className="space-y-5">
+            <div className="eyebrow">Manifesto</div>
+            <blockquote className="font-display text-2xl md:text-3xl leading-snug text-foreground/90 border-l-2 border-sa-mata dark:border-sa-lichen pl-5 italic">
+              Há um ponto em que a norma encontra o ecossistema, e a decisão
+              técnica encontra a paisagem.
+              <br />
+              <span className="not-italic block mt-3 text-foreground">
+                A Sinergia Ambiental nasce nesse encontro.
+              </span>
+            </blockquote>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-md">
+              Conduzimos estudos, pareceres, licenciamentos e monitoramentos com
+              a precisão de quem entende o regramento e o cuidado de quem
+              entende o território. Trabalhamos com inteligência artificial como
+              instrumento — nunca como substituto do Termo de Responsabilidade
+              Técnica.
+            </p>
+          </div>
+          <div className="space-y-5">
+            <div className="eyebrow">Cinco atributos da marca</div>
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {ATRIBUTOS.map((a) => (
+                <div
+                  key={a.titulo}
+                  className="surface p-5 transition hover:border-sa-sage"
+                >
+                  <dt className="font-display text-xl text-sa-forest dark:text-sa-lichen">
+                    {a.titulo}
+                  </dt>
+                  <dd className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                    {a.descricao}
+                  </dd>
                 </div>
-                <div className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                  {c.label}
-                </div>
-              </div>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
       </section>

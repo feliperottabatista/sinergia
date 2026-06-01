@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { BrandMark } from "@/components/marketing/brand-mark";
+import { SinergiaCurve } from "@/components/marketing/sinergia-curve";
 
 export function MarketingFooter() {
   return (
     <footer className="border-t border-sa-sand/60 bg-card/40">
+      <SinergiaCurve variant="divider" className="opacity-40 -mt-px" />
       <div className="container py-14 grid gap-10 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -15,9 +17,12 @@ export function MarketingFooter() {
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
-            Consultoria ambiental técnica com inteligência artificial. Equilíbrio
-            entre desenvolvimento e preservação — sustentado pela técnica e
-            pela conformidade.
+            <span className="italic text-foreground/80">
+              Equilíbrio entre desenvolvimento e preservação.
+            </span>
+            <br />
+            Consultoria ambiental técnica, com inteligência artificial — para a
+            rotina do consultor brasileiro.
           </p>
           <ul className="mt-5 space-y-2 text-xs text-muted-foreground">
             <li className="flex items-center gap-2">
@@ -70,7 +75,7 @@ export function MarketingFooter() {
             { href: "/empresa", label: "Quem somos" },
             { href: "/contato", label: "Contato" },
             { href: "/faq", label: "Perguntas frequentes" },
-            { href: "/manual-de-marca/", label: "Manual de marca" },
+            { href: "/manual-de-marca", label: "Manual de marca" },
           ]}
         />
         <FooterCol
@@ -82,6 +87,15 @@ export function MarketingFooter() {
           ]}
         />
       </div>
+      <div className="border-t border-sa-sand/60 bg-sa-paper-soft/40 dark:bg-card/60">
+        <div className="container py-5">
+          <p className="text-xs italic leading-relaxed text-muted-foreground text-center max-w-3xl mx-auto">
+            A inteligência artificial da Sinergia Ambiental apoia o trabalho do
+            consultor — não substitui a análise, a assinatura e a
+            responsabilidade técnica do profissional habilitado.
+          </p>
+        </div>
+      </div>
       <div className="border-t border-sa-sand/60">
         <div className="container py-6 flex flex-col gap-2 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
           <div>
@@ -91,9 +105,12 @@ export function MarketingFooter() {
             </span>{" "}
             — ME optante pelo Simples Nacional. CNAE principal 7490-1/99.
           </div>
-          <div className="italic">
-            Atuação no escopo do Técnico em Controle Ambiental (CRT). A IA
-            apoia — não substitui a assinatura do profissional habilitado.
+          <div>
+            Atuação no escopo do{" "}
+            <span className="text-foreground/80">
+              Técnico em Controle Ambiental
+            </span>
+            {" "}(CRT) · Resp. técnica via TRT.
           </div>
         </div>
       </div>

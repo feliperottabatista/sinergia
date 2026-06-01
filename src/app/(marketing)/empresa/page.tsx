@@ -11,23 +11,85 @@ import { Badge } from "@/components/ui/badge";
 
 export const metadata = { title: "Empresa" };
 
-const SERVICOS = [
-  "Licenciamento Ambiental Simplificado (LAS)",
-  "Relatórios Ambientais Simplificados (RAS)",
-  "Laudos e Pareceres Técnicos Ambientais",
-  "PGRS — Plano de Gerenciamento de Resíduos Sólidos",
-  "RAPP — Relatório Anual de Atividades Potencialmente Poluidoras",
-  "Gestão e Monitoramento de Recursos Hídricos",
-  "Estudos e Planos de Tratamento de Efluentes",
-  "Educação ambiental e treinamentos internos",
-];
-
-const DIFERENCIAIS = [
-  "Atendimento personalizado e soluções adaptadas à realidade de cada cliente.",
-  "Atuação multidisciplinar e conhecimento técnico atualizado.",
-  "Compromisso com inovação e tecnologias ambientais modernas.",
-  "Foco em sustentabilidade e em conformidade legal.",
-  "Experiência prática em laboratórios e em campo.",
+/**
+ * Catálogo de serviços organizado pelas 8 categorias do CFT — Resolução
+ * 110/2020. Manual de marca §10. Vocabulário em verbos permitidos
+ * (executar, coordenar, monitorar, elaborar, emitir TRT, prestar assistência).
+ */
+const CATEGORIAS_CFT = [
+  {
+    n: 1,
+    titulo: "Documentos técnico-legais",
+    itens: [
+      "Licenciamento ambiental (implantação e operação)",
+      "EIA/RIMA — execução e coordenação",
+      "PCA, RDA, RAS, RAPP",
+      "Laudos e pareceres ambientais",
+    ],
+  },
+  {
+    n: 2,
+    titulo: "Monitoramento e análise de qualidade",
+    itens: [
+      "Coleta e interpretação de água, ar, solo e ruído",
+      "Análises físico-químicas e microbiológicas",
+      "Planos de amostragem e poluição visual",
+    ],
+  },
+  {
+    n: 3,
+    titulo: "Tratamento de efluentes e gestão de resíduos",
+    itens: [
+      "Operação de sistemas de tratamento de efluentes",
+      "PGRS — Plano de Gerenciamento de Resíduos Sólidos",
+      "Logística reversa e coleta seletiva",
+      "Resíduos industriais e da construção civil",
+    ],
+  },
+  {
+    n: 4,
+    titulo: "Conservação, preservação e educação ambiental",
+    itens: [
+      "Programas de educação ambiental",
+      "Redução, reuso e reciclagem",
+      "SGA / ISO 14001 — modelos de gestão",
+    ],
+  },
+  {
+    n: 5,
+    titulo: "Recuperação e restauração de áreas degradadas",
+    itens: [
+      "Remediação de solos",
+      "Restauração de APP e reflorestamento ecológico",
+      "Prescrição de insumos para tratamento de água",
+    ],
+  },
+  {
+    n: 6,
+    titulo: "Gestão de emissões atmosféricas",
+    itens: [
+      "Planos de gestão de emissões",
+      "Relatórios de aspectos e impactos ambientais",
+      "Controle setorial (siderurgia, cimentária, manufatura)",
+    ],
+  },
+  {
+    n: 7,
+    titulo: "Perícia e consultoria ambiental",
+    itens: [
+      "Perícia perante órgãos públicos e setor privado",
+      "Laudos de vistoria, avaliação e arbitramento",
+      "Consultoria técnica continuada",
+    ],
+  },
+  {
+    n: 8,
+    titulo: "Responsabilidade técnica regulatória",
+    itens: [
+      "Emissão de certificados de serviços ambientais",
+      "Emissão de TRT por atividade sob responsabilidade técnica",
+    ],
+  },
 ];
 
 const VALORES = [
@@ -38,17 +100,36 @@ const VALORES = [
   "Respeito ao meio ambiente",
 ];
 
+const PILARES = [
+  {
+    titulo: "Conformidade com elegância",
+    descricao:
+      "Atender o que a norma exige sem renunciar à beleza do entregável.",
+  },
+  {
+    titulo: "Tempo do consultor é território nobre",
+    descricao: "Toda decisão de produto reduz fricção e cliques.",
+  },
+  {
+    titulo: "A IA apoia, o profissional responde",
+    descricao:
+      "Autonomia técnica preservada; responsabilidade humana sinalizada.",
+  },
+];
+
 export default function EmpresaPage() {
   return (
-    <div className="container py-20 max-w-4xl space-y-14">
-      <header className="space-y-3">
-        <div className="eyebrow">Sobre nós</div>
+    <div className="container py-20 max-w-5xl space-y-16">
+      <header className="space-y-3 max-w-3xl">
+        <div className="eyebrow">A empresa</div>
         <h1 className="display-lg">Sinergia Consultoria Ambiental Ltda.</h1>
-        <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl">
+        <p className="text-muted-foreground text-lg leading-relaxed">
           Microempresa de consultoria e assessoria técnica ambiental sediada em
           Florianópolis · Santa Catarina, fundada pela Técnica em Controle
           Ambiental{" "}
           <span className="text-foreground">Luana Cristina Alves Sales</span>.
+          Operamos no escopo do CFT — Resolução 110/2020 — com responsabilização
+          técnica via TRT.
         </p>
       </header>
 
@@ -57,16 +138,15 @@ export default function EmpresaPage() {
           <div className="eyebrow">Apresentação</div>
           <p className="leading-relaxed">
             Luana é Técnica em Controle Ambiental com registro no CRT, graduada
-            em Ciências Naturais e cursando Engenharia Ambiental. Possui
-            experiência em licenciamento ambiental, elaboração de relatórios e
-            laudos técnicos — com foco em recursos hídricos e tratamento de
-            efluentes.
+            em Ciências Naturais e cursando Engenharia Ambiental. Atua em
+            licenciamento ambiental, elaboração de relatórios e laudos
+            técnicos, com foco em recursos hídricos e tratamento de efluentes.
           </p>
           <p className="leading-relaxed">
             A Sinergia integra inovação e responsabilidade socioambiental para
             apoiar o cumprimento da legislação e a preservação dos recursos
-            naturais. Inteligência artificial entra como instrumento de trabalho
-            — nunca como substituta da técnica e da responsabilidade humana.
+            naturais. Inteligência artificial entra como instrumento — nunca
+            como substituta da técnica e da responsabilidade humana.
           </p>
         </div>
 
@@ -123,9 +203,25 @@ export default function EmpresaPage() {
       <section className="space-y-4">
         <div className="eyebrow">Missão</div>
         <p className="display-md leading-snug max-w-3xl">
-          Promover o equilíbrio entre o desenvolvimento econômico e a preservação
-          ambiental, oferecendo soluções técnicas e sustentáveis.
+          Promover o equilíbrio entre o desenvolvimento econômico e a
+          preservação ambiental, oferecendo soluções técnicas e sustentáveis.
         </p>
+      </section>
+
+      <section className="space-y-5">
+        <div className="eyebrow">Pilares</div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {PILARES.map((p) => (
+            <div key={p.titulo} className="surface p-5">
+              <div className="font-display text-xl text-sa-forest dark:text-sa-lichen">
+                {p.titulo}
+              </div>
+              <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                {p.descricao}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="space-y-4">
@@ -139,27 +235,42 @@ export default function EmpresaPage() {
         </div>
       </section>
 
-      <section className="space-y-4">
-        <div className="eyebrow">Serviços oferecidos</div>
-        <ul className="grid gap-2 md:grid-cols-2">
-          {SERVICOS.map((s) => (
-            <li key={s} className="surface p-3 text-sm">
-              · {s}
-            </li>
+      <section className="space-y-6">
+        <div className="space-y-2 max-w-3xl">
+          <div className="eyebrow">Serviços por categoria · CFT 110/2020</div>
+          <h2 className="display-md">Trinta serviços, oito categorias.</h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Catálogo de atuação ancorado nas atribuições do Técnico em Controle
+            Ambiental — Lei 13.639/2018, Lei 5.524/1968 e Decreto 90.922/1985.
+            Cada serviço gerado pela plataforma é vinculado a um TRT do
+            profissional habilitado.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {CATEGORIAS_CFT.map((c) => (
+            <article
+              key={c.n}
+              className="surface p-6 space-y-3 transition hover:border-sa-sage"
+            >
+              <header className="flex items-baseline gap-3">
+                <span className="font-display text-3xl text-sa-mata dark:text-sa-lichen leading-none">
+                  {String(c.n).padStart(2, "0")}
+                </span>
+                <h3 className="font-display text-xl text-foreground leading-tight">
+                  {c.titulo}
+                </h3>
+              </header>
+              <ul className="space-y-1 text-sm text-muted-foreground leading-relaxed">
+                {c.itens.map((it) => (
+                  <li key={it} className="flex gap-2">
+                    <span className="text-sa-sage">·</span>
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
-        </ul>
-      </section>
-
-      <section className="space-y-4">
-        <div className="eyebrow">Diferenciais técnicos</div>
-        <ul className="space-y-2 text-sm leading-relaxed">
-          {DIFERENCIAIS.map((d) => (
-            <li key={d} className="flex gap-2">
-              <span className="text-sa-mata dark:text-sa-lichen">›</span>
-              {d}
-            </li>
-          ))}
-        </ul>
+        </div>
       </section>
 
       <section className="surface p-6 space-y-3">
@@ -170,15 +281,16 @@ export default function EmpresaPage() {
         <p className="text-sm text-muted-foreground leading-relaxed">
           A Sinergia Consultoria Ambiental Ltda. atua exclusivamente no âmbito
           das atribuições legais do Técnico em Controle Ambiental, conforme
-          regulamentação do Conselho Regional dos Técnicos Industriais (CRT) —
-          não realizando atividades privativas de engenheiros ou outros
-          profissionais de nível superior. ME optante pelo Simples Nacional;
-          CNAEs: 7490-1/99 (principal), 7120-1/00, 7020-4/00 e 8599-6/04.
+          regulamentação do Conselho Federal dos Técnicos Industriais (CFT) e
+          do CRT regional — não realiza atividades privativas de engenheiros
+          ou outros profissionais de nível superior. ME optante pelo Simples
+          Nacional; CNAEs: 7490-1/99 (principal), 7120-1/00, 7020-4/00 e
+          8599-6/04.
         </p>
         <p className="text-sm text-muted-foreground leading-relaxed italic">
-          A plataforma de IA é oferecida como instrumento de trabalho a
-          consultores ambientais — cabe a cada usuário garantir que suas saídas
-          sejam revisadas e assinadas pelo profissional habilitado para o tema.
+          A inteligência artificial da Sinergia Ambiental apoia o trabalho do
+          consultor — não substitui a análise, a assinatura e a
+          responsabilidade técnica do profissional habilitado.
         </p>
       </section>
 
