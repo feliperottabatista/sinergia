@@ -130,7 +130,7 @@
     @apply uppercase text-xs tracking-[0.18em] font-medium text-muted-foreground;
   }
   .prose-sa {
-    @apply prose-sm max-w-none leading-relaxed;
+    @apply max-w-none leading-relaxed text-sm;
   }
   .prose-sa p { @apply mb-3; }
   .prose-sa h1, .prose-sa h2, .prose-sa h3 {
